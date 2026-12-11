@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Анкета проекта — VATCIK</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/vatcik-logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>html, body { background: #0a0a0b !important; color: #faf6f0; }</style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="brief-page-body" style="background:#0a0a0b;color:#faf6f0">
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="brief-topbar">
+    <div class="container brief-topbar-inner">
+      <a href="v2.html" class="logo" aria-label="VATCIK — На главную">
+        <img src="public/images/vatcik-logo.svg" alt="" class="logo-mark" width="28" height="28" />
+        <span class="logo-brand">VATCIK</span>
+      </a>
+
+      <div class="brief-topbar-right">
+        <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Telegram" title="Telegram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.4L2.6 10c-1.1.4-1.1 1.3-.2 1.6l4.5 1.4 10.5-6.6c.5-.3 1-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.3z"/>
+          </svg>
+        </a>
+        <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="ВКонтакте" title="ВКонтакте">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.78 17.5c-5.47 0-8.59-3.75-8.72-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.24 4.24-3.53 4.98 1.29.6 3.34 2.18 4.13 5.02h-2.84c-.61-1.9-2.13-3.36-4.14-3.56v3.56h-.31z"/>
+          </svg>
+        </a>
+        <a href="v2.html" class="btn btn-ghost">← На сайт</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="brief-page-main section--wine">
+    <div class="container">
+      <div class="brief-page-head">
+        <span class="hero-eyebrow">Конструктор проекта · 6 быстрых шагов</span>
+        <h1 class="brief-page-title">Соберите бриф <em>под ваш запуск</em></h1>
+        <p class="brief-page-sub">
+          Работаю без менеджеров первичной обработки — ваш бриф попадёт напрямую ко мне в Telegram.
+        </p>
+      </div>
+
+      <div class="brief-builder-grid">
+        <!-- ЛЕВАЯ КОЛОНКА: 6-ШАГОВЫЙ КОНФИГУРАТОР -->
+        <div class="brief-console brief-console--wide">
+          <div class="console-progress-head">
+            <span class="console-step-text" id="quiz-step-label">Шаг 1 из 6</span>
+            <div class="console-bar" aria-hidden="true">
+              <div class="console-bar-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- ШАГ 1: ФОРМАТ -->
+          <div class="quiz-pane is-active" data-step="1">
+            <h2 class="quiz-question">Какой формат сайта нужен?</h2>
+            <div class="option-grid">
+              <button type="button" class="option-btn option-card is-selected" data-group="format" data-value="Интернет-магазин / бутик" aria-pressed="true">
+                <strong>Интернет-магазин / бутик</strong>
+                <span>Каталог товаров, корзина и онлайн-оплата</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="format" data-value="Имиджевый лендинг" aria-pressed="false">
+                <strong>Имиджевый лендинг</strong>
+                <span>Сильная подача под рекламу и соцсети</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="format" data-value="Личный бренд / блог" aria-pressed="false">
+                <strong>Личный бренд / блог</strong>
+                <span>Витрина эксперта, услуги и запись</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="format" data-value="Корпоративный сайт" aria-pressed="false">
+                <strong>Корпоративный сайт</strong>
+                <span>Многостраничник с услугами и кейсами</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="format" data-value="Редизайн текущего сайта" aria-pressed="false">
+                <strong>Редизайн текущего сайта</strong>
+                <span>Обновление дизайна, скорости и конверсии</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="format" data-value="Другое (обсудим задачу)" aria-pressed="false">
+                <strong>Другое</strong>
+                <span>Нестандартный формат — опишите ниже</span>
+              </button>
+            </div>
+            <div class="field brief-custom-wrap" id="brief-format-custom-wrap" hidden>
+              <label for="brief-format-custom">Какой именно сайт нужен?</label>
+              <input id="brief-format-custom" type="text" maxlength="120" placeholder="Например: сервис записи, портфолио, закрытый клуб..." autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- ШАГ 2: ТРАФИК И ГЛАВНАЯ ЦЕЛЬ -->
+          <div class="quiz-pane" data-step="2">
+            <h2 class="quiz-question">Откуда пойдут люди и какая главная цель?</h2>
+            <div class="quiz-sublabel">Основной источник трафика</div>
+            <div class="option-grid" style="margin-bottom:18px;">
+              <button type="button" class="option-btn is-selected" data-group="traffic" data-value="Instagram / реклама у блогеров" aria-pressed="true">Instagram / блогеры</button>
+              <button type="button" class="option-btn" data-group="traffic" data-value="Telegram / ВКонтакте" aria-pressed="false">Telegram / ВКонтакте</button>
+              <button type="button" class="option-btn" data-group="traffic" data-value="Поиск Яндекс / Google (SEO)" aria-pressed="false">Поиск / контекст</button>
+              <button type="button" class="option-btn" data-group="traffic" data-value="Сарафанное радио / офлайн" aria-pressed="false">Сарафан / визитка</button>
+            </div>
+
+            <div class="quiz-sublabel">Ключевое действие на сайте</div>
+            <div class="option-grid">
+              <button type="button" class="option-btn is-selected" data-group="goal" data-value="Заявка в Telegram / мессенджер" aria-pressed="true">Заявка в мессенджер</button>
+              <button type="button" class="option-btn" data-group="goal" data-value="Покупка и оплата на сайте" aria-pressed="false">Оплата прямо на сайте</button>
+              <button type="button" class="option-btn" data-group="goal" data-value="Доверие и статус бренда" aria-pressed="false">Имидж и доверие</button>
+              <button type="button" class="option-btn" data-group="goal" data-value="Запись на консультацию / услугу" aria-pressed="false">Запись на услугу</button>
+            </div>
+          </div>
+
+          <!-- ШАГ 3: ВИЗУАЛЬНЫЙ ХАРАКТЕР -->
+          <div class="quiz-pane" data-step="3">
+            <h2 class="quiz-question">Какое настроение ближе вашему бренду?</h2>
+            <div class="option-grid" style="margin-bottom:18px;">
+              <button type="button" class="option-btn option-card is-selected" data-group="style" data-value="Total Black минимализм" aria-pressed="true">
+                <span class="style-swatch style-swatch--black" aria-hidden="true"></span>
+                <strong>Total Black минимализм</strong>
+                <span>Чистый чёрный, крупный шрифт, контраст</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="style" data-value="Тёмный с тёплой бронзой" aria-pressed="false">
+                <span class="style-swatch style-swatch--bronze" aria-hidden="true"></span>
+                <strong>Тёмный с тёплой бронзой</strong>
+                <span>Глубокий винный тон и статусные акценты</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="style" data-value="Светлый журнальный бутик" aria-pressed="false">
+                <span class="style-swatch style-swatch--paper" aria-hidden="true"></span>
+                <strong>Светлый журнальный бутик</strong>
+                <span>Воздух, белая бумага и эстетика витрины</span>
+              </button>
+              <button type="button" class="option-btn option-card" data-group="style" data-value="Подберём после анализа" aria-pressed="false">
+                <span class="style-swatch style-swatch--mix" aria-hidden="true"></span>
+                <strong>Подберём после разбора</strong>
+                <span>Предложу концепцию под вашу нишу</span>
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="brief-ref">Ссылка на текущий сайт или пример, который нравится (необязательно)</label>
+              <input id="brief-ref" type="url" maxlength="180" placeholder="https://..." autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- ШАГ 4: МОДУЛИ И МАТЕРИАЛЫ -->
+          <div class="quiz-pane" data-step="4">
+            <h2 class="quiz-question">Что подключим и что уже готово?</h2>
+            <div class="quiz-sublabel">Нужные модули (можно выбрать несколько)</div>
+            <div class="feature-chips" style="margin-bottom:18px;">
+              <button type="button" class="feature-chip is-selected" data-feature="Мобильная адаптация PRO" aria-pressed="true">Мобильная адаптация PRO</button>
+              <button type="button" class="feature-chip" data-feature="Копирайтинг под аудиторию" aria-pressed="false">Копирайтинг под аудиторию</button>
+              <button type="button" class="feature-chip" data-feature="Метрика и аналитика" aria-pressed="false">Метрика и аналитика</button>
+              <button type="button" class="feature-chip" data-feature="Заявки в Telegram / CRM" aria-pressed="false">Заявки в Telegram / CRM</button>
+              <button type="button" class="feature-chip" data-feature="Онлайн-оплата" aria-pressed="false">Онлайн-оплата</button>
+              <button type="button" class="feature-chip" data-feature="SEO-структура" aria-pressed="false">SEO-структура</button>
+              <button type="button" class="feature-chip is-selected" data-feature="Защита под 152-ФЗ" aria-pressed="true">Защита под 152-ФЗ</button>
+            </div>
+
+            <div class="quiz-sublabel">Материалы для старта</div>
+            <div class="option-grid">
+              <button type="button" class="option-btn" data-group="assets" data-value="Есть фото и тексты" aria-pressed="false">Есть фото и тексты</button>
+              <button type="button" class="option-btn is-selected" data-group="assets" data-value="Есть часть материалов" aria-pressed="true">Есть часть материалов</button>
+              <button type="button" class="option-btn" data-group="assets" data-value="Только идея — делаем с нуля" aria-pressed="false">Только идея — с нуля</button>
+              <button type="button" class="option-btn" data-group="assets" data-value="Нужна помощь с текстами" aria-pressed="false">Нужна помощь с текстами</button>
+            </div>
+          </div>
+
+          <!-- ШАГ 5: СРОКИ И ДЕТАЛИ -->
+          <div class="quiz-pane" data-step="5">
+            <h2 class="quiz-question">Сроки и детали по продукту</h2>
+            <div class="quiz-sublabel">Желаемый срок запуска</div>
+            <div class="option-grid" style="margin-bottom:18px;">
+              <button type="button" class="option-btn" data-group="timeline" data-value="Срочно (7–10 дней)" aria-pressed="false">Срочно (7–10 дней)</button>
+              <button type="button" class="option-btn is-selected" data-group="timeline" data-value="Стандарт (2–3 недели)" aria-pressed="true">Стандарт (2–3 недели)</button>
+              <button type="button" class="option-btn" data-group="timeline" data-value="К конкретной дате запуска" aria-pressed="false">К конкретной дате</button>
+              <button type="button" class="option-btn" data-group="timeline" data-value="Без жёсткого дедлайна" aria-pressed="false">Без жёсткого дедлайна</button>
+            </div>
+
+            <div class="field">
+              <label for="brief-notes">Опишите ваш товар, услугу или ключевую задачу</label>
+              <textarea id="brief-notes" maxlength="500" placeholder="Например: продаём нишевый парфюм, запускаем рекламу у блогеров, нужен быстрый каталог..."></textarea>
+            </div>
+          </div>
+
+          <!-- ШАГ 6: КОНТАКТЫ -->
+          <div class="quiz-pane" data-step="6">
+            <h2 class="quiz-question">Куда прислать план работ и разбор?</h2>
+            <div class="field-group">
+              <div class="field">
+                <label for="brief-name">Ваше имя *</label>
+                <input id="brief-name" type="text" maxlength="80" placeholder="Например, Александр" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="brief-contact">Telegram, телефон или email *</label>
+                <input id="brief-contact" type="text" maxlength="100" placeholder="@username или +7 999 000-00-00" />
+              </div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="brief-company">Company</label>
+                <input id="brief-company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+            </div>
+
+            <label class="consent-row">
+              <input id="brief-consent" type="checkbox" />
+              <span>
+                Согласен(на) с
+                <button type="button" class="link-inline" data-legal="privacy">Политикой конфиденциальности (152-ФЗ)</button>
+                и
+                <button type="button" class="link-inline" data-legal="terms">Пользовательским соглашением</button>.
+              </span>
+            </label>
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></div>
+
+          <div class="completion-banner" id="completion-banner" role="status">
+            <strong>Готово.</strong>
+            <span>Telegram открыт с вашим брифом — нажмите «Отправить» в чате с @Vatcik_Ilyu.</span>
+          </div>
+
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-ghost" id="quiz-prev">Назад</button>
+            <div class="quiz-nav-right">
+              <button type="button" class="btn btn-crimson" id="quiz-next">Дальше →</button>
+              <button type="button" class="btn btn-ghost" id="quiz-copy">Скопировать</button>
+              <button type="button" class="btn btn-bronze" id="quiz-submit">Отправить в Telegram</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: ЖИВОЙ ПАСПОРТ ПРОЕКТА -->
+        <aside class="brief-passport" aria-label="Сводка вашего проекта">
+          <div class="passport-head">
+            <span class="passport-dot" aria-hidden="true"></span>
+            <span>Паспорт проекта</span>
+          </div>
+
+          <dl class="passport-list">
+            <div class="passport-row">
+              <dt>Формат</dt>
+              <dd id="sum-format">Интернет-магазин / бутик</dd>
+            </div>
+            <div class="passport-row">
+              <dt>Трафик</dt>
+              <dd id="sum-traffic">Instagram / реклама у блогеров</dd>
+            </div>
+            <div class="passport-row">
+              <dt>Цель</dt>
+              <dd id="sum-goal">Заявка в Telegram / мессенджер</dd>
+            </div>
+            <div class="passport-row">
+              <dt>Стиль</dt>
+              <dd id="sum-style">Total Black минимализм</dd>
+            </div>
+            <div class="passport-row">
+              <dt>Срок</dt>
+              <dd id="sum-timeline">Стандарт (2–3 недели)</dd>
+            </div>
+            <div class="passport-row">
+              <dt>Модули</dt>
+              <dd id="sum-features">Мобильная адаптация PRO, Защита под 152-ФЗ</dd>
+            </div>
+          </dl>
+
+          <div class="passport-foot">
+            <strong>1-на-1 без менеджеров</strong>
+            <p>После отправки разберу конкурентов в вашей нише и пришлю план структуры.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Вацик Илья Владимирович · Ростов-на-Дону · @Vatcik_Ilyu</span>
+      <div class="footer-links">
+        <button type="button" data-legal="privacy">Политика ПДн (152-ФЗ)</button>
+        <button type="button" data-legal="terms">Соглашение</button>
+        <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="v2.html">На главную</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно 152-ФЗ / Соглашения -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="legal-modal-title">Документ</h2>
+        <button type="button" class="modal-close" id="legal-modal-close" aria-label="Закрыть окно">✕</button>
+      </div>
+      <div class="modal-body" id="legal-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

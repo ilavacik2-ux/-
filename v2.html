@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VATCIK — Разработка сайтов под ключ</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/vatcik-logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
+  <link rel="stylesheet" href="v2.css" />
+</head>
+<body style="background:#0a0a0a;color:#ffffff">
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Красная плашка справа со ссылкой на ВК -->
+  <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="vk-edge-tab" aria-label="ВКонтакте">
+    <span class="vk-edge-mark">VK</span>
+    <span class="vk-edge-text">Написать в ВК</span>
+  </a>
+
+  <header class="m-header">
+    <a href="#top" class="m-logo" aria-label="VATCIK">
+      <img src="public/images/vatcik-logo.svg" alt="" width="24" height="24" />
+      <span>VATCIK</span>
+    </a>
+
+    <button type="button" class="m-menu-btn" id="m-menu-toggle" aria-expanded="false" aria-controls="m-overlay-menu">
+      <span class="m-menu-label">Menu</span>
+      <span class="m-menu-circle" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </header>
+
+  <!-- Полноэкранное центрированное меню -->
+  <div class="m-overlay-menu" id="m-overlay-menu" aria-hidden="true">
+    <nav class="m-overlay-nav">
+      <a href="#top" data-close-menu>ГЛАВНАЯ</a>
+      <a href="#skills" data-close-menu>НАВЫКИ</a>
+      <a href="#cards-stage" data-close-menu>СТАНДАРТЫ</a>
+      <a href="#about-sheet" data-close-menu>ОБО МНЕ</a>
+      <a href="brief.html">АНКЕТА</a>
+      <a href="index.html" class="m-switch-ver">Перейти к версии 1</a>
+    </nav>
+    <div class="m-overlay-foot">
+      <span>Вацик Илья Владимирович · Ростов-на-Дону</span>
+      <div class="m-overlay-links">
+        <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. MONTOYA HERO: Высокий узкий шрифт Sofia Sans Extra Condensed + плавный перелив -->
+    <section class="m-hero-center">
+      <div class="m-hero-center-inner">
+        <p class="m-hero-kicker">ВАЦИК ИЛЬЯ ВЛАДИМИРОВИЧ · САЙТЫ, КУДА НЕ СТЫДНО ВЕСТИ АУДИТОРИЮ</p>
+        <a href="#cards-stage" class="m-giant-name" data-cursor-text="[ СТАРТ ]" aria-label="VATCIK — Вацик Илья">
+          <span class="m-vi-accent">V</span><span>A</span><span>T</span><span>C</span><span class="m-vi-accent">I</span><span>K</span>
+        </a>
+        <p class="m-hero-sub">
+          От анализа конкурентов и структуры под телефон до чистого кода, анимаций и защиты под 152-ФЗ. Без конструкторов и шаблонов.
+        </p>
+      </div>
+
+      <div class="m-hero-scroll-hint">
+        <span>Листайте вниз</span>
+        <span class="m-scroll-line" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 2. MONTOYA SCROLL-ILLUMINATED SKILLS LIST -->
+    <section class="m-skills" id="skills" aria-label="Что входит в разработку">
+      <div class="m-skills-caption">ЧТО ВХОДИТ В РАБОТУ</div>
+      <ul class="m-skills-list" id="m-skills-list">
+        <li class="m-skill-item is-lit">АНАЛИЗ КОНКУРЕНТОВ</li>
+        <li class="m-skill-item">СТРУКТУРА ПОД ТЕЛЕФОН</li>
+        <li class="m-skill-item">АВТОРСКИЙ ДИЗАЙН</li>
+        <li class="m-skill-item">ЧИСТЫЙ КОД С НУЛЯ</li>
+        <li class="m-skill-item">ЖИВЫЕ АНИМАЦИИ</li>
+        <li class="m-skill-item">ЗАЩИТА ПОД 152-ФЗ</li>
+        <li class="m-skill-item">ЗАПУСК ПОД КЛЮЧ</li>
+      </ul>
+    </section>
+
+    <!-- 3. РАЗБРОСАННЫЕ -> СКЛАДЫВАЮЩИЕСЯ БЕЛЫЕ КАРТОЧКИ -->
+    <section class="m-cards-scroll" id="cards-stage" aria-label="Стандарты работы">
+      <div class="m-cards-sticky">
+        <div class="m-cards-bg-word" id="m-cards-bg-word" aria-hidden="true">
+          <div class="m-sweep-text" data-sweep="cards">СТАНДАРТЫ</div>
+          <small>ПОДХОД К КАЖДОМУ ПРОЕКТУ</small>
+        </div>
+
+        <div class="m-cards-grid" id="m-cards-grid">
+          <article class="m-white-card" data-sx="-420" data-sy="-180" data-ss="0.82" data-sr="-4">
+            <span class="m-card-num">01 / АНАЛИТИКА</span>
+            <h3>РАЗБОР КОНКУРЕНТОВ</h3>
+            <p>Изучаю лидеров ниши, их офферы и слабые места до первой строчки кода.</p>
+          </article>
+
+          <article class="m-white-card" data-sx="-140" data-sy="-290" data-ss="0.56" data-sr="2">
+            <span class="m-card-num">02 / МОБИЛЬНЫЙ ОПЫТ</span>
+            <h3>СТРУКТУРА ПОД ТЕЛЕФОН</h3>
+            <p>90% трафика из соцсетей заходит с экрана смартфона — каждый блок заточен под это.</p>
+          </article>
+
+          <article class="m-white-card" data-sx="320" data-sy="-210" data-ss="1.16" data-sr="3">
+            <span class="m-card-num">03 / СБОРКА</span>
+            <h3>ЧИСТЫЙ КОД БЕЗ ШАБЛОНОВ</h3>
+            <p>Никаких конструкторов и тяжёлых библиотек — мгновенная загрузка страниц.</p>
+          </article>
+
+          <article class="m-white-card" data-sx="-360" data-sy="240" data-ss="1.05" data-sr="-3">
+            <span class="m-card-num">04 / ВИЗУАЛ</span>
+            <h3>ТИПОГРАФИКА И ДИНАМИКА</h3>
+            <p>Плавные скролл-сценарии и живой характер, который запоминается с первого экрана.</p>
+          </article>
+
+          <article class="m-white-card" data-sx="60" data-sy="280" data-ss="0.72" data-sr="-2">
+            <span class="m-card-num">05 / БЕЗОПАСНОСТЬ</span>
+            <h3>ЗАЩИТА ПОД 152-ФЗ</h3>
+            <p>Настройка SSL, строгих заголовков безопасности, защиты от ботов и документов.</p>
+          </article>
+
+          <article class="m-white-card" data-sx="410" data-sy="190" data-ss="0.90" data-sr="4">
+            <span class="m-card-num">06 / РЕЗУЛЬТАТ</span>
+            <h3>ЗАПУСК ЗА 7–14 ДНЕЙ</h3>
+            <p>Личная работа 1-на-1 от брифа до публикации на вашем домене.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. БЕЛЫЙ РАСКРЫВАЮЩИЙСЯ БЛОК «ОБО МНЕ» (с данными и прямым форматом работы) -->
+    <section class="m-white-reveal-wrap" id="about-sheet">
+      <div class="m-white-sheet" id="m-white-sheet">
+        <div class="m-white-sheet-inner">
+          <div class="m-sheet-left">
+            <div class="m-sheet-title" data-sweep="sheet">
+              <span>ОБО</span>
+              <span>МНЕ</span>
+            </div>
+            <p class="m-sheet-lead">Работаю без менеджеров первичной обработки</p>
+            <p class="m-sheet-note">
+              Дорожу каждым клиентом — вы общаетесь напрямую со мной, без посредников и лишних наценок. Вацик Илья Владимирович · Ростов-на-Дону.
+            </p>
+          </div>
+
+          <div class="m-sheet-right">
+            <a href="brief.html" class="m-service-row">
+              <span>Дизайн с нуля и копирайтинг под аудиторию</span>
+              <span class="m-service-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="brief.html" class="m-service-row">
+              <span>Мобильная адаптация под трафик с телефона</span>
+              <span class="m-service-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="brief.html" class="m-service-row">
+              <span>Метрика, аналитика и цели на заявки</span>
+              <span class="m-service-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="brief.html" class="m-service-row">
+              <span>Интеграции: CRM, Telegram-уведомления, оплата</span>
+              <span class="m-service-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="brief.html" class="m-service-row">
+              <span>SEO-структура и защита под 152-ФЗ</span>
+              <span class="m-service-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="brief.html" class="m-service-row">
+              <span>Запуск под ключ на вашем домене</span>
+              <span class="m-service-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5. КАК СТРОИТСЯ РАБОТА (4 шага с прошлого сайта в стиле Total Black) -->
+    <section class="m-process" id="process-v2">
+      <div class="m-process-grid">
+        <div class="m-process-photo-col" data-reveal>
+          <figure class="m-process-photo">
+            <img src="public/images/ilya-night.jpg" alt="Вацик Илья Владимирович" loading="lazy" decoding="async" />
+          </figure>
+          <div class="m-process-photo-cap">
+            <strong>Вацик Илья Владимирович</strong>
+            <span>Ростов-на-Дону</span>
+          </div>
+        </div>
+
+        <div class="m-process-content" data-reveal>
+          <h2 class="m-process-title">КАК СТРОИТСЯ РАБОТА</h2>
+          <p class="m-process-sub">Четыре понятных шага от первого созвона до запуска сайта.</p>
+
+          <div class="m-process-cards">
+            <article class="m-process-card">
+              <span class="m-process-num">01</span>
+              <h3>Разбор конкурентов</h3>
+              <p>Смотрю, что делают лидеры ниши, и нахожу, за счёт чего ваш сайт будет сильнее.</p>
+            </article>
+
+            <article class="m-process-card">
+              <span class="m-process-num">02</span>
+              <h3>Логика и структура</h3>
+              <p>Продумываю экраны под телефон так, чтобы посетитель сразу понял ценность и оставил заявку.</p>
+            </article>
+
+            <article class="m-process-card">
+              <span class="m-process-num">03</span>
+              <h3>Дизайн и код вручную</h3>
+              <p>Согласуем макет и собираю всё с нуля — с плавными анимациями и быстрой загрузкой.</p>
+            </article>
+
+            <article class="m-process-card">
+              <span class="m-process-num">04</span>
+              <h3>Запуск и 152-ФЗ</h3>
+              <p>Подключаю домен, SSL, защиту от ботов, заголовки безопасности и документы.</p>
+            </article>
+          </div>
+
+          <div class="m-process-bar">
+            <div>
+              <strong>Работаю без менеджеров первичной обработки</strong>
+              <span>Дорожу каждым клиентом — всё обсуждаем напрямую 1-на-1</span>
+            </div>
+            <a href="brief.html" class="m-btn-white">Обсудить проект →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.8. ПРЕИМУЩЕСТВА 1-в-1 (Монументальная чёрная сетка с плюсиками +) -->
+    <section class="noname-stage" id="advantages-v2">
+      <div class="noname-frame" aria-hidden="true">
+        <span class="corner corner--tl"></span>
+        <span class="corner corner--tr"></span>
+        <span class="corner corner--bl"></span>
+        <span class="corner corner--br"></span>
+      </div>
+
+      <div class="noname-container noname-inner">
+        <div class="noname-head">
+          <div class="noname-tag">[ ПРЕИМУЩЕСТВА ]</div>
+          <h2 class="noname-title">ЗДЕСЬ ВСЁ СОЗДАНО<br />ДЛЯ ВАШЕГО ЗАПУСКА</h2>
+        </div>
+
+        <div class="noname-grid">
+          <div class="noname-cell">
+            <span class="plus plus--tl" aria-hidden="true">+</span>
+            <span class="plus plus--tr" aria-hidden="true">+</span>
+            <span class="plus plus--bl" aria-hidden="true">+</span>
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">7–14 ДНЕЙ</div>
+            <p class="noname-cap">ОТ ПЕРВОГО ПЛАНА РАБОТ<br />ДО ГОТОВОГО САЙТА ПОД КЛЮЧ</p>
+          </div>
+
+          <div class="noname-cell">
+            <span class="plus plus--tr" aria-hidden="true">+</span>
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">100%</div>
+            <p class="noname-cap">АНАЛИТИКА КОНКУРЕНТОВ<br />И РУЧНАЯ СБОРКА БЕЗ ШАБЛОНОВ</p>
+          </div>
+
+          <div class="noname-cell">
+            <span class="plus plus--bl" aria-hidden="true">+</span>
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">200 000+</div>
+            <p class="noname-cap">АУДИТОРИЯ, НА КОТОРУЮ<br />УЖЕ РАБОТАЮТ МОИ ПРОЕКТЫ</p>
+          </div>
+
+          <div class="noname-cell">
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">152-ФЗ</div>
+            <p class="noname-cap">БРОНЯ БЕЗОПАСНОСТИ КОДА<br />И ЮРИДИЧЕСКАЯ ЧИСТОТА</p>
+          </div>
+        </div>
+
+        <div class="noname-footer">
+          <span class="noname-act">ПОД КЛЮЧ · 1-НА-1</span>
+          <a href="brief.html" class="noname-season-btn">
+            <i aria-hidden="true"></i>
+            <span>НОВОГОДНИЙ СЕЗОН</span>
+          </a>
+          <span class="noname-act noname-act--right">VATCIK_ILYU</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ПОРТРЕТ + МАНИФЕСТ (как на 10 фото) -->
+    <section class="m-manifest" id="manifest">
+      <div class="m-manifest-grid">
+        <figure class="m-manifest-photo" data-reveal>
+          <img src="public/images/ilya-isaac.jpg" alt="Вацик Илья Владимирович" loading="lazy" decoding="async" />
+        </figure>
+
+        <div class="m-manifest-copy" data-reveal>
+          <span class="m-kicker">СТАРТ С НУЛЯ ИЛИ ДЕЙСТВУЮЩИЙ БРЕНД — НЕВАЖНО</span>
+          <h2 class="m-manifest-title">
+            ЕСЛИ ВЫ ХОТИТЕ РАСТИ — ПОРА ЗАПУСКАТЬ СВОЙ САЙТ
+          </h2>
+          <p class="m-manifest-text">
+            Работаем 1-на-1 без менеджеров и шаблонных заготовок. Сделаю витрину, куда не стыдно вести аудиторию из Instagram, Telegram и рекламы.
+          </p>
+          <div class="m-manifest-links">
+            <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="m-btn-line">Telegram @Vatcik_Ilyu</a>
+            <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="m-btn-line">ВКонтакте</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MONTOYA GIANT FINALE -->
+    <section class="m-finale">
+      <div class="m-finale-inner" data-reveal>
+        <p class="m-finale-sub">ОТ АНКЕТЫ ИЗ 4 ШАГОВ ДО ЗАПУСКА НА ДОМЕНЕ</p>
+        <a href="brief.html" class="m-finale-huge" data-cursor-text="[ БРИФ ]" aria-label="Перейти к анкете проекта">
+          <span>С</span><span>В</span><span>О</span><span>Й</span><span>&nbsp;</span><span>С</span><span>А</span><span>Й</span><span>Т</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="m-footer">
+    <a href="#top" class="m-footer-top">↑ Наверх</a>
+    <span class="m-footer-copy">2026 © Вацик Илья Владимирович · Ростов-на-Дону</span>
+    <div class="m-footer-right">
+      <a href="brief.html">Анкета</a>
+      <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer">ВК</a>
+    </div>
+  </footer>
+
+  <script src="v2.js" defer></script>
+</body>
+</html>

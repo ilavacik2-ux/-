@@ -1,0 +1,32 @@
+:root {
+  /* Luxury Boutique Palette: Warm Graphite + Ivory + Burgundy + Champagne */
+  --bg-graphite: #131110;
+  --bg-graphite-elevated: #1c1917;
+  --bg-ivory: #f4f0e8;
+  --bg-white: #ffffff;
+
+  /* Ink */
+  --ink-ivory: #f6f2ea;
+  --ink-ivory-muted: #b5aea3;
+  --ink-dark: #161412;
+  --ink-dark-secondary: #4e4943;
+  --ink-dark-muted: #7c756d;
+
+  /* Accents */
+  --accent-champagne: #e4c896;
+  --accent-bordo: #812020;
+  --accent-bordo-hover: #992929;
+
+  /* Borders */
+  --border-dark: rgba(246, 242, 234, 0.13);
+  --border-light: rgba(22, 20, 18, 0.11);
+  --border-light-strong: rgba(22, 20, 18, 0.24);
+
+  /* Typography */
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif-italic: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --container: 1220px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
