@@ -374,26 +374,28 @@
                 <span class="browser-url">volodiumparfum.ru</span>
                 <div class="browser-controls">
                   <button type="button" class="b-ctrl-btn" id="vol-iphone-toggle" aria-pressed="false">iPhone симулятор</button>
-                  <button type="button" class="b-ctrl-btn" id="vol-expand-btn">Увеличить</button>
+                  <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="b-ctrl-btn">Открыть ↗</a>
                 </div>
               </div>
 
               <div class="browser-stage" id="vol-browser-stage">
                 <div class="vol-viewport">
-                  <div class="vol-mini-bar">
-                    <span>VOLODIUM PARFUM</span>
-                    <span class="vol-mini-badge">LIVE BOUTIQUE</span>
-                  </div>
-                  <div class="vol-slides">
-                    <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum — главный экран" class="vol-slide is-active" loading="lazy" />
-                    <img src="public/images/volodium-slide-2.jpg" alt="Volodium Parfum — коллекция ароматов" class="vol-slide" loading="lazy" />
-                    <img src="public/images/volodium-slide-3.jpg" alt="Volodium Parfum — карточка товара" class="vol-slide" loading="lazy" />
+                  <div class="vol-clean-body">
+                    <span class="vol-live-pill">LIVE BOUTIQUE · 50K+</span>
 
-                    <div class="vol-slide-controls">
-                      <div class="vol-dots" aria-label="Слайды сайта">
-                        <button type="button" class="vol-dot is-active" aria-label="Слайд 1"></button>
-                        <button type="button" class="vol-dot" aria-label="Слайд 2"></button>
-                        <button type="button" class="vol-dot" aria-label="Слайд 3"></button>
+                    <div class="vol-main-row">
+                      <div>
+                        <h3>Volodium Parfum</h3>
+                        <p>Интернет-магазин нишевой парфюмерии под ключ: быстрый каталог, корзина, адаптив под iPhone и оплата.</p>
+                      </div>
+                      <img src="public/images/volodium-icon.svg" alt="Volodium Parfum" class="vol-brand-thumb" />
+                    </div>
+
+                    <div class="vol-bottom-row">
+                      <div class="vol-mini-icons" aria-label="Экраны сайта">
+                        <img src="public/images/volodium-slide-1.jpg" alt="Главный экран" class="vol-mini-icon" loading="lazy" />
+                        <img src="public/images/volodium-slide-2.jpg" alt="Коллекция" class="vol-mini-icon" loading="lazy" />
+                        <img src="public/images/volodium-slide-3.jpg" alt="Карточка товара" class="vol-mini-icon" loading="lazy" />
                       </div>
                       <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="vol-open-pill">Открыть сайт ↗</a>
                     </div>
@@ -405,9 +407,9 @@
             <div class="browser-card-foot">
               <div>
                 <h4>Бутик Volodium Parfum</h4>
-                <p>Полноценный интернет-магазин нишевой парфюмерии под ключ — полистайте экраны или переключите на iPhone-симулятор.</p>
+                <p>Полноценный интернет-магазин нишевой парфюмерии под ключ — переключите на iPhone-симулятор или откройте живой сайт.</p>
               </div>
-              <button type="button" class="b-expand-circle" id="vol-expand-alt" aria-label="Развернуть просмотр">⤢</button>
+              <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="b-expand-circle" aria-label="Открыть сайт Volodium Parfum">↗</a>
             </div>
           </article>
 
@@ -509,19 +511,6 @@
       <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer">ВК</a>
     </div>
   </footer>
-
-  <!-- Модальное окно полноэкранного просмотра -->
-  <div class="preview-modal" id="preview-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="preview-modal-box">
-      <div class="preview-modal-head">
-        <strong>volodiumparfum.ru — Предпросмотр</strong>
-        <button type="button" class="preview-modal-close" id="preview-modal-close" aria-label="Закрыть">✕</button>
-      </div>
-      <div class="preview-modal-body">
-        <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum" id="preview-modal-img" />
-      </div>
-    </div>
-  </div>
 
   <script src="v2.js" defer></script>
 </body>
