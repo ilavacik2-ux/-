@@ -218,6 +218,14 @@ img { display: block; max-width: 100%; }
   letter-spacing: 0.12em;
 }
 
+.m-logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 7px;
+  mix-blend-mode: lighten;
+}
+
 .m-menu-btn {
   display: inline-flex;
   align-items: center;

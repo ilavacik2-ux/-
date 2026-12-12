@@ -1576,10 +1576,12 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
 }
 
 .logo-mark {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 12px rgba(212, 154, 128, 0.25));
+  object-fit: cover;
+  border-radius: 7px;
+  mix-blend-mode: lighten;
 }
 
 .logo-brand {
