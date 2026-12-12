@@ -1174,6 +1174,478 @@ body.m-menu-open .m-overlay-menu {
   .noname-footer { flex-direction: column; gap: 18px; }
 }
 
+/* 4.9. LIVE BROWSER PREVIEW PROJECTS (Volodium + GoshaTurboTech) */
+.m-projects {
+  padding: clamp(90px, 12vh, 140px) var(--gutter);
+  background: #0a0a0a;
+  border-top: 1px solid var(--line);
+}
+
+.m-projects-wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.m-projects-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: clamp(32px, 5vw, 52px);
+}
+
+.m-projects-title {
+  font-family: var(--display);
+  font-size: clamp(46px, 6.2vw, 88px);
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.m-projects-sub {
+  max-width: 440px;
+  font-size: 14.5px;
+  color: #9e9e9e;
+  line-height: 1.55;
+}
+
+.m-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  align-items: stretch;
+}
+
+.browser-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  padding: clamp(18px, 2.2vw, 24px);
+  background: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.browser-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.browser-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.browser-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.browser-avatar--round { border-radius: 50%; }
+
+.browser-identity strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.browser-identity span {
+  display: block;
+  font-size: 12.5px;
+  color: #8f8f98;
+}
+
+.browser-followers {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e5e5ea;
+  white-space: nowrap;
+}
+
+.browser-window {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #18181b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.browser-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+
+.b-dot-r { background: #ff5f56; }
+.b-dot-y { background: #ffbd2e; }
+.b-dot-g { background: #27c93f; }
+
+.browser-url {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+  color: #c7c7cc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.browser-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.b-ctrl-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e5e5ea;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.b-ctrl-btn:hover,
+.b-ctrl-btn.is-active {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-color: #ffffff;
+}
+
+/* Interactive Volodium Viewport */
+.browser-stage {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  background: #09090b;
+  transition: padding 0.35s ease;
+}
+
+.browser-stage.is-iphone {
+  padding: 18px 12px;
+  background: radial-gradient(circle at center, rgba(212, 154, 128, 0.12), #070708 75%);
+}
+
+.vol-viewport {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.4s ease, box-shadow 0.4s ease;
+}
+
+.browser-stage.is-iphone .vol-viewport {
+  width: min(100%, 300px);
+  border-radius: 28px;
+  border: 6px solid #242428;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+.vol-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(12, 10, 11, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f3ece5;
+}
+
+.vol-mini-badge {
+  color: #d49a80;
+  font-weight: 600;
+}
+
+.vol-slides {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #140d0e;
+}
+
+.browser-stage.is-iphone .vol-slides {
+  aspect-ratio: 4 / 5;
+}
+
+.vol-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+
+.vol-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vol-slide-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.vol-dots {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.vol-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.vol-dot.is-active {
+  background: #ffffff;
+  transform: scale(1.25);
+}
+
+.vol-open-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.vol-open-pill:hover {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+/* GoshaTurboTech Redesign Card */
+.gosha-viewport {
+  padding: clamp(24px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(255, 100, 37, 0.16), transparent 65%),
+    #0e0e11;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  flex: 1;
+}
+
+.gosha-progress-pill {
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #ff4d1c;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gosha-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.gosha-main-row h3 {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 800;
+  line-height: 0.94;
+  color: #ffffff;
+}
+
+.gosha-main-row p {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #b4b4bc;
+  max-width: 340px;
+}
+
+.gosha-shield-thumb {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 12px 24px rgba(255, 77, 28, 0.25));
+}
+
+.gosha-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gosha-tags span {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4dc;
+}
+
+.browser-card-foot {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.browser-card-foot h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.browser-card-foot p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9e9e9e;
+  max-width: 410px;
+}
+
+.b-expand-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.b-expand-circle:hover {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+/* Fullscreen Preview Modal */
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(6, 6, 8, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.preview-modal.is-open { display: grid; }
+
+.preview-modal-box {
+  width: min(100%, 1040px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+}
+
+.preview-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #18181c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.preview-modal-head strong {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.preview-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.preview-modal-body {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0a0a0b;
+}
+
+.preview-modal-body img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .m-projects-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .m-skill-item, .m-giant-name span, .m-finale-huge span { transition: none; }

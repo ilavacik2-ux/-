@@ -69,6 +69,7 @@
       <a href="#skills" data-close-menu>НАВЫКИ</a>
       <a href="#cards-stage" data-close-menu>СТАНДАРТЫ</a>
       <a href="#process-v2" data-close-menu>ПРОЦЕСС</a>
+      <a href="#projects-v2" data-close-menu>ПРОЕКТЫ</a>
       <a href="brief.html">АНКЕТА</a>
       <a href="index.html" class="m-switch-ver">Перейти к версии 1</a>
     </nav>
@@ -339,6 +340,132 @@
       </div>
     </section>
 
+    <!-- 4.9. ЖИВОЙ ПРОСМОТР ПРОЕКТОВ В ОКНЕ БРАУЗЕРА (iPhone симулятор + Увеличить) -->
+    <section class="m-projects" id="projects-v2" aria-label="Живые проекты">
+      <div class="m-projects-wrap">
+        <div class="m-projects-head" data-reveal>
+          <h2 class="m-projects-title">ЖИВЫЕ ПРОЕКТЫ</h2>
+          <p class="m-projects-sub">
+            Реальные запуски для брендов с большой аудиторией. Переключайте вид на iPhone или открывайте в полный экран.
+          </p>
+        </div>
+
+        <div class="m-projects-grid">
+          <!-- Карточка 1: VOLODIUM PARFUM -->
+          <article class="browser-card" data-reveal>
+            <div class="browser-card-top">
+              <div class="browser-identity">
+                <img src="public/images/volodium-icon.svg" alt="Volodium Parfum" class="browser-avatar" />
+                <div>
+                  <strong>Volodium Parfum</strong>
+                  <span>Бренд Владимира Вацика · @vatsiik</span>
+                </div>
+              </div>
+              <span class="browser-followers">50 000+ подписчиков</span>
+            </div>
+
+            <div class="browser-window">
+              <div class="browser-toolbar">
+                <span class="browser-dots" aria-hidden="true">
+                  <i class="b-dot-r"></i>
+                  <i class="b-dot-y"></i>
+                  <i class="b-dot-g"></i>
+                </span>
+                <span class="browser-url">volodiumparfum.ru</span>
+                <div class="browser-controls">
+                  <button type="button" class="b-ctrl-btn" id="vol-iphone-toggle" aria-pressed="false">iPhone симулятор</button>
+                  <button type="button" class="b-ctrl-btn" id="vol-expand-btn">Увеличить</button>
+                </div>
+              </div>
+
+              <div class="browser-stage" id="vol-browser-stage">
+                <div class="vol-viewport">
+                  <div class="vol-mini-bar">
+                    <span>VOLODIUM PARFUM</span>
+                    <span class="vol-mini-badge">LIVE BOUTIQUE</span>
+                  </div>
+                  <div class="vol-slides">
+                    <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum — главный экран" class="vol-slide is-active" loading="lazy" />
+                    <img src="public/images/volodium-slide-2.jpg" alt="Volodium Parfum — коллекция ароматов" class="vol-slide" loading="lazy" />
+                    <img src="public/images/volodium-slide-3.jpg" alt="Volodium Parfum — карточка товара" class="vol-slide" loading="lazy" />
+
+                    <div class="vol-slide-controls">
+                      <div class="vol-dots" aria-label="Слайды сайта">
+                        <button type="button" class="vol-dot is-active" aria-label="Слайд 1"></button>
+                        <button type="button" class="vol-dot" aria-label="Слайд 2"></button>
+                        <button type="button" class="vol-dot" aria-label="Слайд 3"></button>
+                      </div>
+                      <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="vol-open-pill">Открыть сайт ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="browser-card-foot">
+              <div>
+                <h4>Бутик Volodium Parfum</h4>
+                <p>Полноценный интернет-магазин нишевой парфюмерии под ключ — полистайте экраны или переключите на iPhone-симулятор.</p>
+              </div>
+              <button type="button" class="b-expand-circle" id="vol-expand-alt" aria-label="Развернуть просмотр">⤢</button>
+            </div>
+          </article>
+
+          <!-- Карточка 2: GOSHATURBOTECH -->
+          <article class="browser-card" data-reveal>
+            <div class="browser-card-top">
+              <div class="browser-identity">
+                <img src="public/images/gosha-avatar.jpg" alt="GoshaTurboTech" class="browser-avatar browser-avatar--round" />
+                <div>
+                  <strong>GoshaTurboTech</strong>
+                  <span>@goshaturbotech · Авто-проект</span>
+                </div>
+              </div>
+              <span class="browser-followers">150 000+ подписчиков</span>
+            </div>
+
+            <div class="browser-window">
+              <div class="browser-toolbar">
+                <span class="browser-dots" aria-hidden="true">
+                  <i class="b-dot-r"></i>
+                  <i class="b-dot-y"></i>
+                  <i class="b-dot-g"></i>
+                </span>
+                <span class="browser-url">goshaturbotech.pro [REDESIGN]</span>
+                <span class="b-ctrl-btn">IN PROGRESS</span>
+              </div>
+
+              <div class="gosha-viewport">
+                <span class="gosha-progress-pill">NEW REDESIGN IN PROGRESS</span>
+
+                <div class="gosha-main-row">
+                  <div>
+                    <h3>GoshaTurboTech</h3>
+                    <p>Масштабное обновление сайта для автомобильного блогера с аудиторией 150 000+: дерзкая типографика, промо-лендинг и конфигуратор.</p>
+                  </div>
+                  <img src="public/images/gosha-preview.png" alt="Щит GoshaTurboTech" class="gosha-shield-thumb" loading="lazy" />
+                </div>
+
+                <div class="gosha-tags">
+                  <span>Brutal Typography</span>
+                  <span>Mobile-First</span>
+                  <span>150K+ Audience</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="browser-card-foot">
+              <div>
+                <h4>GoshaTurboTech (Новый релиз)</h4>
+                <p>Полная переработка архитектуры, тёмная автомобильная эстетика и быстрая подача под рекламный трафик.</p>
+              </div>
+              <a href="brief.html" class="b-expand-circle" aria-label="Заказать похожий проект">↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. ПОРТРЕТ + МАНИФЕСТ (как на 10 фото) -->
     <section class="m-manifest" id="manifest">
       <div class="m-manifest-grid">
@@ -365,7 +492,7 @@
     <!-- 6. MONTOYA GIANT FINALE -->
     <section class="m-finale">
       <div class="m-finale-inner" data-reveal>
-        <p class="m-finale-sub">ОТ АНКЕТЫ ИЗ 4 ШАГОВ ДО ЗАПУСКА НА ДОМЕНЕ</p>
+        <p class="m-finale-sub">ОТ АНКЕТЫ ИЗ 6 ШАГОВ ДО ЗАПУСКА НА ДОМЕНЕ</p>
         <a href="brief.html" class="m-finale-huge" data-cursor-text="[ БРИФ ]" aria-label="Перейти к анкете проекта">
           <span>С</span><span>В</span><span>О</span><span>Й</span><span>&nbsp;</span><span>С</span><span>А</span><span>Й</span><span>Т</span>
         </a>
@@ -382,6 +509,19 @@
       <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer">ВК</a>
     </div>
   </footer>
+
+  <!-- Модальное окно полноэкранного просмотра -->
+  <div class="preview-modal" id="preview-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="preview-modal-box">
+      <div class="preview-modal-head">
+        <strong>volodiumparfum.ru — Предпросмотр</strong>
+        <button type="button" class="preview-modal-close" id="preview-modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="preview-modal-body">
+        <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum" id="preview-modal-img" />
+      </div>
+    </div>
+  </div>
 
   <script src="v2.js" defer></script>
 </body>

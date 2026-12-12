@@ -332,4 +332,80 @@
       requestAnimationFrame(drawSnow);
     }
   }
+
+  // 7. Live Browser Project Preview (iPhone Simulator + Slides + Fullscreen Modal)
+  var browserStage = document.getElementById('vol-browser-stage');
+  var iphoneBtn = document.getElementById('vol-iphone-toggle');
+  var expandBtn = document.getElementById('vol-expand-btn');
+  var volSlides = Array.prototype.slice.call(document.querySelectorAll('.vol-slide'));
+  var volDots = Array.prototype.slice.call(document.querySelectorAll('.vol-dot'));
+  var currentSlide = 0;
+
+  function setVolSlide(idx) {
+    currentSlide = idx;
+    for (var i = 0; i < volSlides.length; i++) {
+      volSlides[i].classList.toggle('is-active', i === idx);
+    }
+    for (var j = 0; j < volDots.length; j++) {
+      volDots[j].classList.toggle('is-active', j === idx);
+    }
+  }
+
+  if (volSlides.length) {
+    volDots.forEach(function (dot, idx) {
+      dot.addEventListener('click', function () {
+        setVolSlide(idx);
+      });
+    });
+
+    setInterval(function () {
+      if (!document.hidden) {
+        setVolSlide((currentSlide + 1) % volSlides.length);
+      }
+    }, 4500);
+  }
+
+  if (iphoneBtn && browserStage) {
+    iphoneBtn.addEventListener('click', function () {
+      var isMobile = browserStage.classList.toggle('is-iphone');
+      iphoneBtn.classList.toggle('is-active', isMobile);
+      iphoneBtn.setAttribute('aria-pressed', isMobile ? 'true' : 'false');
+    });
+  }
+
+  var previewModal = document.getElementById('preview-modal');
+  var previewImg = document.getElementById('preview-modal-img');
+  var previewClose = document.getElementById('preview-modal-close');
+  var previewExpandAlt = document.getElementById('vol-expand-alt');
+
+  function openPreviewModal() {
+    if (!previewModal || !previewImg) return;
+    var active = volSlides[currentSlide] || volSlides[0];
+    if (active) {
+      previewImg.src = active.getAttribute('src') || '';
+      previewImg.alt = active.getAttribute('alt') || 'Volodium Parfum';
+    }
+    previewModal.classList.add('is-open');
+    previewModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closePreviewModal() {
+    if (!previewModal) return;
+    previewModal.classList.remove('is-open');
+    previewModal.setAttribute('aria-hidden', 'true');
+  }
+
+  if (expandBtn) expandBtn.addEventListener('click', openPreviewModal);
+  if (previewExpandAlt) previewExpandAlt.addEventListener('click', openPreviewModal);
+  if (previewClose) previewClose.addEventListener('click', closePreviewModal);
+  if (previewModal) {
+    previewModal.addEventListener('click', function (e) {
+      if (e.target === previewModal) closePreviewModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && previewModal && previewModal.classList.contains('is-open')) {
+      closePreviewModal();
+    }
+  });
 })();
