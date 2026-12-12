@@ -219,11 +219,11 @@ img { display: block; max-width: 100%; }
 }
 
 .m-logo img {
-  width: 34px;
-  height: 34px;
+  height: 38px;
+  width: auto;
   object-fit: cover;
-  border-radius: 7px;
-  mix-blend-mode: lighten;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .m-menu-btn {
