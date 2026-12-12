@@ -1800,14 +1800,114 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
 
 .brief-page-sub {
   margin: 14px auto 0;
-  max-width: 520px;
+  max-width: 680px;
   font-size: 15.5px;
   color: var(--ink-light-muted);
-  line-height: 1.6;
+  line-height: 1.65;
+}
+
+.brief-builder-single {
+  max-width: 780px;
+  margin-inline: auto;
 }
 
 .brief-console--wide {
   box-shadow: 0 36px 90px rgba(0, 0, 0, 0.48);
+}
+
+.brief-console--snowy {
+  position: relative;
+  margin-top: 14px;
+}
+
+.brief-snow-cap {
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  right: 16px;
+  height: 22px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(255, 255, 255, 0.16));
+}
+
+.brief-snow-cap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Festive Garland in Brief */
+.garland-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  z-index: 69;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 214, 153, 0.06) 0%, transparent 100%);
+}
+
+.garland-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+}
+
+.garland-bulbs {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3.5vw;
+}
+
+.g-bulb {
+  position: relative;
+  width: 7px;
+  height: 11px;
+  border-radius: 50% 50% 45% 45%;
+  transform: translateY(var(--y, 14px));
+  animation: garland-twinkle 4.2s ease-in-out infinite;
+}
+
+.g-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 3.5px;
+  background: #2f2f2f;
+  border-radius: 1px;
+}
+
+.g-bulb--warm {
+  background: #fff4dc;
+  box-shadow: 0 0 14px 3px rgba(255, 241, 214, 0.72), 0 0 28px 6px rgba(255, 224, 160, 0.25);
+  animation-delay: 0s;
+}
+.g-bulb--bronze {
+  background: #e2a88d;
+  box-shadow: 0 0 14px 3px rgba(212, 154, 128, 0.68), 0 0 26px 5px rgba(212, 154, 128, 0.22);
+  animation-delay: 1.05s;
+}
+.g-bulb--crimson {
+  background: #ef233c;
+  box-shadow: 0 0 14px 3px rgba(239, 35, 60, 0.65), 0 0 26px 5px rgba(239, 35, 60, 0.22);
+  animation-delay: 2.1s;
+}
+.g-bulb--gold {
+  background: #ffd166;
+  box-shadow: 0 0 14px 3px rgba(255, 209, 102, 0.72), 0 0 28px 6px rgba(255, 209, 102, 0.25);
+  animation-delay: 3.15s;
+}
+
+@keyframes garland-twinkle {
+  0%, 100% { opacity: 0.42; filter: brightness(0.85); }
+  50% { opacity: 1; filter: brightness(1.18); }
 }
 
 .feature-chips {

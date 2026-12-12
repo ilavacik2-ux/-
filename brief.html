@@ -16,6 +16,27 @@
 </head>
 <body class="brief-page-body" style="background:#0a0a0b;color:#faf6f0">
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1440 44" preserveAspectRatio="none">
+      <path d="M0,4 Q120,34 240,6 T480,6 T720,6 T960,6 T1200,6 T1440,4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+    </svg>
+    <div class="garland-bulbs">
+      <span class="g-bulb g-bulb--warm" style="--y:14px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:22px"></span>
+      <span class="g-bulb g-bulb--crimson" style="--y:12px"></span>
+      <span class="g-bulb g-bulb--bronze" style="--y:20px"></span>
+      <span class="g-bulb g-bulb--warm" style="--y:24px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:11px"></span>
+      <span class="g-bulb g-bulb--crimson" style="--y:21px"></span>
+      <span class="g-bulb g-bulb--warm" style="--y:23px"></span>
+      <span class="g-bulb g-bulb--bronze" style="--y:12px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:22px"></span>
+      <span class="g-bulb g-bulb--crimson" style="--y:20px"></span>
+      <span class="g-bulb g-bulb--warm" style="--y:13px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:23px"></span>
+      <span class="g-bulb g-bulb--bronze" style="--y:14px"></span>
+    </div>
+  </div>
 
   <header class="brief-topbar">
     <div class="container brief-topbar-inner">
@@ -43,16 +64,23 @@
   <main class="brief-page-main section--wine">
     <div class="container">
       <div class="brief-page-head">
-        <span class="hero-eyebrow">Конструктор проекта · 6 быстрых шагов</span>
         <h1 class="brief-page-title">Соберите бриф <em>под ваш запуск</em></h1>
         <p class="brief-page-sub">
-          Работаю без менеджеров первичной обработки — ваш бриф попадёт напрямую ко мне в Telegram.
+          Работаю без менеджеров первичной обработки —<br />
+          ваш бриф попадёт напрямую ко мне в Telegram.
         </p>
       </div>
 
-      <div class="brief-builder-grid">
-        <!-- ЛЕВАЯ КОЛОНКА: 6-ШАГОВЫЙ КОНФИГУРАТОР -->
-        <div class="brief-console brief-console--wide">
+      <div class="brief-builder-single">
+        <!-- 6-ШАГОВЫЙ КОНФИГУРАТОР СО СНЕЖКОМ СВЕРХУ -->
+        <div class="brief-console brief-console--wide brief-console--snowy">
+          <div class="brief-snow-cap" aria-hidden="true">
+            <svg viewBox="0 0 800 28" preserveAspectRatio="none">
+              <path d="M0,20 C60,6 120,24 190,14 C260,4 320,22 400,12 C480,2 540,22 620,13 C690,5 745,20 800,14 L800,0 L0,0 Z" fill="rgba(255, 250, 245, 0.92)"/>
+              <path d="M0,12 C75,2 140,18 210,9 C290,1 355,16 440,8 C520,2 590,16 670,9 C730,4 770,13 800,9 L800,0 L0,0 Z" fill="#ffffff"/>
+            </svg>
+          </div>
+
           <div class="console-progress-head">
             <span class="console-step-text" id="quiz-step-label">Шаг 1 из 6</span>
             <div class="console-bar" aria-hidden="true">
@@ -232,46 +260,6 @@
             </div>
           </div>
         </div>
-
-        <!-- ПРАВАЯ КОЛОНКА: ЖИВОЙ ПАСПОРТ ПРОЕКТА -->
-        <aside class="brief-passport" aria-label="Сводка вашего проекта">
-          <div class="passport-head">
-            <span class="passport-dot" aria-hidden="true"></span>
-            <span>Паспорт проекта</span>
-          </div>
-
-          <dl class="passport-list">
-            <div class="passport-row">
-              <dt>Формат</dt>
-              <dd id="sum-format">Интернет-магазин / бутик</dd>
-            </div>
-            <div class="passport-row">
-              <dt>Трафик</dt>
-              <dd id="sum-traffic">Instagram / реклама у блогеров</dd>
-            </div>
-            <div class="passport-row">
-              <dt>Цель</dt>
-              <dd id="sum-goal">Заявка в Telegram / мессенджер</dd>
-            </div>
-            <div class="passport-row">
-              <dt>Стиль</dt>
-              <dd id="sum-style">Total Black минимализм</dd>
-            </div>
-            <div class="passport-row">
-              <dt>Срок</dt>
-              <dd id="sum-timeline">Стандарт (2–3 недели)</dd>
-            </div>
-            <div class="passport-row">
-              <dt>Модули</dt>
-              <dd id="sum-features">Мобильная адаптация PRO, Защита под 152-ФЗ</dd>
-            </div>
-          </dl>
-
-          <div class="passport-foot">
-            <strong>1-на-1 без менеджеров</strong>
-            <p>После отправки разберу конкурентов в вашей нише и пришлю план структуры.</p>
-          </div>
-        </aside>
       </div>
     </div>
   </main>
