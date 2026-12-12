@@ -242,7 +242,7 @@
     requestAnimationFrame(renderCursor);
   }
 
-  // 6. Subtle New Year snowfall
+  // 6. Realistic 3-layer soft bokeh snowfall
   var snowCanvas = document.getElementById('snow-canvas');
   if (snowCanvas && !prefersReducedMotion) {
     var ctx = snowCanvas.getContext('2d');
@@ -250,7 +250,8 @@
       var width = 0;
       var height = 0;
       var flakes = [];
-      var flakeCount = window.innerWidth < 768 ? 22 : 38;
+      var flakeCount = window.innerWidth < 768 ? 28 : 48;
+      var windPhase = 0;
 
       function resizeSnow() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -264,15 +265,23 @@
       }
 
       function createFlake(startRandomY) {
+        // 0 = far/small, 1 = mid, 2 = near/soft bokeh
+        var layerRoll = Math.random();
+        var layer = layerRoll < 0.55 ? 0 : layerRoll < 0.88 ? 1 : 2;
+        var radius = layer === 0 ? 1.4 + Math.random() * 1.4 : layer === 1 ? 3.0 + Math.random() * 2.0 : 5.5 + Math.random() * 3.5;
+        var vy = layer === 0 ? 0.25 + Math.random() * 0.25 : layer === 1 ? 0.45 + Math.random() * 0.35 : 0.7 + Math.random() * 0.45;
+        var alpha = layer === 0 ? 0.18 + Math.random() * 0.16 : layer === 1 ? 0.22 + Math.random() * 0.18 : 0.12 + Math.random() * 0.14;
+
         return {
           x: Math.random() * (width || window.innerWidth),
-          y: startRandomY ? Math.random() * (height || window.innerHeight) : -10,
-          r: 1.1 + Math.random() * 2.1,
-          vy: 0.35 + Math.random() * 0.65,
-          vx: (Math.random() - 0.5) * 0.25,
+          y: startRandomY ? Math.random() * (height || window.innerHeight) : -radius * 2,
+          r: radius,
+          vy: vy,
+          vxBase: (Math.random() - 0.35) * 0.22,
           sway: Math.random() * Math.PI * 2,
-          swaySpeed: 0.008 + Math.random() * 0.014,
-          alpha: 0.16 + Math.random() * 0.34,
+          swaySpeed: 0.006 + Math.random() * 0.012,
+          swayAmp: layer === 0 ? 0.18 : layer === 1 ? 0.32 : 0.48,
+          alpha: alpha,
         };
       }
 
@@ -284,23 +293,31 @@
 
       function drawSnow() {
         ctx.clearRect(0, 0, width, height);
+        windPhase += 0.004;
+        var globalWind = Math.sin(windPhase) * 0.22;
+
         for (var i = 0; i < flakes.length; i++) {
           var f = flakes[i];
           f.sway += f.swaySpeed;
-          f.x += f.vx + Math.sin(f.sway) * 0.28;
+          f.x += f.vxBase + globalWind + Math.sin(f.sway) * f.swayAmp;
           f.y += f.vy;
 
-          if (f.y > height + 10) {
+          if (f.y > height + f.r * 2) {
             flakes[i] = createFlake(false);
-          } else if (f.x > width + 10) {
-            f.x = -10;
-          } else if (f.x < -10) {
-            f.x = width + 10;
+          } else if (f.x > width + f.r * 2) {
+            f.x = -f.r * 2;
+          } else if (f.x < -f.r * 2) {
+            f.x = width + f.r * 2;
           }
+
+          var grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+          grad.addColorStop(0, 'rgba(255, 255, 255, ' + f.alpha.toFixed(2) + ')');
+          grad.addColorStop(0.45, 'rgba(255, 255, 255, ' + (f.alpha * 0.45).toFixed(2) + ')');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha.toFixed(2) + ')';
+          ctx.fillStyle = grad;
           ctx.fill();
         }
         requestAnimationFrame(drawSnow);
