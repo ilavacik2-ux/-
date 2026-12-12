@@ -1646,8 +1646,148 @@ body.m-menu-open .m-overlay-menu {
   .m-projects-grid { grid-template-columns: 1fr; }
 }
 
+/* Festive Snowmobile Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #141012 0%, #070708 75%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.75s ease;
+}
+
+.preloader.is-done {
+  opacity: 0;
+  transform: translateY(-3%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-stage {
+  position: relative;
+  width: min(92vw, 680px);
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+
+.preloader-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px;
+}
+
+.preloader-logo-img {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 8px 24px rgba(212, 154, 128, 0.35));
+}
+
+.preloader-logo-text {
+  font-family: var(--display);
+  font-size: clamp(44px, 7vw, 68px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.preloader-snowdrift {
+  position: absolute;
+  inset: -6px -12px;
+  z-index: 2;
+  pointer-events: none;
+  animation: snow-uncover 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.preloader-snowdrift svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 8px 20px rgba(255, 255, 255, 0.25));
+}
+
+.preloader-sled {
+  position: absolute;
+  left: -180px;
+  bottom: 34px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  animation: snowmobile-ride 2.25s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+.sled-svg {
+  width: 140px;
+  height: 64px;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
+}
+
+.sled-spray {
+  position: relative;
+  width: 48px;
+  height: 40px;
+  margin-right: -12px;
+}
+
+.sled-spray span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: spray-fly 0.55s linear infinite;
+}
+
+.sled-spray span:nth-child(1) { right: 6px; bottom: 8px; animation-delay: 0s; }
+.sled-spray span:nth-child(2) { right: 14px; bottom: 14px; width: 4px; height: 4px; animation-delay: 0.1s; }
+.sled-spray span:nth-child(3) { right: 10px; bottom: 20px; width: 5px; height: 5px; animation-delay: 0.2s; }
+.sled-spray span:nth-child(4) { right: 22px; bottom: 10px; width: 7px; height: 7px; opacity: 0.6; animation-delay: 0.3s; }
+.sled-spray span:nth-child(5) { right: 18px; bottom: 24px; width: 4px; height: 4px; animation-delay: 0.15s; }
+.sled-spray span:nth-child(6) { right: 28px; bottom: 18px; width: 5px; height: 5px; animation-delay: 0.35s; }
+
+.preloader-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.preloader-skip:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+@keyframes snowmobile-ride {
+  0% { transform: translateX(-80px) translateY(2px); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: translateX(340px) translateY(-4px) rotate(-2deg); }
+  88% { opacity: 1; }
+  100% { transform: translateX(880px) translateY(0); opacity: 0; }
+}
+
+@keyframes snow-uncover {
+  0%, 28% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateX(0); }
+  65% { clip-path: inset(0 0 0 100%); opacity: 0.35; transform: translateX(26px); }
+  100% { clip-path: inset(0 0 0 100%); opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes spray-fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  100% { transform: translate(-28px, -18px) scale(0.2); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .m-skill-item, .m-giant-name span, .m-finale-huge span { transition: none; }
-  .snow-canvas { display: none; }
+  .snow-canvas, .preloader { display: none; }
 }

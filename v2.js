@@ -5,6 +5,26 @@
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0. Festive Snowmobile Preloader
+  var preloader = document.getElementById('v2-preloader');
+  var preloaderSkip = document.getElementById('preloader-skip');
+
+  function hidePreloader() {
+    if (!preloader || preloader.classList.contains('is-done')) return;
+    preloader.classList.add('is-done');
+  }
+
+  if (preloader) {
+    if (prefersReducedMotion) {
+      hidePreloader();
+    } else {
+      setTimeout(hidePreloader, 2850);
+    }
+    if (preloaderSkip) {
+      preloaderSkip.addEventListener('click', hidePreloader);
+    }
+  }
+
   // 1. Fullscreen Menu
   var menuBtn = document.getElementById('m-menu-toggle');
   var overlayMenu = document.getElementById('m-overlay-menu');
