@@ -5,23 +5,103 @@
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0. Festive Snowmobile Preloader
+  // 0. Cinematic Blizzard Preloader (Canvas particles blow away to reveal VATCIK)
   var preloader = document.getElementById('v2-preloader');
   var preloaderSkip = document.getElementById('preloader-skip');
+  var preloaderCanvas = document.getElementById('preloader-canvas');
+  var preloaderLogo = document.getElementById('preloader-logo');
+  var preloaderBarFill = document.getElementById('preloader-bar-fill');
+  var preloaderPct = document.getElementById('preloader-pct');
+  var preloaderDone = false;
 
   function hidePreloader() {
-    if (!preloader || preloader.classList.contains('is-done')) return;
+    if (!preloader || preloaderDone) return;
+    preloaderDone = true;
     preloader.classList.add('is-done');
   }
 
   if (preloader) {
-    if (prefersReducedMotion) {
-      hidePreloader();
-    } else {
-      setTimeout(hidePreloader, 2850);
-    }
     if (preloaderSkip) {
       preloaderSkip.addEventListener('click', hidePreloader);
+    }
+
+    if (prefersReducedMotion || !preloaderCanvas) {
+      hidePreloader();
+    } else {
+      var pCtx = preloaderCanvas.getContext('2d');
+      var pw = window.innerWidth;
+      var ph = window.innerHeight;
+      var pdpr = Math.min(window.devicePixelRatio || 1, 2);
+      preloaderCanvas.width = Math.floor(pw * pdpr);
+      preloaderCanvas.height = Math.floor(ph * pdpr);
+      if (pCtx) pCtx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
+
+      var stormParticles = [];
+      var stormCount = pw < 768 ? 140 : 240;
+      for (var p = 0; p < stormCount; p++) {
+        var nearCenter = p < stormCount * 0.72;
+        stormParticles.push({
+          x: nearCenter ? pw * 0.5 + (Math.random() - 0.5) * 420 : Math.random() * pw,
+          y: nearCenter ? ph * 0.5 + (Math.random() - 0.5) * 200 : Math.random() * ph,
+          r: 2 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: (Math.random() - 0.5) * 0.9,
+          alpha: 0.35 + Math.random() * 0.55,
+          isGold: Math.random() < 0.14,
+        });
+      }
+
+      var startTime = performance.now();
+      var totalDuration = 2600;
+
+      function renderBlizzard(now) {
+        if (preloaderDone) return;
+        var elapsed = now - startTime;
+        var progress = Math.min(1, elapsed / totalDuration);
+
+        if (preloaderBarFill) preloaderBarFill.style.width = Math.round(progress * 100) + '%';
+        if (preloaderPct) preloaderPct.textContent = String(Math.round(progress * 100)).padStart(2, '0') + '%';
+
+        // Reveal logo after 25% when wind starts clearing the center
+        if (progress > 0.25 && preloaderLogo && !preloaderLogo.classList.contains('is-revealed')) {
+          preloaderLogo.classList.add('is-revealed');
+        }
+
+        if (pCtx) {
+          pCtx.clearRect(0, 0, pw, ph);
+          var windForce = progress > 0.2 ? (progress - 0.2) * 18 : 0;
+
+          for (var i = 0; i < stormParticles.length; i++) {
+            var sp = stormParticles[i];
+            sp.vx += windForce * 0.085 + (Math.random() - 0.45) * 0.12;
+            sp.vy += (Math.random() - 0.52) * 0.18;
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+
+            var fade = progress > 0.55 ? Math.max(0, 1 - (progress - 0.55) / 0.45) : 1;
+            var a = sp.alpha * fade;
+            if (a <= 0.01) continue;
+
+            var rgb = sp.isGold ? '255, 218, 160' : '255, 255, 255';
+            var grad = pCtx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.r);
+            grad.addColorStop(0, 'rgba(' + rgb + ', ' + a.toFixed(2) + ')');
+            grad.addColorStop(1, 'rgba(' + rgb + ', 0)');
+
+            pCtx.beginPath();
+            pCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            pCtx.fillStyle = grad;
+            pCtx.fill();
+          }
+        }
+
+        if (progress >= 1) {
+          setTimeout(hidePreloader, 220);
+          return;
+        }
+        requestAnimationFrame(renderBlizzard);
+      }
+
+      requestAnimationFrame(renderBlizzard);
     }
   }
 
