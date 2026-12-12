@@ -16,19 +16,26 @@
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
-  <div class="garland-bar" aria-hidden="true">
-    <span class="g-bulb g-bulb--warm"></span>
-    <span class="g-bulb g-bulb--bronze"></span>
-    <span class="g-bulb g-bulb--crimson"></span>
-    <span class="g-bulb g-bulb--warm"></span>
-    <span class="g-bulb g-bulb--gold"></span>
-    <span class="g-bulb g-bulb--bronze"></span>
-    <span class="g-bulb g-bulb--warm"></span>
-    <span class="g-bulb g-bulb--crimson"></span>
-    <span class="g-bulb g-bulb--gold"></span>
-    <span class="g-bulb g-bulb--bronze"></span>
-    <span class="g-bulb g-bulb--warm"></span>
-    <span class="g-bulb g-bulb--crimson"></span>
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1440 44" preserveAspectRatio="none">
+      <path d="M0,4 Q120,34 240,6 T480,6 T720,6 T960,6 T1200,6 T1440,4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+    </svg>
+    <div class="garland-bulbs">
+      <span class="g-bulb g-bulb--warm" style="--y:14px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:22px"></span>
+      <span class="g-bulb g-bulb--crimson" style="--y:12px"></span>
+      <span class="g-bulb g-bulb--bronze" style="--y:20px"></span>
+      <span class="g-bulb g-bulb--warm" style="--y:24px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:11px"></span>
+      <span class="g-bulb g-bulb--crimson" style="--y:21px"></span>
+      <span class="g-bulb g-bulb--warm" style="--y:23px"></span>
+      <span class="g-bulb g-bulb--bronze" style="--y:12px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:22px"></span>
+      <span class="g-bulb g-bulb--crimson" style="--y:20px"></span>
+      <span class="g-bulb g-bulb--warm" style="--y:13px"></span>
+      <span class="g-bulb g-bulb--gold" style="--y:23px"></span>
+      <span class="g-bulb g-bulb--bronze" style="--y:14px"></span>
+    </div>
   </div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
     <span class="cursor-label" id="cursor-label"></span>
