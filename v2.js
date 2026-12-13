@@ -87,6 +87,13 @@
   var heroInner = document.querySelector('.m-hero-center-inner');
   var scrollProgressBar = document.getElementById('scroll-progress-bar');
 
+  var rocketStage = document.getElementById('rocket-transition');
+  var rtRocket = document.getElementById('rt-rocket');
+  var rtVoidGlow = document.getElementById('rt-void-glow');
+  var rtShockwave = document.getElementById('rt-shockwave');
+  var rtExplosion = document.getElementById('rt-explosion');
+  var projectsV2 = document.getElementById('projects-v2');
+
   var isDesktop = function () {
     return window.innerWidth > 900;
   };
@@ -100,6 +107,8 @@
     var currentNoname = 0;
     var targetManifest = 0;
     var currentManifest = 0;
+    var targetRocket = 0;
+    var currentRocket = 0;
 
     function computeTargets() {
       var vh = window.innerHeight || 900;
@@ -145,6 +154,12 @@
         // Progress from 0 when top enters bottom of screen -> 1 when top reaches 25% of viewport
         var sRaw = (vh - sRect.top) / (vh * 0.78);
         targetSheet = Math.min(1, Math.max(0, sRaw));
+      }
+
+      if (rocketStage) {
+        var rRect = rocketStage.getBoundingClientRect();
+        var rScroll = Math.max(1, rocketStage.offsetHeight - vh);
+        targetRocket = Math.min(1, Math.max(0, -rRect.top / rScroll));
       }
     }
 
@@ -215,6 +230,60 @@
         if (sheetSweep) {
           var sPct = 15 + 85 * currentSheet;
           sheetSweep.style.setProperty('--p', sPct.toFixed(1) + '%');
+        }
+      }
+
+      // Rocket flight through empty void -> fullscreen explosion -> reveal #projects-v2
+      if (rocketStage && rtRocket && rtExplosion && rtShockwave) {
+        currentRocket += (targetRocket - currentRocket) * 0.14;
+        var rp = currentRocket;
+
+        // 1. Flight phase (0 -> 0.56)
+        var f = Math.min(1, rp / 0.56);
+        var fEase = f * f * (3 - 2 * f);
+        var rx = -32 + 32 * fEase; // vw
+        var ry = -38 + 40 * fEase; // vh
+        var rScale = 0.6 + 0.85 * fEase;
+        var rOp = rp < 0.02 ? rp / 0.02 : (rp < 0.54 ? 1 : Math.max(0, 1 - (rp - 0.54) / 0.06));
+        rtRocket.style.transform =
+          'translate3d(' + rx.toFixed(2) + 'vw, ' + ry.toFixed(2) + 'vh, 0) rotate(115deg) scale(' + rScale.toFixed(3) + ')';
+        rtRocket.style.opacity = rOp.toFixed(3);
+
+        if (rtVoidGlow) {
+          var glowOp = rp < 0.56 ? Math.min(0.9, fEase * 0.9) : Math.max(0, 0.9 - (rp - 0.56) / 0.25);
+          rtVoidGlow.style.opacity = glowOp.toFixed(3);
+          rtVoidGlow.style.transform = 'scale(' + (0.4 + 0.9 * fEase).toFixed(3) + ')';
+        }
+
+        // 2. Explosion & shockwave phase (0.54 -> 1.0)
+        var e = Math.max(0, (rp - 0.54) / 0.46);
+        if (e > 0) {
+          var swProg = Math.min(1, e / 0.65);
+          var swScale = 0.1 + 5.2 * (1 - Math.pow(1 - swProg, 2));
+          var swOp = swProg < 0.2 ? swProg / 0.2 : Math.max(0, 1 - (swProg - 0.2) / 0.8);
+          rtShockwave.style.transform = 'scale(' + swScale.toFixed(3) + ')';
+          rtShockwave.style.opacity = swOp.toFixed(3);
+
+          var exScale = e < 0.36 ? (0.04 + 2.4 * (e / 0.36)) : (2.44 + 0.6 * ((e - 0.36) / 0.64));
+          var exOp = e < 0.32 ? (e / 0.32) : Math.max(0, 1 - (e - 0.32) / 0.68);
+          rtExplosion.style.transform = 'scale(' + exScale.toFixed(3) + ')';
+          rtExplosion.style.opacity = exOp.toFixed(3);
+        } else {
+          rtShockwave.style.opacity = '0';
+          rtExplosion.style.opacity = '0';
+        }
+
+        // 3. Reveal next slide (#projects-v2) out of the explosion (0.68 -> 1.0)
+        if (projectsV2) {
+          if (rp >= 0.985) {
+            projectsV2.style.opacity = '1';
+            projectsV2.style.transform = 'none';
+          } else {
+            var rev = Math.min(1, Math.max(0, (rp - 0.68) / 0.30));
+            projectsV2.style.opacity = rev.toFixed(3);
+            projectsV2.style.transform =
+              'translate3d(0, ' + ((1 - rev) * 36).toFixed(1) + 'px, 0) scale(' + (0.96 + 0.04 * rev).toFixed(4) + ')';
+          }
         }
       }
 

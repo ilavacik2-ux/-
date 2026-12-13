@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=35" />
+  <link rel="stylesheet" href="v2.css?v=36" />
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -437,6 +437,73 @@
       </div>
     </section>
 
+    <!-- 4.85. ПЕРЕХОД РАКЕТОЙ: ПУСТОТА -> ПОЛЁТ -> ВЗРЫВ НА ВЕСЬ ЭКРАН -> ЖИВЫЕ ПРОЕКТЫ -->
+    <section class="rocket-transition-stage" id="rocket-transition" aria-hidden="true">
+      <div class="rocket-transition-sticky">
+        <div class="rt-void-glow" id="rt-void-glow"></div>
+
+        <div class="rt-rocket" id="rt-rocket">
+          <svg class="rt-rocket-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rtHull" x1="30" y1="26" x2="54" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="38%" stop-color="#e4e7ee" />
+                <stop offset="72%" stop-color="#9ca3b4" />
+                <stop offset="100%" stop-color="#585e6e" />
+              </linearGradient>
+              <linearGradient id="rtNose" x1="50" y1="14" x2="66" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7a59" />
+                <stop offset="50%" stop-color="#e53e22" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+              <linearGradient id="rtFin" x1="16" y1="40" x2="36" y2="62" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e53e22" />
+                <stop offset="100%" stop-color="#6b1812" />
+              </linearGradient>
+              <linearGradient id="rtNozzle" x1="18" y1="50" x2="30" y2="62" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6b7280" />
+                <stop offset="50%" stop-color="#374151" />
+                <stop offset="100%" stop-color="#111827" />
+              </linearGradient>
+              <radialGradient id="rtGlass" cx="44" cy="34" r="7" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60a5fa" />
+                <stop offset="55%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#090d1a" />
+              </radialGradient>
+              <linearGradient id="rtFlameOuter" x1="23" y1="57" x2="1" y2="79" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffb703" />
+                <stop offset="45%" stop-color="#fb5607" />
+                <stop offset="100%" stop-color="#fb5607" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="rtFlameCore" x1="22" y1="58" x2="7" y2="73" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="60%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g>
+              <path class="rt-flame" d="M21 53 C10 58 4 68 0 80 C14 75 24 68 27 59 Z" fill="url(#rtFlameOuter)" />
+              <path class="rt-flame rt-flame--inner" d="M21 55 C14 59 10 65 6 74 C15 70 22 65 25 59 Z" fill="url(#rtFlameCore)" />
+              <path d="M29 38 L14 40 L21 51 L31 49 Z" fill="url(#rtFin)" />
+              <path d="M42 51 L40 66 L29 59 L31 49 Z" fill="url(#rtFin)" />
+              <path d="M21 51 L17 57 L23 63 L29 59 Z" fill="url(#rtNozzle)" />
+              <path d="M64 16 C54 16 40 23 28 35 L21 51 L29 59 L45 52 C57 40 64 26 64 16 Z" fill="url(#rtHull)" />
+              <path d="M64 16 C58 16 52 18.2 46 21.6 L58.4 34 C61.8 28 64 22 64 16 Z" fill="url(#rtNose)" />
+              <path d="M35 45 L46 34" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M27 48 L35 56" stroke="rgba(17,24,39,0.28)" stroke-width="1.1" />
+              <path d="M31 49 L19 61 L22 58 L33 47 Z" fill="#b91c1c" opacity="0.85" />
+              <circle cx="45.5" cy="34.5" r="6.2" fill="#4b5563" />
+              <circle cx="45.5" cy="34.5" r="4.6" fill="url(#rtGlass)" />
+              <path d="M42.8 32.5 A3.3 3.3 0 0 1 47.4 31.8" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="rt-shockwave" id="rt-shockwave"></div>
+        <div class="rt-explosion" id="rt-explosion"></div>
+      </div>
+    </section>
+
     <!-- 4.9. ЖИВОЙ ПРОСМОТР ПРОЕКТОВ В ОКНЕ БРАУЗЕРА (iPhone симулятор + Увеличить) -->
     <section class="m-projects" id="projects-v2" aria-label="Живые проекты">
       <div class="m-projects-wrap">
@@ -629,6 +696,6 @@
     </div>
   </footer>
 
-  <script src="v2.js?v=34" defer></script>
+  <script src="v2.js?v=36" defer></script>
 </body>
 </html>
