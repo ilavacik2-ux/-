@@ -433,16 +433,16 @@
           rtCtx.clearRect(0, 0, rtW, rtH);
         }
 
-        // 3. Reveal #advantages-v2 (ЗДЕСЬ ВСЁ СОЗДАНО ДЛЯ ВАШЕГО ЗАПУСКА) out of the explosion (0.68 -> 1.0)
+        // 3. Reveal #advantages-v2 (ЗДЕСЬ ВСЁ СОЗДАНО ДЛЯ ВАШЕГО ЗАПУСКА) right out of the explosion (0.56 -> 0.88)
         if (advantagesV2) {
-          if (rp >= 0.985) {
+          if (rp >= 0.90) {
             advantagesV2.style.opacity = '1';
             advantagesV2.style.transform = 'none';
           } else {
-            var rev = Math.min(1, Math.max(0, (rp - 0.68) / 0.30));
+            var rev = Math.min(1, Math.max(0, (rp - 0.56) / 0.32));
             advantagesV2.style.opacity = rev.toFixed(3);
             advantagesV2.style.transform =
-              'translate3d(0, ' + ((1 - rev) * 36).toFixed(1) + 'px, 0) scale(' + (0.96 + 0.04 * rev).toFixed(4) + ')';
+              'translate3d(0, ' + ((1 - rev) * 28).toFixed(1) + 'px, 0) scale(' + (0.96 + 0.04 * rev).toFixed(4) + ')';
           }
         }
       }

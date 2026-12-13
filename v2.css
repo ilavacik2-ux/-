@@ -1349,9 +1349,11 @@ body.m-menu-open .m-overlay-menu {
 /* 4.85. ROCKET FLIGHT & FULLSCREEN EXPLOSION TRANSITION */
 .rocket-transition-stage {
   position: relative;
-  height: 175vh;
-  background: #0a0a0a;
-  z-index: 5;
+  height: 155vh;
+  margin-bottom: -100vh;
+  background: transparent;
+  pointer-events: none;
+  z-index: 8;
 }
 
 .rocket-transition-sticky {
@@ -1427,6 +1429,7 @@ body.m-menu-open .m-overlay-menu {
 @media (max-width: 768px) {
   .rocket-transition-stage {
     height: 135vh;
+    margin-bottom: -100vh;
   }
 }
 
