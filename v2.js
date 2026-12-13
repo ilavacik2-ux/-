@@ -80,6 +80,10 @@
 
   var whiteSheet = document.getElementById('m-white-sheet');
   var sheetSweep = document.querySelector('[data-sweep="sheet"]');
+  var nonameSweep1 = document.getElementById('noname-sweep-1');
+  var nonameSweep2 = document.getElementById('noname-sweep-2');
+  var heroInner = document.querySelector('.m-hero-center-inner');
+  var scrollProgressBar = document.getElementById('scroll-progress-bar');
 
   var isDesktop = function () {
     return window.innerWidth > 900;
@@ -90,15 +94,36 @@
     var currentCards = 0;
     var targetSheet = 0;
     var currentSheet = 0;
+    var targetNoname = 0;
+    var currentNoname = 0;
 
     function computeTargets() {
       var vh = window.innerHeight || 900;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+
+      if (scrollProgressBar) {
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        var pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+        scrollProgressBar.style.width = pct.toFixed(2) + '%';
+      }
+
+      if (heroInner) {
+        var heroRatio = Math.min(1, Math.max(0, scrollY / (vh * 0.85)));
+        heroInner.style.transform = 'translate3d(0, ' + (heroRatio * 42).toFixed(1) + 'px, 0) scale(' + (1 - heroRatio * 0.05).toFixed(4) + ')';
+        heroInner.style.opacity = Math.max(0, 1 - heroRatio * 1.15).toFixed(3);
+      }
 
       if (cardsStage && isDesktop()) {
         var rect = cardsStage.getBoundingClientRect();
         var scrollable = Math.max(1, cardsStage.offsetHeight - vh);
         var raw = Math.min(1, Math.max(0, -rect.top / scrollable));
         targetCards = Math.min(1, raw / 0.88);
+      }
+
+      if (nonameSweep1) {
+        var nRect = nonameSweep1.getBoundingClientRect();
+        var nRaw = (vh * 0.88 - nRect.top) / (vh * 0.48);
+        targetNoname = Math.min(1, Math.max(0, nRaw));
       }
 
       if (whiteSheet) {
@@ -143,6 +168,15 @@
         }
       }
 
+      // Smooth left-to-right text sweep for ЗДЕСЬ ВСЁ СОЗДАНО / ДЛЯ ВАШЕГО ЗАПУСКА
+      if (nonameSweep1 && nonameSweep2) {
+        currentNoname += (targetNoname - currentNoname) * 0.065;
+        var line1Pct = Math.min(100, (currentNoname / 0.58) * 100);
+        var line2Pct = Math.min(100, Math.max(0, ((currentNoname - 0.38) / 0.62) * 100));
+        nonameSweep1.style.setProperty('--p', line1Pct.toFixed(1) + '%');
+        nonameSweep2.style.setProperty('--p', line2Pct.toFixed(1) + '%');
+      }
+
       // Smooth expanding white sheet + text fill sweep (0.055)
       if (whiteSheet) {
         currentSheet += (targetSheet - currentSheet) * 0.055;
@@ -165,6 +199,17 @@
     window.addEventListener('resize', computeTargets, { passive: true });
     computeTargets();
     requestAnimationFrame(animateScrollScenes);
+  }
+
+  // Cursor spotlight tracking on process, advantage & project cards
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.m-process-card, .noname-cell, .browser-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      });
+    });
   }
 
   // 4. Slow Scroll Reveal

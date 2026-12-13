@@ -1075,12 +1075,25 @@ body.m-menu-open .m-overlay-menu {
 }
 
 .noname-title {
-  font-size: clamp(32px, 4.4vw, 62px);
-  font-weight: 500;
+  font-size: clamp(32px, 4.8vw, 68px);
+  font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.06;
   text-transform: uppercase;
-  color: #ffffff;
+}
+
+.noname-sweep-line {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff var(--p, 0%),
+    rgba(255, 255, 255, 0.14) var(--p, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .noname-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -1094,7 +1107,21 @@ body.m-menu-open .m-overlay-menu {
   align-items: center;
   justify-content: center;
   gap: 14px;
+  overflow: hidden;
+  transition: background 0.35s ease;
 }
+
+.noname-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 154, 128, 0.09), transparent 70%);
+  transition: opacity 0.35s ease;
+}
+
+.noname-cell:hover::after { opacity: 1; }
 
 .plus {
   position: absolute;
@@ -1611,4 +1638,40 @@ body.m-menu-open .m-overlay-menu {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .m-skill-item, .m-giant-name span, .m-finale-huge span { transition: none; }
   .snow-canvas, .preloader { display: none; }
+}
+
+/* Top Scroll Progress Hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(90deg, #d49a80 0%, #ffffff 100%);
+  box-shadow: 0 0 10px rgba(212, 154, 128, 0.55);
+}
+
+/* Interactive Cursor Spotlight on Process & Project Cards */
+.m-process-card,
+.browser-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.m-process-card::after,
+.browser-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 154, 128, 0.1), transparent 70%);
+  transition: opacity 0.35s ease;
+}
+
+.m-process-card:hover::after,
+.browser-card:hover::after {
+  opacity: 1;
 }
