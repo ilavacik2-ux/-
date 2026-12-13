@@ -1838,6 +1838,11 @@ body.m-menu-open .m-overlay-menu {
   object-fit: cover;
 }
 
+.m-case-logo--contain {
+  object-fit: contain;
+  border-radius: 0;
+}
+
 .m-case-dot-brand {
   display: inline-flex;
   align-items: center;
