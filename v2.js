@@ -87,10 +87,11 @@
   var scrollProgressBar = document.getElementById('scroll-progress-bar');
 
   var rocketStage = document.getElementById('rocket-transition');
+  var rtSticky = rocketStage ? rocketStage.querySelector('.rocket-transition-sticky') : null;
   var rtRocket = document.getElementById('rt-rocket');
   var rtVoidGlow = document.getElementById('rt-void-glow');
-  var rtShockwave = document.getElementById('rt-shockwave');
-  var rtExplosion = document.getElementById('rt-explosion');
+  var rtCanvas = document.getElementById('rt-canvas');
+  var rtFlash = document.getElementById('rt-flash');
   var advantagesV2 = document.getElementById('advantages-v2');
 
   var isDesktop = function () {
@@ -108,6 +109,86 @@
     var currentManifest = 0;
     var targetRocket = 0;
     var currentRocket = 0;
+
+    var rtCtx = rtCanvas ? rtCanvas.getContext('2d') : null;
+    var rtW = 0;
+    var rtH = 0;
+    var rtDpr = 1;
+    var rtParticles = [];
+    var rtRings = [];
+    var rtExploded = false;
+    var rtShake = 0;
+
+    function resizeRtCanvas() {
+      if (!rtCanvas || !rtCtx) return;
+      rtDpr = Math.min(window.devicePixelRatio || 1, 2);
+      rtW = window.innerWidth || 1200;
+      rtH = window.innerHeight || 800;
+      rtCanvas.width = Math.round(rtW * rtDpr);
+      rtCanvas.height = Math.round(rtH * rtDpr);
+      rtCtx.setTransform(rtDpr, 0, 0, rtDpr, 0, 0);
+    }
+
+    if (rtCanvas) {
+      resizeRtCanvas();
+      window.addEventListener('resize', resizeRtCanvas, { passive: true });
+    }
+
+    function spawnRtTrail(x, y) {
+      if (rtParticles.length > 260) return;
+      for (var i = 0; i < 2; i++) {
+        var ang = (-135 + (Math.random() - 0.5) * 32) * (Math.PI / 180);
+        var spd = 1.2 + Math.random() * 2.8;
+        rtParticles.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 2 + Math.random() * 4.5,
+          life: 0,
+          maxLife: 24 + Math.random() * 20,
+          type: Math.random() < 0.35 ? 'spark' : 'ember'
+        });
+      }
+    }
+
+    function triggerRtExplosion(cx, cy) {
+      rtShake = 1;
+      rtRings.push(
+        { x: cx, y: cy, r: 8, maxR: Math.max(rtW, rtH) * 0.9, life: 0, maxLife: 42, width: 4, color: 'rgba(255, 224, 150,' },
+        { x: cx, y: cy, r: 4, maxR: Math.max(rtW, rtH) * 0.65, life: 0, maxLife: 54, width: 2.5, color: 'rgba(251, 146, 60,' }
+      );
+      // Radial sparks
+      for (var i = 0; i < 140; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 3 + Math.pow(Math.random(), 0.7) * 18;
+        rtParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.5 + Math.random() * 3.8,
+          life: 0,
+          maxLife: 36 + Math.random() * 38,
+          type: 'spark'
+        });
+      }
+      // Fireball embers
+      for (var j = 0; j < 28; j++) {
+        var a2 = Math.random() * Math.PI * 2;
+        var s2 = 1 + Math.random() * 7;
+        rtParticles.push({
+          x: cx + (Math.random() - 0.5) * 24,
+          y: cy + (Math.random() - 0.5) * 24,
+          vx: Math.cos(a2) * s2,
+          vy: Math.sin(a2) * s2,
+          r: 18 + Math.random() * 38,
+          life: 0,
+          maxLife: 34 + Math.random() * 24,
+          type: 'fireball'
+        });
+      }
+    }
 
     function computeTargets() {
       var vh = window.innerHeight || 900;
@@ -225,8 +306,8 @@
         }
       }
 
-      // Rocket flight through empty void -> fullscreen explosion -> reveal #projects-v2
-      if (rocketStage && rtRocket && rtExplosion && rtShockwave) {
+      // Rocket flight through empty void -> particle explosion -> reveal #advantages-v2
+      if (rocketStage && rtRocket && rtCanvas && rtCtx) {
         currentRocket += (targetRocket - currentRocket) * 0.14;
         var rp = currentRocket;
 
@@ -236,33 +317,120 @@
         var rx = -30 + 30 * fEase; // vw
         var ry = -42 + 44 * fEase; // vh
         var rScale = 0.55 + 0.75 * fEase;
-        var rOp = rp < 0.02 ? rp / 0.02 : (rp < 0.54 ? 1 : Math.max(0, 1 - (rp - 0.54) / 0.06));
+        var rOp = rp < 0.02 ? rp / 0.02 : (rp < 0.54 ? 1 : Math.max(0, 1 - (rp - 0.54) / 0.05));
         rtRocket.style.transform =
           'translate3d(' + rx.toFixed(2) + 'vw, ' + ry.toFixed(2) + 'vh, 0) rotate(138deg) scale(' + rScale.toFixed(3) + ')';
         rtRocket.style.opacity = rOp.toFixed(3);
 
+        // Spawn glowing trail behind rocket while flying
+        if (rp > 0.03 && rp < 0.54 && Math.abs(targetRocket - currentRocket) > 0.0008) {
+          var nozX = rtW * 0.5 + (rx / 100) * rtW - 34 * rScale;
+          var nozY = rtH * 0.5 + (ry / 100) * rtH - 34 * rScale;
+          spawnRtTrail(nozX, nozY);
+        }
+
         if (rtVoidGlow) {
-          var glowOp = rp < 0.56 ? Math.min(0.9, fEase * 0.9) : Math.max(0, 0.9 - (rp - 0.56) / 0.25);
+          var glowOp = rp < 0.56 ? Math.min(0.85, fEase * 0.85) : Math.max(0, 0.85 - (rp - 0.56) / 0.25);
           rtVoidGlow.style.opacity = glowOp.toFixed(3);
           rtVoidGlow.style.transform = 'scale(' + (0.4 + 0.9 * fEase).toFixed(3) + ')';
         }
 
-        // 2. Explosion & shockwave phase (0.54 -> 1.0)
-        var e = Math.max(0, (rp - 0.54) / 0.46);
-        if (e > 0) {
-          var swProg = Math.min(1, e / 0.65);
-          var swScale = 0.1 + 5.2 * (1 - Math.pow(1 - swProg, 2));
-          var swOp = swProg < 0.2 ? swProg / 0.2 : Math.max(0, 1 - (swProg - 0.2) / 0.8);
-          rtShockwave.style.transform = 'scale(' + swScale.toFixed(3) + ')';
-          rtShockwave.style.opacity = swOp.toFixed(3);
+        // 2. Trigger Canvas explosion at impact
+        if (rp >= 0.54 && !rtExploded) {
+          rtExploded = true;
+          triggerRtExplosion(rtW * 0.5, rtH * 0.52);
+        } else if (rp < 0.42 && rtExploded) {
+          rtExploded = false;
+        }
 
-          var exScale = e < 0.36 ? (0.04 + 2.4 * (e / 0.36)) : (2.44 + 0.6 * ((e - 0.36) / 0.64));
-          var exOp = e < 0.32 ? (e / 0.32) : Math.max(0, 1 - (e - 0.32) / 0.68);
-          rtExplosion.style.transform = 'scale(' + exScale.toFixed(3) + ')';
-          rtExplosion.style.opacity = exOp.toFixed(3);
+        // Peak screen flash + subtle camera shake
+        if (rtFlash) {
+          var e = Math.max(0, (rp - 0.54) / 0.46);
+          var flashOp = e > 0 ? (e < 0.22 ? (e / 0.22) * 0.95 : Math.max(0, 0.95 * (1 - (e - 0.22) / 0.65))) : 0;
+          rtFlash.style.opacity = flashOp.toFixed(3);
+          rtFlash.style.transform = 'scale(' + (0.85 + e * 0.55).toFixed(3) + ')';
+        }
+
+        if (rtSticky) {
+          if (rtShake > 0.02) {
+            rtShake *= 0.86;
+            var sx = (Math.random() - 0.5) * 14 * rtShake;
+            var sy = (Math.random() - 0.5) * 14 * rtShake;
+            rtSticky.style.transform = 'translate3d(' + sx.toFixed(1) + 'px, ' + sy.toFixed(1) + 'px, 0)';
+          } else if (rtSticky.style.transform) {
+            rtSticky.style.transform = '';
+          }
+        }
+
+        // Render Canvas particles & shockwave rings
+        if (rtParticles.length || rtRings.length) {
+          rtCtx.clearRect(0, 0, rtW, rtH);
+          rtCtx.save();
+          rtCtx.globalCompositeOperation = 'lighter';
+
+          for (var ri = rtRings.length - 1; ri >= 0; ri--) {
+            var ring = rtRings[ri];
+            ring.life++;
+            var rProg = ring.life / ring.maxLife;
+            if (rProg >= 1) {
+              rtRings.splice(ri, 1);
+              continue;
+            }
+            var curR = ring.r + (ring.maxR - ring.r) * (1 - Math.pow(1 - rProg, 2.5));
+            var rAlpha = (1 - rProg) * 0.75;
+            rtCtx.beginPath();
+            rtCtx.arc(ring.x, ring.y, curR, 0, Math.PI * 2);
+            rtCtx.strokeStyle = ring.color + rAlpha.toFixed(3) + ')';
+            rtCtx.lineWidth = ring.width * (1 - rProg * 0.6);
+            rtCtx.stroke();
+          }
+
+          for (var pi = rtParticles.length - 1; pi >= 0; pi--) {
+            var p = rtParticles[pi];
+            p.life++;
+            var pProg = p.life / p.maxLife;
+            if (pProg >= 1) {
+              rtParticles.splice(pi, 1);
+              continue;
+            }
+            p.vx *= 0.965;
+            p.vy *= 0.965;
+            if (p.type === 'spark') p.vy += 0.08;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            var alpha = 1 - pProg;
+            if (p.type === 'fireball') {
+              var rad = p.r * (0.6 + pProg * 1.6);
+              var grad = rtCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+              grad.addColorStop(0, 'rgba(255, 243, 196, ' + (alpha * 0.65).toFixed(3) + ')');
+              grad.addColorStop(0.45, 'rgba(251, 146, 60, ' + (alpha * 0.4).toFixed(3) + ')');
+              grad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+              rtCtx.fillStyle = grad;
+              rtCtx.beginPath();
+              rtCtx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+              rtCtx.fill();
+            } else if (p.type === 'ember') {
+              rtCtx.fillStyle = 'rgba(251, 146, 60, ' + (alpha * 0.7).toFixed(3) + ')';
+              rtCtx.beginPath();
+              rtCtx.arc(p.x, p.y, p.r * (1 - pProg * 0.5), 0, Math.PI * 2);
+              rtCtx.fill();
+            } else {
+              // Glowing spark streak
+              rtCtx.strokeStyle = pProg < 0.35
+                ? 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')'
+                : 'rgba(253, 186, 116, ' + alpha.toFixed(3) + ')';
+              rtCtx.lineWidth = p.r * (1 - pProg * 0.5);
+              rtCtx.lineCap = 'round';
+              rtCtx.beginPath();
+              rtCtx.moveTo(p.x, p.y);
+              rtCtx.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2);
+              rtCtx.stroke();
+            }
+          }
+          rtCtx.restore();
         } else {
-          rtShockwave.style.opacity = '0';
-          rtExplosion.style.opacity = '0';
+          rtCtx.clearRect(0, 0, rtW, rtH);
         }
 
         // 3. Reveal #advantages-v2 (ЗДЕСЬ ВСЁ СОЗДАНО ДЛЯ ВАШЕГО ЗАПУСКА) out of the explosion (0.68 -> 1.0)
