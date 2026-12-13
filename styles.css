@@ -1576,13 +1576,11 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
 }
 
 .logo-mark {
-  height: clamp(54px, 5.5vw, 72px);
-  width: auto;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
-  object-fit: contain;
+  object-fit: cover;
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 66%, transparent 100%);
 }
 
 .logo-brand {

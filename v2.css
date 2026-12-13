@@ -219,12 +219,10 @@ img { display: block; max-width: 100%; }
 }
 
 .m-logo img {
-  height: clamp(66px, 7.2vw, 92px);
-  width: auto;
-  object-fit: contain;
+  width: clamp(54px, 5vw, 68px);
+  height: clamp(54px, 5vw, 68px);
+  object-fit: cover;
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 66%, transparent 100%);
 }
 
 .m-menu-btn {
