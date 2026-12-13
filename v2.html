@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=39" />
+  <link rel="stylesheet" href="v2.css?v=40" />
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -51,11 +51,17 @@
     <span class="cursor-label" id="cursor-label"></span>
   </div>
 
-  <!-- Красная плашка справа со ссылкой на ВК -->
-  <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="vk-edge-tab" aria-label="ВКонтакте">
-    <span class="vk-edge-mark">VK</span>
-    <span class="vk-edge-text">Написать в ВК</span>
-  </a>
+  <!-- Боковые плашки справа со ссылками на ТГ и ВК -->
+  <div class="social-edge-dock" aria-label="Быстрая связь">
+    <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="edge-tab edge-tab--tg" aria-label="Telegram">
+      <span class="edge-mark">TG</span>
+      <span class="edge-text">Написать в ТГ</span>
+    </a>
+    <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="edge-tab edge-tab--vk" aria-label="ВКонтакте">
+      <span class="edge-mark">VK</span>
+      <span class="edge-text">Написать в ВК</span>
+    </a>
+  </div>
 
   <header class="m-header">
     <a href="#top" class="m-logo" aria-label="VATCIK">
