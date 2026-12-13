@@ -1862,16 +1862,39 @@ body.m-menu-open .m-overlay-menu {
   color: #e1ff46;
 }
 
-.m-case-meta {
-  font-size: 11.5px;
+.m-case-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.m-case-handle {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #c8c8d0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-case-pill-tag {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #b4b4bc;
+  color: #d6d6de;
 }
 
-.m-case-meta--accent {
-  color: #ff8c69;
+.m-case-pill-tag--accent {
+  background: rgba(255, 100, 37, 0.1);
+  border-color: rgba(255, 100, 37, 0.35);
+  color: #ff9c7d;
 }
 
 .m-case-media {
