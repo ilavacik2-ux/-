@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0b !important; color: #faf6f0; }</style>
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body class="brief-page-body" style="background:#0a0a0b;color:#faf6f0">
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -72,9 +72,32 @@
       </div>
 
       <div class="brief-builder-single">
-        <!-- 6-ШАГОВЫЙ КОНФИГУРАТОР С РЕАЛИСТИЧНОЙ СНЕЖНОЙ ШАПКОЙ -->
+        <!-- 6-ШАГОВЫЙ КОНФИГУРАТОР С АККУРАТНОЙ СНЕЖНОЙ ШАПКОЙ -->
         <div class="brief-console brief-console--wide brief-console--snowy">
-          <img src="public/images/brief-snow-ledge.png" alt="" class="brief-snow-ledge" aria-hidden="true" />
+          <svg class="brief-snow-cap-clean" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="snowGradMain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="68%" stop-color="#eef4fb" />
+                <stop offset="100%" stop-color="#c9d7e6" />
+              </linearGradient>
+              <linearGradient id="snowGradEdge" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                <stop offset="5%" stop-color="rgba(255,255,255,1)" />
+                <stop offset="95%" stop-color="rgba(255,255,255,1)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+              </linearGradient>
+              <mask id="snowEdgeMask">
+                <rect x="0" y="0" width="800" height="36" fill="url(#snowGradEdge)" />
+              </mask>
+            </defs>
+            <g mask="url(#snowEdgeMask)">
+              <!-- Main organic snowdrift resting flush on card top -->
+              <path d="M12,24 C32,24 52,14 88,13 C124,12 146,18 184,11 C222,4 256,14 300,13 C344,12 374,5 418,10 C462,15 496,8 542,9 C588,10 618,17 658,12 C698,7 732,14 762,18 C776,20 784,24 788,24 L788,26 C776,26 766,30 756,28 C744,25 732,26 716,26 C698,26 688,33 676,30 C664,27 652,25 628,25 C602,25 588,32 574,28 C562,25 544,25 516,25 C488,25 476,34 462,29 C448,25 426,25 398,25 C370,25 356,31 342,27 C328,24 306,25 276,25 C246,25 234,33 220,28 C206,24 182,25 154,25 C126,25 114,31 100,27 C86,24 60,25 38,25 C24,25 16,24 12,24 Z" fill="url(#snowGradMain)" />
+              <!-- Soft top highlight ridge -->
+              <path d="M36,21 C62,17 92,15 128,16 C164,17 194,10 232,10 C270,10 296,16 336,14 C376,12 400,8 440,12 C480,16 512,10 554,12 C596,14 624,18 666,14 C708,10 738,16 764,21" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </svg>
           <div class="console-progress-head">
             <span class="console-step-text" id="quiz-step-label">Шаг 1 из 6</span>
             <div class="console-bar" aria-hidden="true">
