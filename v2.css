@@ -303,7 +303,10 @@ body.m-menu-open .m-menu-circle span:last-child { transform: translateY(-3.25px)
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 120px var(--gutter) 36px;
+  padding: 96px var(--gutter) 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -323,14 +326,14 @@ body.m-menu-open .m-overlay-menu {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .m-overlay-nav a {
   font-family: var(--display);
-  font-size: clamp(54px, 8.5vw, 114px);
+  font-size: clamp(38px, min(7.4vw, 7.6vh), 82px);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.92;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.32);
   transition: color 0.4s ease, letter-spacing 0.4s cubic-bezier(0.16, 1, 0.3, 1);
