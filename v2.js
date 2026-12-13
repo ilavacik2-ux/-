@@ -215,9 +215,9 @@
     requestAnimationFrame(animateScrollScenes);
   }
 
-  // Cursor spotlight tracking on process, advantage & project cards
+  // Cursor spotlight tracking on process, advantage, project & pricing cards
   if (!prefersReducedMotion) {
-    document.querySelectorAll('.m-process-card, .noname-cell, .browser-card').forEach(function (el) {
+    document.querySelectorAll('.m-process-card, .noname-cell, .browser-card, .m-price-card').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
