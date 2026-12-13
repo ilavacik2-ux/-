@@ -1843,6 +1843,10 @@ body.m-menu-open .m-overlay-menu {
   border-radius: 0;
 }
 
+.m-case-logo--round {
+  border-radius: 50%;
+}
+
 .m-case-dot-brand {
   display: inline-flex;
   align-items: center;
