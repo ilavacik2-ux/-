@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=26" />
+  <link rel="stylesheet" href="v2.css?v=27" />
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -365,9 +365,12 @@
 
         <div class="m-cases-grid" data-reveal>
           <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="m-case-card" data-cursor-text="[ ОТКРЫТЬ ]">
+            <div class="m-case-top">
+              <img src="public/images/volodium-icon.svg" alt="Volodium Parfum" class="m-case-logo" />
+              <span class="m-case-meta">50K+ подписчиков</span>
+            </div>
             <div class="m-case-media">
               <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum" loading="lazy" />
-              <span class="m-case-pill">LIVE</span>
             </div>
             <div class="m-case-foot">
               <div>
@@ -378,24 +381,13 @@
             </div>
           </a>
 
-          <a href="brief.html" class="m-case-card" data-cursor-text="[ БРИФ ]">
-            <div class="m-case-media m-case-media--gosha">
-              <img src="public/images/gosha-preview.png" alt="GoshaTurboTech" class="m-case-img--contain" loading="lazy" />
-              <span class="m-case-pill m-case-pill--accent">В РАЗРАБОТКЕ</span>
-            </div>
-            <div class="m-case-foot">
-              <div>
-                <h3>GOSHATURBOTECH</h3>
-                <p>Редизайн авто-платформы и конфигуратор</p>
-              </div>
-              <span class="b-expand-circle">↗</span>
-            </div>
-          </a>
-
           <a href="https://www.damngoodbrands.com" target="_blank" rel="noopener noreferrer" class="m-case-card" data-cursor-text="[ ОТКРЫТЬ ]">
+            <div class="m-case-top">
+              <span class="m-case-dot-brand">DGB</span>
+              <span class="m-case-meta">BRAND STUDIO</span>
+            </div>
             <div class="m-case-media">
               <img src="public/images/dgb-thumb.jpg" alt="Damn Good Brands" loading="lazy" />
-              <span class="m-case-pill">BRAND STUDIO</span>
             </div>
             <div class="m-case-foot">
               <div>
@@ -405,16 +397,29 @@
               <span class="b-expand-circle">↗</span>
             </div>
           </a>
+
+          <a href="brief.html" class="m-case-card" data-cursor-text="[ БРИФ ]">
+            <div class="m-case-top">
+              <img src="public/images/gosha-icon.png" alt="GoshaTurboTech" class="m-case-logo" />
+              <span class="m-case-meta m-case-meta--accent">СКОРО...</span>
+            </div>
+            <div class="m-case-media m-case-media--gosha">
+              <img src="public/images/gosha-preview.png" alt="GoshaTurboTech" class="m-case-img--contain" loading="lazy" />
+            </div>
+            <div class="m-case-foot">
+              <div>
+                <h3>GOSHATURBOTECH</h3>
+                <p>Редизайн авто-платформы и конфигуратор</p>
+              </div>
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 5. ПОЛНОЭКРАННЫЙ БАННЕР С ФОТО (в стиле Volodium Parfum) -->
+    <!-- 5. МАНИФЕСТ + ГИГАНТСКИЙ ПЕРЕЛИВ «СВОЙ САЙТ» -->
     <section class="m-manifest" id="manifest">
-      <div class="m-manifest-bg" aria-hidden="true">
-        <img src="public/images/ilya-isaac.jpg" alt="Вацик Илья" loading="lazy" decoding="async" />
-      </div>
-
       <div class="m-manifest-grid">
         <div class="m-manifest-copy" data-reveal>
           <h2 class="m-manifest-title">
@@ -429,15 +434,12 @@
             <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="m-btn-line">ВКонтакте</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 6. MONTOYA GIANT FINALE -->
-    <section class="m-finale">
-      <div class="m-finale-inner" data-reveal>
-        <a href="brief.html" class="m-finale-huge" data-cursor-text="[ БРИФ ]" aria-label="Перейти к анкете проекта">
-          <span>С</span><span>В</span><span>О</span><span>Й</span><span>&nbsp;</span><span>С</span><span>А</span><span>Й</span><span>Т</span>
-        </a>
+        <div class="m-manifest-cta-col" data-reveal>
+          <a href="brief.html" class="m-manifest-giant-cta" data-cursor-text="[ БРИФ ]" aria-label="Перейти к анкете проекта">
+            <span class="noname-sweep-line" id="manifest-sweep">СВОЙ<br />САЙТ</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -452,6 +454,6 @@
     </div>
   </footer>
 
-  <script src="v2.js?v=22" defer></script>
+  <script src="v2.js?v=27" defer></script>
 </body>
 </html>

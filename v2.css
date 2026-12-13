@@ -902,64 +902,58 @@ body.m-menu-open .m-overlay-menu {
 
 .m-btn-white:hover { transform: translateY(-2px); opacity: 0.9; }
 
-/* 5. MANIFEST FULL-BLEED BANNER (Volodium style) */
+/* 5. MANIFEST + GIANT SCROLL-SWEEP СВОЙ САЙТ */
 .m-manifest {
   position: relative;
-  overflow: hidden;
-  min-height: clamp(540px, 76vh, 740px);
-  padding: clamp(90px, 14vh, 140px) var(--gutter);
-  display: flex;
-  align-items: center;
+  padding: clamp(90px, 14vh, 150px) var(--gutter);
   background: #0a0a0a;
   border-top: 1px solid var(--line);
 }
 
-.m-manifest-bg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(62vw, 860px);
-  z-index: 1;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 26%, #000 54%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 26%, #000 54%, #000 100%);
-}
-
-.m-manifest-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, #0a0a0a 0%, transparent 18%, transparent 80%, #0a0a0a 100%);
-}
-
-.m-manifest-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  filter: contrast(1.04) brightness(0.88);
-}
-
 .m-manifest-grid {
-  position: relative;
-  z-index: 2;
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
 }
 
 .m-manifest-copy {
-  max-width: 620px;
+  max-width: 600px;
 }
 
-@media (max-width: 860px) {
-  .m-manifest-bg {
-    width: 100%;
-    opacity: 0.34;
-    -webkit-mask-image: none;
-    mask-image: none;
+.m-manifest-cta-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.m-manifest-giant-cta {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(82px, 12vw, 176px);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-align: right;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.m-manifest-giant-cta:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+  .m-manifest-grid {
+    grid-template-columns: 1fr;
+  }
+  .m-manifest-cta-col {
+    justify-content: flex-start;
+  }
+  .m-manifest-giant-cta {
+    text-align: left;
   }
 }
 
@@ -1827,6 +1821,48 @@ body.m-menu-open .m-overlay-menu {
 .m-case-card:hover {
   transform: translateY(-4px);
   border-color: rgba(212, 154, 128, 0.55);
+}
+
+.m-case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px 0;
+}
+
+.m-case-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.m-case-dot-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e1ff46;
+}
+
+.m-case-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b4b4bc;
+}
+
+.m-case-meta--accent {
+  color: #ff8c69;
 }
 
 .m-case-media {

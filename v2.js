@@ -82,6 +82,7 @@
   var sheetSweep = document.querySelector('[data-sweep="sheet"]');
   var nonameSweep1 = document.getElementById('noname-sweep-1');
   var nonameSweep2 = document.getElementById('noname-sweep-2');
+  var manifestSweep = document.getElementById('manifest-sweep');
   var heroInner = document.querySelector('.m-hero-center-inner');
   var scrollProgressBar = document.getElementById('scroll-progress-bar');
 
@@ -96,6 +97,8 @@
     var currentSheet = 0;
     var targetNoname = 0;
     var currentNoname = 0;
+    var targetManifest = 0;
+    var currentManifest = 0;
 
     function computeTargets() {
       var vh = window.innerHeight || 900;
@@ -124,6 +127,12 @@
         var nRect = nonameSweep1.getBoundingClientRect();
         var nRaw = (vh * 0.88 - nRect.top) / (vh * 0.48);
         targetNoname = Math.min(1, Math.max(0, nRaw));
+      }
+
+      if (manifestSweep) {
+        var mRect = manifestSweep.getBoundingClientRect();
+        var mRaw = (vh * 0.9 - mRect.top) / (vh * 0.45);
+        targetManifest = Math.min(1, Math.max(0, mRaw));
       }
 
       if (whiteSheet) {
@@ -175,6 +184,11 @@
         var line2Pct = Math.min(100, Math.max(0, ((currentNoname - 0.38) / 0.62) * 100));
         nonameSweep1.style.setProperty('--p', line1Pct.toFixed(1) + '%');
         nonameSweep2.style.setProperty('--p', line2Pct.toFixed(1) + '%');
+      }
+
+      if (manifestSweep) {
+        currentManifest += (targetManifest - currentManifest) * 0.065;
+        manifestSweep.style.setProperty('--p', (currentManifest * 100).toFixed(1) + '%');
       }
 
       // Smooth expanding white sheet + text fill sweep (0.055)
