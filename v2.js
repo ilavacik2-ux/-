@@ -378,31 +378,4 @@
     }
   }
 
-  // 7. Live Browser Project Preview (iPhone Simulator) & 3-Mode Switcher
-  var browserStage = document.getElementById('vol-browser-stage');
-  var iphoneBtn = document.getElementById('vol-iphone-toggle');
-
-  if (iphoneBtn && browserStage) {
-    iphoneBtn.addEventListener('click', function () {
-      var isMobile = browserStage.classList.toggle('is-iphone');
-      iphoneBtn.classList.toggle('is-active', isMobile);
-      iphoneBtn.setAttribute('aria-pressed', isMobile ? 'true' : 'false');
-    });
-  }
-
-  var projTabs = document.querySelectorAll('.proj-tab');
-  var projPanes = document.querySelectorAll('.proj-pane');
-  projTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var mode = tab.getAttribute('data-proj-mode');
-      projTabs.forEach(function (t) {
-        var active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      projPanes.forEach(function (pane) {
-        pane.classList.toggle('is-active', pane.getAttribute('data-proj-pane') === mode);
-      });
-    });
-  });
 })();

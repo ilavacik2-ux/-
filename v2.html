@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=22" />
+  <link rel="stylesheet" href="v2.css?v=23" />
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -358,196 +358,50 @@
           <div>
             <h2 class="m-projects-title">ЖИВЫЕ ПРОЕКТЫ</h2>
             <p class="m-projects-sub">
-              Три варианта показа работ — переключите сверху и выберите, какой оставить.
+              Публичные кейсы, разрешённые к показу. Остальные коммерческие запуски закрыты соглашением о конфиденциальности (NDA).
             </p>
           </div>
-          <div class="proj-mode-tabs" role="tablist" aria-label="Варианты показа проектов">
-            <button type="button" class="proj-tab is-active" data-proj-mode="iframe" role="tab" aria-selected="true">1. Живой сайт</button>
-            <button type="button" class="proj-tab" data-proj-mode="devices" role="tab" aria-selected="false">2. MacBook + iPhone</button>
-            <button type="button" class="proj-tab" data-proj-mode="montoya" role="tab" aria-selected="false">3. Список Montoya</button>
-          </div>
         </div>
 
-        <!-- ВАРИАНТ 1: ЖИВОЙ IFRAME / БРАУЗЕР -->
-        <div class="proj-pane is-active" data-proj-pane="iframe">
-          <div class="m-projects-grid">
-            <article class="browser-card">
-              <div class="browser-card-top">
-                <div class="browser-identity">
-                  <img src="public/images/volodium-icon.svg" alt="Volodium Parfum" class="browser-avatar" />
-                  <div>
-                    <strong>Volodium Parfum</strong>
-                    <span>Бренд Владимира Вацика · @vatsiik</span>
-                  </div>
-                </div>
-                <span class="browser-followers">50 000+ подписчиков</span>
-              </div>
+        <div class="montoya-list" data-reveal>
+          <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="montoya-row" data-cursor-text="[ ОТКРЫТЬ ]">
+            <div class="montoya-row-left">
+              <span class="montoya-tag">50 000+ АУДИТОРИЯ · ПУБЛИЧНЫЙ КЕЙС</span>
+              <h3>VOLODIUM PARFUM</h3>
+            </div>
+            <p class="montoya-desc">Бутик нишевой парфюмерии под ключ</p>
+            <div class="montoya-row-right">
+              <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum" class="montoya-thumb" loading="lazy" />
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
 
-              <div class="browser-window">
-                <div class="browser-toolbar">
-                  <span class="browser-dots" aria-hidden="true">
-                    <i class="b-dot-r"></i>
-                    <i class="b-dot-y"></i>
-                    <i class="b-dot-g"></i>
-                  </span>
-                  <span class="browser-url">volodiumparfum.ru</span>
-                  <div class="browser-controls">
-                    <button type="button" class="b-ctrl-btn" id="vol-iphone-toggle" aria-pressed="false">iPhone</button>
-                    <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="b-ctrl-btn">Открыть ↗</a>
-                  </div>
-                </div>
+          <a href="brief.html" class="montoya-row" data-cursor-text="[ БРИФ ]">
+            <div class="montoya-row-left">
+              <span class="montoya-tag">150 000+ АУДИТОРИЯ · В РАЗРАБОТКЕ</span>
+              <h3>GOSHATURBOTECH</h3>
+            </div>
+            <p class="montoya-desc">Редизайн авто-платформы и конфигуратор</p>
+            <div class="montoya-row-right">
+              <img src="public/images/gosha-preview.png" alt="GoshaTurboTech" class="montoya-thumb montoya-thumb--contain" loading="lazy" />
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
 
-                <div class="browser-stage" id="vol-browser-stage">
-                  <div class="vol-viewport vol-iframe-wrap">
-                    <iframe src="https://volodiumparfum.ru" title="Volodium Parfum — живой сайт" class="vol-live-iframe" loading="lazy"></iframe>
-                    <div class="vol-iframe-hint">
-                      <span>Если сервер volodiumparfum.ru блокирует iframe (X-Frame-Options) — откройте напрямую:</span>
-                      <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="vol-open-pill">Открыть сайт ↗</a>
-                    </div>
-                  </div>
-                </div>
+          <a href="brief.html" class="montoya-row montoya-row--nda" data-cursor-text="[ ЗАПРОСИТЬ ]">
+            <div class="montoya-row-left">
+              <span class="montoya-tag">КОНФИДЕНЦИАЛЬНОСТЬ · NDA</span>
+              <h3>ЗАКРЫТЫЕ ЗАПУСКИ</h3>
+            </div>
+            <p class="montoya-desc">Коммерческие проекты под неразглашением — показываю лично на созвоне или в Telegram</p>
+            <div class="montoya-row-right">
+              <div class="montoya-nda-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>NDA</span>
               </div>
-
-              <div class="browser-card-foot">
-                <div><h4>Запущенный бутик под ключ</h4></div>
-                <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="b-expand-circle" aria-label="Открыть сайт Volodium Parfum">↗</a>
-              </div>
-            </article>
-
-            <article class="browser-card">
-              <div class="browser-card-top">
-                <div class="browser-identity">
-                  <img src="public/images/gosha-avatar.jpg" alt="GoshaTurboTech" class="browser-avatar browser-avatar--round" />
-                  <div>
-                    <strong>GoshaTurboTech</strong>
-                    <span>@goshaturbotech · Авто-проект</span>
-                  </div>
-                </div>
-                <span class="browser-followers">150 000+ подписчиков</span>
-              </div>
-
-              <div class="browser-window">
-                <div class="browser-toolbar">
-                  <span class="browser-dots" aria-hidden="true">
-                    <i class="b-dot-r"></i>
-                    <i class="b-dot-y"></i>
-                    <i class="b-dot-g"></i>
-                  </span>
-                  <span class="browser-url">goshaturbotech.pro</span>
-                  <span class="b-ctrl-btn">В разработке</span>
-                </div>
-
-                <div class="gosha-viewport">
-                  <span class="gosha-progress-pill">NEW REDESIGN IN PROGRESS</span>
-                  <div class="gosha-main-row">
-                    <div>
-                      <h3>GoshaTurboTech</h3>
-                      <p>Масштабное обновление сайта для автомобильного блогера с аудиторией 150 000+: дерзкая типографика, промо-лендинг и конфигуратор.</p>
-                    </div>
-                    <img src="public/images/gosha-preview.png" alt="Щит GoshaTurboTech" class="gosha-shield-thumb" loading="lazy" />
-                  </div>
-                  <div class="gosha-tags">
-                    <span>Brutal Typography</span>
-                    <span>Mobile-First</span>
-                    <span>150K+ Audience</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="browser-card-foot">
-                <div><h4>Новый релиз и конфигуратор</h4></div>
-                <a href="brief.html" class="b-expand-circle" aria-label="Заказать похожий проект">↗</a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- ВАРИАНТ 2: ВИТРИНА MACBOOK + IPHONE -->
-        <div class="proj-pane" data-proj-pane="devices">
-          <div class="m-projects-grid">
-            <article class="device-card">
-              <div class="device-stage">
-                <div class="mac-frame">
-                  <div class="mac-bar"><i></i><i></i><i></i><span>volodiumparfum.ru</span></div>
-                  <div class="mac-screen">
-                    <div class="mac-ui-head">
-                      <span>VOLODIUM PARFUM</span>
-                      <span>CATALOG · 2026</span>
-                    </div>
-                    <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum Desktop" loading="lazy" />
-                  </div>
-                </div>
-                <div class="iphone-frame">
-                  <div class="iphone-notch" aria-hidden="true"></div>
-                  <img src="public/images/volodium-slide-2.jpg" alt="Volodium Parfum iPhone" loading="lazy" />
-                </div>
-              </div>
-              <div class="browser-card-foot">
-                <div>
-                  <h4>Volodium Parfum · 50K+</h4>
-                  <p class="device-sub">Десктоп и мобильная версия интернет-магазина</p>
-                </div>
-                <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="b-expand-circle" aria-label="Открыть Volodium Parfum">↗</a>
-              </div>
-            </article>
-
-            <article class="device-card">
-              <div class="device-stage">
-                <div class="mac-frame mac-frame--dark">
-                  <div class="mac-bar"><i></i><i></i><i></i><span>goshaturbotech.pro</span></div>
-                  <div class="mac-screen mac-screen--gosha">
-                    <span class="gosha-progress-pill">REDESIGN</span>
-                    <h4>GoshaTurboTech</h4>
-                    <img src="public/images/gosha-preview.png" alt="GoshaTurboTech Desktop" class="mac-gosha-shield" loading="lazy" />
-                  </div>
-                </div>
-                <div class="iphone-frame iphone-frame--dark">
-                  <div class="iphone-notch" aria-hidden="true"></div>
-                  <div class="iphone-gosha-ui">
-                    <img src="public/images/gosha-avatar.jpg" alt="Gosha" />
-                    <strong>150K+</strong>
-                    <span>MOBILE</span>
-                  </div>
-                </div>
-              </div>
-              <div class="browser-card-foot">
-                <div>
-                  <h4>GoshaTurboTech · 150K+</h4>
-                  <p class="device-sub">Редизайн авто-платформы и конфигуратор</p>
-                </div>
-                <a href="brief.html" class="b-expand-circle" aria-label="Заказать похожий проект">↗</a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- ВАРИАНТ 3: МОНУМЕНТАЛЬНЫЙ СПИСОК MONTOYA -->
-        <div class="proj-pane" data-proj-pane="montoya">
-          <div class="montoya-list">
-            <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="montoya-row" data-cursor-text="[ ОТКРЫТЬ ]">
-              <div class="montoya-row-left">
-                <span class="montoya-tag">50 000+ АУДИТОРИЯ · LIVE</span>
-                <h3>VOLODIUM PARFUM</h3>
-              </div>
-              <p class="montoya-desc">Бутик нишевой парфюмерии под ключ</p>
-              <div class="montoya-row-right">
-                <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum" class="montoya-thumb" loading="lazy" />
-                <span class="b-expand-circle">↗</span>
-              </div>
-            </a>
-
-            <a href="brief.html" class="montoya-row" data-cursor-text="[ БРИФ ]">
-              <div class="montoya-row-left">
-                <span class="montoya-tag">150 000+ АУДИТОРИЯ · В РАЗРАБОТКЕ</span>
-                <h3>GOSHATURBOTECH</h3>
-              </div>
-              <p class="montoya-desc">Редизайн авто-платформы и конфигуратор</p>
-              <div class="montoya-row-right">
-                <img src="public/images/gosha-preview.png" alt="GoshaTurboTech" class="montoya-thumb montoya-thumb--contain" loading="lazy" />
-                <span class="b-expand-circle">↗</span>
-              </div>
-            </a>
-          </div>
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
