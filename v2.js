@@ -121,6 +121,10 @@
         var scrollable = Math.max(1, cardsStage.offsetHeight - vh);
         var raw = Math.min(1, Math.max(0, -rect.top / scrollable));
         targetCards = Math.min(1, raw / 0.88);
+      } else if (cardsSweep && !isDesktop()) {
+        var cRect = cardsSweep.getBoundingClientRect();
+        var cRaw = Math.min(1, Math.max(0, (vh * 0.9 - cRect.top) / (vh * 0.45)));
+        cardsSweep.style.setProperty('--p', (15 + 85 * cRaw).toFixed(1) + '%');
       }
 
       if (nonameSweep1) {
@@ -226,9 +230,12 @@
     });
   }
 
-  // 4. Slow Scroll Reveal
-  var reveals = document.querySelectorAll('[data-reveal]');
-  if (reveals.length && 'IntersectionObserver' in window) {
+  // 4. Slow Scroll Reveal (includes .m-white-card on mobile)
+  var revealNodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if (!isDesktop()) {
+    revealNodes = revealNodes.concat(whiteCards);
+  }
+  if (revealNodes.length && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -238,13 +245,13 @@
           }
         });
       },
-      { threshold: 0.16 }
+      { threshold: 0.14 }
     );
-    reveals.forEach(function (el) {
+    revealNodes.forEach(function (el) {
       io.observe(el);
     });
   } else {
-    reveals.forEach(function (el) {
+    revealNodes.forEach(function (el) {
       el.classList.add('is-revealed');
     });
   }
