@@ -212,6 +212,17 @@ img { display: block; max-width: 100%; }
   50% { opacity: 1; filter: brightness(1.18); transform: translateY(var(--y, 14px)) scale(1.04); }
 }
 
+.g-icicle {
+  display: block;
+  flex-shrink: 0;
+  width: 5px;
+  height: var(--h, 28px);
+  transform: translateY(var(--y, 18px));
+  background: linear-gradient(180deg, rgba(225, 244, 255, 0.72) 0%, rgba(190, 225, 250, 0.4) 55%, rgba(255, 255, 255, 0.05) 100%);
+  clip-path: polygon(10% 0%, 90% 0%, 62% 72%, 50% 100%, 38% 72%);
+  filter: drop-shadow(0 0 6px rgba(210, 238, 255, 0.35));
+}
+
 /* Header */
 .m-header {
   position: fixed;
@@ -1697,4 +1708,52 @@ body.m-menu-open .m-overlay-menu {
 .m-process-card:hover::after,
 .browser-card:hover::after {
   opacity: 1;
+}
+
+/* Photorealistic Holiday Hero Pine Branches & 3D VATCIK Centerpiece */
+.m-hero-center {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-pine {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  width: clamp(190px, 23vw, 370px);
+  height: auto;
+  opacity: 0.94;
+}
+
+.hero-pine--tl {
+  top: 0;
+  left: 0;
+}
+
+.hero-pine--br {
+  right: 0;
+  bottom: 0;
+}
+
+.m-giant-festive-img {
+  width: min(88vw, 940px);
+  height: auto;
+  display: block;
+  margin: 14px auto 8px;
+  filter: drop-shadow(0 18px 44px rgba(0, 0, 0, 0.72));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.m-giant-name:hover .m-giant-festive-img {
+  transform: scale(1.022);
+}
+
+@media (max-width: 720px) {
+  .hero-pine {
+    width: 150px;
+    opacity: 0.75;
+  }
+  .m-giant-festive-img {
+    width: 94vw;
+  }
 }
