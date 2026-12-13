@@ -1378,8 +1378,8 @@ body.m-menu-open .m-overlay-menu {
 
 .rt-rocket {
   position: relative;
-  width: clamp(84px, 10vw, 132px);
-  height: clamp(84px, 10vw, 132px);
+  width: clamp(78px, 8.5vw, 120px);
+  height: clamp(143px, 15.6vw, 220px);
   opacity: 0;
   will-change: transform, opacity;
   z-index: 2;
@@ -1389,12 +1389,12 @@ body.m-menu-open .m-overlay-menu {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(-10px 10px 24px rgba(251, 86, 7, 0.6));
+  filter: drop-shadow(0 12px 28px rgba(251, 86, 7, 0.55));
 }
 
-.rt-flame {
-  transform-origin: 24px 56px;
-  animation: flameFlicker 0.1s ease-in-out infinite alternate;
+.rt-flame-group {
+  transform-origin: 60px 158px;
+  animation: flameFlicker 0.09s ease-in-out infinite alternate;
 }
 
 .rt-shockwave {

@@ -82,7 +82,6 @@
   var sheetSweep = document.querySelector('[data-sweep="sheet"]');
   var nonameSweep1 = document.getElementById('noname-sweep-1');
   var nonameSweep2 = document.getElementById('noname-sweep-2');
-  var launchRocket = document.getElementById('launch-rocket');
   var manifestSweep = document.getElementById('manifest-sweep');
   var heroInner = document.querySelector('.m-hero-center-inner');
   var scrollProgressBar = document.getElementById('scroll-progress-bar');
@@ -92,7 +91,7 @@
   var rtVoidGlow = document.getElementById('rt-void-glow');
   var rtShockwave = document.getElementById('rt-shockwave');
   var rtExplosion = document.getElementById('rt-explosion');
-  var projectsV2 = document.getElementById('projects-v2');
+  var advantagesV2 = document.getElementById('advantages-v2');
 
   var isDesktop = function () {
     return window.innerWidth > 900;
@@ -204,13 +203,6 @@
         var line2Pct = Math.min(100, Math.max(0, ((currentNoname - 0.38) / 0.62) * 100));
         nonameSweep1.style.setProperty('--p', line1Pct.toFixed(1) + '%');
         nonameSweep2.style.setProperty('--p', line2Pct.toFixed(1) + '%');
-        if (launchRocket) {
-          if (line2Pct >= 92 && !launchRocket.classList.contains('is-launched')) {
-            launchRocket.classList.add('is-launched');
-          } else if (line2Pct < 55 && launchRocket.classList.contains('is-launched')) {
-            launchRocket.classList.remove('is-launched');
-          }
-        }
       }
 
       if (manifestSweep) {
@@ -241,12 +233,12 @@
         // 1. Flight phase (0 -> 0.56)
         var f = Math.min(1, rp / 0.56);
         var fEase = f * f * (3 - 2 * f);
-        var rx = -32 + 32 * fEase; // vw
-        var ry = -38 + 40 * fEase; // vh
-        var rScale = 0.6 + 0.85 * fEase;
+        var rx = -30 + 30 * fEase; // vw
+        var ry = -42 + 44 * fEase; // vh
+        var rScale = 0.55 + 0.75 * fEase;
         var rOp = rp < 0.02 ? rp / 0.02 : (rp < 0.54 ? 1 : Math.max(0, 1 - (rp - 0.54) / 0.06));
         rtRocket.style.transform =
-          'translate3d(' + rx.toFixed(2) + 'vw, ' + ry.toFixed(2) + 'vh, 0) rotate(115deg) scale(' + rScale.toFixed(3) + ')';
+          'translate3d(' + rx.toFixed(2) + 'vw, ' + ry.toFixed(2) + 'vh, 0) rotate(138deg) scale(' + rScale.toFixed(3) + ')';
         rtRocket.style.opacity = rOp.toFixed(3);
 
         if (rtVoidGlow) {
@@ -273,15 +265,15 @@
           rtExplosion.style.opacity = '0';
         }
 
-        // 3. Reveal next slide (#projects-v2) out of the explosion (0.68 -> 1.0)
-        if (projectsV2) {
+        // 3. Reveal #advantages-v2 (ЗДЕСЬ ВСЁ СОЗДАНО ДЛЯ ВАШЕГО ЗАПУСКА) out of the explosion (0.68 -> 1.0)
+        if (advantagesV2) {
           if (rp >= 0.985) {
-            projectsV2.style.opacity = '1';
-            projectsV2.style.transform = 'none';
+            advantagesV2.style.opacity = '1';
+            advantagesV2.style.transform = 'none';
           } else {
             var rev = Math.min(1, Math.max(0, (rp - 0.68) / 0.30));
-            projectsV2.style.opacity = rev.toFixed(3);
-            projectsV2.style.transform =
+            advantagesV2.style.opacity = rev.toFixed(3);
+            advantagesV2.style.transform =
               'translate3d(0, ' + ((1 - rev) * 36).toFixed(1) + 'px, 0) scale(' + (0.96 + 0.04 * rev).toFixed(4) + ')';
           }
         }
