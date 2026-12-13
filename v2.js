@@ -82,6 +82,7 @@
   var sheetSweep = document.querySelector('[data-sweep="sheet"]');
   var nonameSweep1 = document.getElementById('noname-sweep-1');
   var nonameSweep2 = document.getElementById('noname-sweep-2');
+  var launchRocket = document.getElementById('launch-rocket');
   var manifestSweep = document.getElementById('manifest-sweep');
   var heroInner = document.querySelector('.m-hero-center-inner');
   var scrollProgressBar = document.getElementById('scroll-progress-bar');
@@ -188,6 +189,13 @@
         var line2Pct = Math.min(100, Math.max(0, ((currentNoname - 0.38) / 0.62) * 100));
         nonameSweep1.style.setProperty('--p', line1Pct.toFixed(1) + '%');
         nonameSweep2.style.setProperty('--p', line2Pct.toFixed(1) + '%');
+        if (launchRocket) {
+          if (line2Pct >= 92 && !launchRocket.classList.contains('is-launched')) {
+            launchRocket.classList.add('is-launched');
+          } else if (line2Pct < 55 && launchRocket.classList.contains('is-launched')) {
+            launchRocket.classList.remove('is-launched');
+          }
+        }
       }
 
       if (manifestSweep) {
