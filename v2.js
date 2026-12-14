@@ -483,10 +483,13 @@
         if (rtExploded && rp >= 0.94 && rtParticles.length === 0 && rtRings.length === 0) {
           rtDone = true;
           var removedH = rocketStage.offsetHeight + (parseFloat(getComputedStyle(rocketStage).marginBottom) || 0);
+          var prevBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = 'auto';
           rocketStage.style.display = 'none';
           if (removedH > 0) {
-            window.scrollBy(0, -removedH);
+            window.scrollTo(0, Math.max(0, (window.scrollY || window.pageYOffset || 0) - removedH));
           }
+          document.documentElement.style.scrollBehavior = prevBehavior;
         }
       }
 
