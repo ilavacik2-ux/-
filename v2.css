@@ -1356,11 +1356,11 @@ body.m-menu-open .m-overlay-menu {
 .plus--br { bottom: -7px; right: -4px; }
 
 .noname-num {
-  font-family: var(--display);
-  font-size: clamp(46px, 5.6vw, 82px);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 0.96;
+  font-family: var(--sans);
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
   background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 52%, #d49a80 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1429,7 +1429,7 @@ body.m-menu-open .m-overlay-menu {
   .noname-cell:nth-child(odd) {
     border-right: 1px solid rgba(255, 255, 255, 0.05);
   }
-  .noname-num { font-size: clamp(34px, 9.5vw, 48px); }
+  .noname-num { font-size: clamp(26px, 7.6vw, 38px); }
   .noname-cap { font-size: 9.5px; line-height: 1.45; letter-spacing: 0.06em; }
   .noname-act--right { display: none; }
   .noname-footer { flex-direction: column; gap: 16px; }
