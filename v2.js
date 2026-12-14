@@ -149,6 +149,7 @@
     var rtParticles = [];
     var rtRings = [];
     var rtExploded = false;
+    var rtDone = false;
     var rtShake = 0;
 
     function resizeRtCanvas() {
@@ -338,9 +339,12 @@
         }
       }
 
-      // Rocket flight through empty void -> particle explosion -> reveal #advantages-v2
-      if (rocketStage && rtRocket && rtCanvas && rtCtx) {
-        currentRocket += (targetRocket - currentRocket) * 0.14;
+      // Rocket flight through empty void -> one-shot particle explosion -> reveal #advantages-v2
+      if (rocketStage && rtRocket && rtCanvas && rtCtx && !rtDone) {
+        if (rtExploded) {
+          targetRocket = Math.max(targetRocket, 1);
+        }
+        currentRocket += (targetRocket - currentRocket) * (rtExploded ? 0.08 : 0.14);
         var rp = currentRocket;
 
         // 1. Flight phase (0 -> 0.56)
@@ -367,12 +371,10 @@
           rtVoidGlow.style.transform = 'scale(' + (0.4 + 0.9 * fEase).toFixed(3) + ')';
         }
 
-        // 2. Trigger Canvas explosion at impact
+        // 2. Trigger Canvas explosion at impact (one-shot)
         if (rp >= 0.54 && !rtExploded) {
           rtExploded = true;
           triggerRtExplosion(rtW * 0.5, rtH * 0.52);
-        } else if (rp < 0.42 && rtExploded) {
-          rtExploded = false;
         }
 
         // Peak screen flash + subtle camera shake
@@ -475,6 +477,15 @@
             advantagesV2.style.opacity = rev.toFixed(3);
             advantagesV2.style.transform =
               'translate3d(0, ' + ((1 - rev) * 28).toFixed(1) + 'px, 0) scale(' + (0.96 + 0.04 * rev).toFixed(4) + ')';
+          }
+        }
+
+        if (rtExploded && rp >= 0.94 && rtParticles.length === 0 && rtRings.length === 0) {
+          rtDone = true;
+          var removedH = rocketStage.offsetHeight + (parseFloat(getComputedStyle(rocketStage).marginBottom) || 0);
+          rocketStage.style.display = 'none';
+          if (removedH > 0) {
+            window.scrollBy(0, -removedH);
           }
         }
       }
