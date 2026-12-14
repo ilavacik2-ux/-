@@ -20,8 +20,28 @@
   // 1. Fullscreen Menu
   var menuBtn = document.getElementById('m-menu-toggle');
   var overlayMenu = document.getElementById('m-overlay-menu');
+  var savedMenuScrollY = 0;
 
-  function setMenu(open) {
+  function setMenu(open, skipRestoreScroll) {
+    var isCurrentlyOpen = document.body.classList.contains('m-menu-open');
+    if (open && !isCurrentlyOpen) {
+      savedMenuScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + savedMenuScrollY + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    } else if (!open && isCurrentlyOpen) {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      if (!skipRestoreScroll) {
+        window.scrollTo(0, savedMenuScrollY);
+      }
+    }
+    document.documentElement.classList.toggle('m-menu-open', open);
     document.body.classList.toggle('m-menu-open', open);
     if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (overlayMenu) overlayMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -35,7 +55,7 @@
 
   document.querySelectorAll('[data-close-menu]').forEach(function (link) {
     link.addEventListener('click', function () {
-      setMenu(false);
+      setMenu(false, true);
     });
   });
 
@@ -218,15 +238,11 @@
         heroInner.style.opacity = Math.max(0, 1 - heroRatio * 1.15).toFixed(3);
       }
 
-      if (cardsStage && isDesktop()) {
+      if (cardsStage) {
         var rect = cardsStage.getBoundingClientRect();
         var scrollable = Math.max(1, cardsStage.offsetHeight - vh);
         var raw = Math.min(1, Math.max(0, -rect.top / scrollable));
-        targetCards = Math.min(1, raw / 0.88);
-      } else if (cardsSweep && !isDesktop()) {
-        var cRect = cardsSweep.getBoundingClientRect();
-        var cRaw = Math.min(1, Math.max(0, (vh * 0.9 - cRect.top) / (vh * 0.45)));
-        cardsSweep.style.setProperty('--p', (15 + 85 * cRaw).toFixed(1) + '%');
+        targetCards = Math.min(1, raw / 0.85);
       }
 
       if (nonameSweep1) {
@@ -256,17 +272,20 @@
     }
 
     function animateScrollScenes() {
-      // Smooth slow lerp for cards (0.045)
-      if (cardsStage && whiteCards.length && isDesktop()) {
-        currentCards += (targetCards - currentCards) * 0.045;
+      // Smooth slow lerp for cards (0.045 on desktop, 0.08 on mobile)
+      if (cardsStage && whiteCards.length) {
+        var desk = isDesktop();
+        currentCards += (targetCards - currentCards) * (desk ? 0.045 : 0.085);
         var inv = 1 - currentCards;
+        var xyFactor = desk ? 1 : 0.35;
+        var rotFactor = desk ? 1 : 0.65;
 
         for (var i = 0; i < whiteCards.length; i++) {
           var card = whiteCards[i];
-          var sx = Number(card.getAttribute('data-sx') || 0);
-          var sy = Number(card.getAttribute('data-sy') || 0);
+          var sx = Number(card.getAttribute('data-sx') || 0) * xyFactor;
+          var sy = Number(card.getAttribute('data-sy') || 0) * (desk ? 1 : 0.45);
           var ss = Number(card.getAttribute('data-ss') || 1);
-          var sr = Number(card.getAttribute('data-sr') || 0);
+          var sr = Number(card.getAttribute('data-sr') || 0) * rotFactor;
 
           var tx = sx * inv;
           var ty = sy * inv;

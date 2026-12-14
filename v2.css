@@ -204,10 +204,11 @@ img { display: block; max-width: 100%; }
   left: 0;
   right: 0;
   z-index: 70;
-  padding: 26px var(--gutter);
+  padding: 22px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.34) 62%, transparent 100%);
 }
 
 .m-logo {
@@ -284,7 +285,12 @@ body.m-menu-open .m-menu-circle span:last-child { transform: translateY(-3.25px)
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
 }
 
-body.m-menu-open { overflow: hidden; }
+html.m-menu-open,
+body.m-menu-open {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
 body.m-menu-open .m-overlay-menu {
   opacity: 1;
   visibility: visible;
@@ -1040,26 +1046,58 @@ body.m-menu-open .m-overlay-menu {
 
 @media (max-width: 900px) {
   .social-edge-dock { display: none; }
-  .m-cards-scroll { height: auto; }
-  .m-cards-sticky { position: static; height: auto; padding: 72px var(--gutter); }
-  .m-cards-bg-word { position: static; margin-bottom: 28px; }
-  .m-sweep-text { font-size: clamp(46px, 14vw, 72px); }
-  .m-cards-grid { grid-template-columns: minmax(0, 1fr); }
+  .m-overlay-nav a { color: rgba(255, 255, 255, 0.88); }
+
+  .m-cards-scroll { height: 165vh; }
+  .m-cards-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 72px var(--gutter) 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .m-cards-bg-word { position: static; margin-bottom: 22px; }
+  .m-sweep-text { font-size: clamp(44px, 13vw, 68px); }
+  .m-cards-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .m-cards-grid::-webkit-scrollbar { display: none; }
   .m-white-card {
-    min-height: auto;
-    opacity: 0;
-    transform: translate3d(0, 40px, 0) scale(0.95);
-    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    min-height: 290px;
+    scroll-snap-align: start;
+    will-change: transform, opacity;
   }
-  .m-white-card.is-revealed {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+
   .m-white-sheet { transform: none !important; border-radius: 18px 18px 0 0; }
   .m-white-sheet-inner,
   .m-process-grid,
   .m-manifest-grid { grid-template-columns: minmax(0, 1fr); }
-  .m-process-cards { grid-template-columns: minmax(0, 1fr); }
+
+  .m-process-cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .m-process-cards::-webkit-scrollbar { display: none; }
+  .m-process-card { scroll-snap-align: start; }
+
   .m-process-bar { flex-direction: column; align-items: stretch; text-align: center; }
   .m-manifest-giant-cta { font-size: clamp(56px, 15vw, 96px); }
 }
@@ -1299,9 +1337,19 @@ body.m-menu-open .m-overlay-menu {
 }
 
 @media (max-width: 720px) {
-  .noname-grid { grid-template-columns: 1fr; }
+  .noname-grid { grid-template-columns: repeat(2, 1fr); }
+  .noname-cell {
+    padding: 28px 10px;
+    gap: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .noname-cell:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .noname-num { font-size: clamp(24px, 7vw, 34px); }
+  .noname-cap { font-size: 9.5px; line-height: 1.45; letter-spacing: 0.06em; }
   .noname-act--right { display: none; }
-  .noname-footer { flex-direction: column; gap: 18px; }
+  .noname-footer { flex-direction: column; gap: 16px; }
 }
 
 /* 4.85. ROCKET FLIGHT & FULLSCREEN EXPLOSION TRANSITION */
@@ -2111,8 +2159,18 @@ body.m-menu-open .m-overlay-menu {
 
 @media (max-width: 980px) {
   .m-cases-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
   }
+  .m-cases-grid::-webkit-scrollbar { display: none; }
+  .m-case-card { scroll-snap-align: start; }
 }
 
 /* Pricing Section */
@@ -2357,7 +2415,22 @@ body.m-menu-open .m-overlay-menu {
 }
 
 @media (max-width: 980px) {
-  .m-pricing-grid {
-    grid-template-columns: 1fr;
+  .m-pricing-title {
+    flex-wrap: nowrap;
+    gap: 10px;
+    font-size: clamp(24px, 6.3vw, 38px);
   }
+  .m-pricing-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .m-pricing-grid::-webkit-scrollbar { display: none; }
+  .m-price-card { scroll-snap-align: start; }
 }
