@@ -1358,7 +1358,7 @@ body.m-menu-open .m-overlay-menu {
 .noname-num {
   font-family: var(--sans);
   font-size: clamp(36px, 4.4vw, 62px);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1;
   background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 52%, #d49a80 100%);
