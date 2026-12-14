@@ -458,7 +458,7 @@
 
   // Cursor spotlight tracking on process, advantage, project & pricing cards
   if (!prefersReducedMotion) {
-    document.querySelectorAll('.m-process-card, .noname-cell, .browser-card, .m-price-card').forEach(function (el) {
+    document.querySelectorAll('.m-process-card, .browser-card, .m-price-card').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
@@ -491,58 +491,6 @@
     revealNodes.forEach(function (el) {
       el.classList.add('is-revealed');
     });
-  }
-
-  // 5. Custom Cursor Ring with [ LABEL ]
-  var ring = document.getElementById('cursor-ring');
-  var labelEl = document.getElementById('cursor-label');
-  var hasFinePointer =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (ring && hasFinePointer) {
-    var mouseX = -120;
-    var mouseY = -120;
-    var curX = -120;
-    var curY = -120;
-
-    document.addEventListener(
-      'mousemove',
-      function (e) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!ring.classList.contains('is-visible')) {
-          ring.classList.add('is-visible');
-        }
-      },
-      { passive: true }
-    );
-
-    document.querySelectorAll('a, button').forEach(function (el) {
-      el.addEventListener('mouseenter', function () {
-        var customText = el.getAttribute('data-cursor-text');
-        if (customText && labelEl) {
-          labelEl.textContent = customText;
-          ring.classList.add('is-labeled');
-        } else {
-          ring.classList.add('is-hover');
-        }
-      });
-      el.addEventListener('mouseleave', function () {
-        ring.classList.remove('is-hover');
-        ring.classList.remove('is-labeled');
-        if (labelEl) labelEl.textContent = '';
-      });
-    });
-
-    function renderCursor() {
-      curX += (mouseX - curX) * 0.14;
-      curY += (mouseY - curY) * 0.14;
-      var half = ring.classList.contains('is-labeled') ? 48 : ring.classList.contains('is-hover') ? 32 : 17;
-      ring.style.transform = 'translate3d(' + (curX - half) + 'px, ' + (curY - half) + 'px, 0)';
-      requestAnimationFrame(renderCursor);
-    }
-    requestAnimationFrame(renderCursor);
   }
 
   // 6. Realistic 3-layer soft bokeh snowfall
