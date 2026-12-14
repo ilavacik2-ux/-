@@ -2603,6 +2603,90 @@ body.m-menu-open .m-overlay-menu {
   opacity: 0.88;
 }
 
+.m-addons-box {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.m-addons-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.m-addons-head h3 {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.m-addons-head span {
+  font-size: 12px;
+  color: #8f8f9a;
+}
+
+.m-addons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.m-addon-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+a.m-addon-item:hover {
+  border-color: rgba(212, 154, 128, 0.55);
+  transform: translateY(-2px);
+}
+
+.m-addon-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m-addon-top strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.m-addon-price {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(212, 154, 128, 0.12);
+  border: 1px solid rgba(212, 154, 128, 0.35);
+  font-size: 11px;
+  font-weight: 600;
+  color: #e4b49f;
+  white-space: nowrap;
+}
+
+.m-addon-item p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #9e9ea8;
+}
+
 .m-pricing-note {
   margin-top: 18px;
   font-size: 12px;

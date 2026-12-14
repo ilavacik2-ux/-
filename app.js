@@ -113,7 +113,7 @@
   var formOpenedAt = Date.now();
   var currentStep = 1;
   var state = {
-    format: 'Интернет-магазин / бутик',
+    format: 'Интернет-магазин / бутик — от 65 000 ₽',
     traffic: 'Instagram / реклама у блогеров',
     goal: 'Заявка в Telegram / мессенджер',
     style: 'Total Black минимализм',
@@ -391,6 +391,21 @@
       }
     });
   });
+
+  if (typeof URLSearchParams === 'function') {
+    var slugParam = new URLSearchParams(window.location.search).get('format');
+    if (slugParam) {
+      var targetBtn = document.querySelector('.option-btn[data-group="format"][data-slug="' + slugParam + '"]');
+      if (targetBtn) {
+        state.format = targetBtn.getAttribute('data-value') || state.format;
+        document.querySelectorAll('.option-btn[data-group="format"]').forEach(function (btn) {
+          var match = btn === targetBtn;
+          btn.classList.toggle('is-selected', match);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+      }
+    }
+  }
 
   renderStep();
 

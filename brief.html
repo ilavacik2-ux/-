@@ -83,27 +83,27 @@
           <div class="quiz-pane is-active" data-step="1">
             <h2 class="quiz-question">Какой формат сайта нужен?</h2>
             <div class="option-grid">
-              <button type="button" class="option-btn option-card is-selected" data-group="format" data-value="Интернет-магазин / бутик" aria-pressed="true">
-                <strong>Интернет-магазин / бутик</strong>
-                <span>Каталог товаров, корзина и онлайн-оплата</span>
+              <button type="button" class="option-btn option-card" data-group="format" data-slug="landing" data-value="Лендинг (одностраничный сайт) — от 30 000 ₽" aria-pressed="false">
+                <strong>Лендинг · от 30 000 ₽</strong>
+                <span>Одностраничный сайт под рекламу и бренд (7–14 дней)</span>
               </button>
-              <button type="button" class="option-btn option-card" data-group="format" data-value="Имиджевый лендинг" aria-pressed="false">
-                <strong>Имиджевый лендинг</strong>
-                <span>Сильная подача под рекламу и соцсети</span>
+              <button type="button" class="option-btn option-card is-selected" data-group="format" data-slug="shop" data-value="Интернет-магазин / бутик — от 65 000 ₽" aria-pressed="true">
+                <strong>Магазин / бутик · от 65 000 ₽</strong>
+                <span>Каталог, корзина и личная админ-панель (14–21 день)</span>
               </button>
-              <button type="button" class="option-btn option-card" data-group="format" data-value="Личный бренд / блог" aria-pressed="false">
-                <strong>Личный бренд / блог</strong>
-                <span>Витрина эксперта, услуги и запись</span>
+              <button type="button" class="option-btn option-card" data-group="format" data-slug="redesign" data-value="Редизайн / кастом — от 45 000 ₽" aria-pressed="false">
+                <strong>Редизайн / кастом · от 45 000 ₽</strong>
+                <span>Пересборка текущего сайта с нуля (от 10 дней)</span>
               </button>
-              <button type="button" class="option-btn option-card" data-group="format" data-value="Корпоративный сайт" aria-pressed="false">
-                <strong>Корпоративный сайт</strong>
-                <span>Многостраничник с услугами и кейсами</span>
+              <button type="button" class="option-btn option-card" data-group="format" data-slug="audit" data-value="Экспресс-аудит сайта — от 5 000 ₽" aria-pressed="false">
+                <strong>Экспресс-аудит · от 5 000 ₽</strong>
+                <span>Разбор конверсии, скорости и 152-ФЗ за 1–2 дня</span>
               </button>
-              <button type="button" class="option-btn option-card" data-group="format" data-value="Редизайн текущего сайта" aria-pressed="false">
-                <strong>Редизайн текущего сайта</strong>
-                <span>Обновление дизайна, скорости и конверсии</span>
+              <button type="button" class="option-btn option-card" data-group="format" data-slug="support" data-value="Поддержка и доработка блоков — от 7 000 ₽/мес" aria-pressed="false">
+                <strong>Поддержка и блоки · от 7 000 ₽/мес</strong>
+                <span>Регулярные обновления, акции и контроль SSL</span>
               </button>
-              <button type="button" class="option-btn option-card" data-group="format" data-value="Другое (обсудим задачу)" aria-pressed="false">
+              <button type="button" class="option-btn option-card" data-group="format" data-slug="other" data-value="Другое (обсудим задачу)" aria-pressed="false">
                 <strong>Другое</strong>
                 <span>Нестандартный формат — опишите ниже</span>
               </button>
@@ -172,12 +172,12 @@
             <div class="quiz-sublabel">Нужные модули (можно выбрать несколько)</div>
             <div class="feature-chips" style="margin-bottom:18px;">
               <button type="button" class="feature-chip is-selected" data-feature="Мобильная адаптация PRO" aria-pressed="true">Мобильная адаптация PRO</button>
-              <button type="button" class="feature-chip" data-feature="Копирайтинг под аудиторию" aria-pressed="false">Копирайтинг под аудиторию</button>
-              <button type="button" class="feature-chip" data-feature="Метрика и аналитика" aria-pressed="false">Метрика и аналитика</button>
-              <button type="button" class="feature-chip" data-feature="Заявки в Telegram / CRM" aria-pressed="false">Заявки в Telegram / CRM</button>
-              <button type="button" class="feature-chip" data-feature="Онлайн-оплата" aria-pressed="false">Онлайн-оплата</button>
-              <button type="button" class="feature-chip" data-feature="SEO-структура" aria-pressed="false">SEO-структура</button>
               <button type="button" class="feature-chip is-selected" data-feature="Защита под 152-ФЗ" aria-pressed="true">Защита под 152-ФЗ</button>
+              <button type="button" class="feature-chip" data-feature="Telegram + Google Таблицы + UTM (+5 000 ₽)" aria-pressed="false">Telegram + Таблицы + UTM (+5 000 ₽)</button>
+              <button type="button" class="feature-chip" data-feature="AmoCRM / Bitrix24 + автоответ (+9 000 ₽)" aria-pressed="false">AmoCRM / Bitrix24 (+9 000 ₽)</button>
+              <button type="button" class="feature-chip" data-feature="Яндекс.Метрика + базовое SEO (+5 000 ₽)" aria-pressed="false">Метрика + SEO (+5 000 ₽)</button>
+              <button type="button" class="feature-chip" data-feature="Поддержка и доработка блоков (+7 000 ₽/мес)" aria-pressed="false">Поддержка и блоки (+7 000 ₽/мес)</button>
+              <button type="button" class="feature-chip" data-feature="Онлайн-оплата на сайте" aria-pressed="false">Онлайн-оплата</button>
             </div>
 
             <div class="quiz-sublabel">Материалы для старта</div>
@@ -278,6 +278,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=14" defer></script>
+  <script src="app.js?v=15" defer></script>
 </body>
 </html>
