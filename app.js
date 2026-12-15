@@ -113,7 +113,7 @@
   var formOpenedAt = Date.now();
   var currentStep = 1;
   var state = {
-    format: 'Интернет-магазин / бутик — от 65 000 ₽',
+    format: 'Интернет-магазин / бутик',
     traffic: 'Instagram / реклама у блогеров',
     goal: 'Заявка в Telegram / мессенджер',
     style: 'Total Black минимализм',
