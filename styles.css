@@ -2059,6 +2059,81 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
   .brief-passport { position: static; }
 }
 
+.brief-console--wide {
+  position: relative;
+  overflow: visible;
+}
+
+.brief-snow-cap {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  width: calc(100% - 28px);
+  height: 22px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.brief-ny-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 154, 128, 0.35);
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+.brief-ny-badge svg {
+  width: 14px;
+  height: 14px;
+  color: #d49a80;
+  flex-shrink: 0;
+}
+
+.opt-card-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+}
+
+.opt-sticker {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #d49a80;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.opt-sticker svg {
+  width: 19px;
+  height: 19px;
+}
+
+.option-card.is-selected .opt-sticker {
+  background: rgba(212, 154, 128, 0.16);
+  border-color: rgba(212, 154, 128, 0.55);
+  color: #fde6bd;
+  transform: scale(1.04);
+}
+
+.opt-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
 @media (max-width: 600px) {
   .option-grid, .process-grid { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; width: 100%; }

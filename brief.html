@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0b !important; color: #faf6f0; }</style>
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body class="brief-page-body" style="background:#0a0a0b;color:#faf6f0">
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -73,6 +73,17 @@
       <div class="brief-builder-single">
         <!-- 6-ШАГОВЫЙ КОНФИГУРАТОР -->
         <div class="brief-console brief-console--wide">
+          <svg class="brief-snow-cap" viewBox="0 0 640 30" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 15C38 4 92 3 142 10C188 16 234 7 282 11C328 15 376 8 424 12C472 16 528 5 584 9C608 11 624 13 634 15L634 20C606 18 584 26 558 20C524 13 494 23 462 18C426 12 392 22 356 17C318 12 286 24 252 18C214 11 180 23 144 17C108 11 74 24 44 18C26 14 12 20 6 15Z" fill="url(#briefSnowGrad)"/>
+            <defs>
+              <linearGradient id="briefSnowGrad" x1="0" y1="3" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff"/>
+                <stop offset="0.65" stop-color="#dbeafe"/>
+                <stop offset="1" stop-color="#94a3b8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
           <div class="console-progress-head">
             <div class="console-bar" aria-hidden="true">
               <div class="console-bar-fill" id="quiz-progress-fill"></div>
@@ -81,31 +92,79 @@
 
           <!-- ШАГ 1: ФОРМАТ -->
           <div class="quiz-pane is-active" data-step="1">
+            <div class="brief-ny-badge">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Новогодняя скидка −15% при отправке брифа до 31 декабря</span>
+            </div>
             <h2 class="quiz-question">Какой формат сайта нужен?</h2>
             <div class="option-grid">
               <button type="button" class="option-btn option-card" data-group="format" data-slug="landing" data-value="Лендинг (одностраничный сайт)" aria-pressed="false">
-                <strong>Лендинг</strong>
-                <span>Одностраничный сайт под рекламу и личный бренд</span>
+                <div class="opt-card-row">
+                  <span class="opt-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 2.5 6 7 6 11l-4 3v-3l-2 1.5L10 14v3l-4-3c0-4 2-8.5 6-11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="1.5" fill="currentColor"/></svg>
+                  </span>
+                  <div class="opt-card-copy">
+                    <strong>Лендинг</strong>
+                    <span>Одностраничный сайт под рекламу и личный бренд</span>
+                  </div>
+                </div>
               </button>
               <button type="button" class="option-btn option-card is-selected" data-group="format" data-slug="shop" data-value="Интернет-магазин / бутик" aria-pressed="true">
-                <strong>Интернет-магазин / бутик</strong>
-                <span>Каталог, корзина и личная админ-панель</span>
+                <div class="opt-card-row">
+                  <span class="opt-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12l1.2 11a1.5 1.5 0 0 1-1.5 1.7H6.3a1.5 1.5 0 0 1-1.5-1.7L6 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <div class="opt-card-copy">
+                    <strong>Интернет-магазин / бутик</strong>
+                    <span>Каталог, корзина и личная админ-панель</span>
+                  </div>
+                </div>
               </button>
               <button type="button" class="option-btn option-card" data-group="format" data-slug="redesign" data-value="Редизайн / кастом" aria-pressed="false">
-                <strong>Редизайн / кастом</strong>
-                <span>Пересборка текущего сайта с нуля</span>
+                <div class="opt-card-row">
+                  <span class="opt-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 19h6M11 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M19 3l.8 2L22 5.8l-2.2.8L19 8.8l-.8-2.2L16 5.8l2.2-.8L19 3Z" fill="currentColor"/></svg>
+                  </span>
+                  <div class="opt-card-copy">
+                    <strong>Редизайн / кастом</strong>
+                    <span>Пересборка текущего сайта с нуля</span>
+                  </div>
+                </div>
               </button>
               <button type="button" class="option-btn option-card" data-group="format" data-slug="audit" data-value="Экспресс-аудит сайта" aria-pressed="false">
-                <strong>Экспресс-аудит сайта</strong>
-                <span>Разбор конверсии, скорости и точек роста</span>
+                <div class="opt-card-row">
+                  <span class="opt-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <div class="opt-card-copy">
+                    <strong>Экспресс-аудит сайта</strong>
+                    <span>Разбор конверсии, скорости и точек роста</span>
+                  </div>
+                </div>
               </button>
               <button type="button" class="option-btn option-card" data-group="format" data-slug="support" data-value="Поддержка и доработка блоков" aria-pressed="false">
-                <strong>Поддержка и доработка</strong>
-                <span>Обновление блоков, акций и контроль стабильности</span>
+                <div class="opt-card-row">
+                  <span class="opt-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.8C8 19.3 5 15.5 5 11V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8L15 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div class="opt-card-copy">
+                    <strong>Поддержка и доработка</strong>
+                    <span>Обновление блоков, акций и контроль стабильности</span>
+                  </div>
+                </div>
               </button>
               <button type="button" class="option-btn option-card" data-group="format" data-slug="other" data-value="Другое (обсудим задачу)" aria-pressed="false">
-                <strong>Другое</strong>
-                <span>Нестандартный формат — опишите ниже</span>
+                <div class="opt-card-row">
+                  <span class="opt-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <div class="opt-card-copy">
+                    <strong>Другое</strong>
+                    <span>Нестандартный формат — опишите ниже</span>
+                  </div>
+                </div>
               </button>
             </div>
             <div class="field brief-custom-wrap" id="brief-format-custom-wrap" hidden>
