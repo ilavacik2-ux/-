@@ -3041,15 +3041,71 @@ body.m-menu-open .m-overlay-menu {
   .m-pricing-grid::-webkit-scrollbar { display: none; }
   .m-price-card {
     scroll-snap-align: start;
-    height: 100%;
+    height: auto;
+    padding: 20px 18px 18px;
   }
   .m-price-card:hover {
     transform: none;
   }
+  .m-price-head-row {
+    margin-top: 12px;
+    align-items: center;
+  }
+  .m-price-card h3 {
+    font-size: 23px;
+  }
+  .m-price-for {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .m-price-val-wrap {
+    margin-top: 10px;
+    gap: 3px;
+  }
+  .m-price-old-row {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+  .m-price-old {
+    font-size: 16px;
+  }
+  .m-price-sale {
+    padding: 2px 7px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .m-price-val {
+    font-size: 34px;
+  }
+  .m-price-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .m-price-list {
+    margin: 14px 0 16px;
+    padding-top: 12px;
+    gap: 7px;
+  }
+  .m-price-list li {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .m-price-list li.is-plus + li.is-minus {
+    margin-top: 2px;
+    padding-top: 8px;
+  }
+  .m-price-list li.is-plus + li.is-minus::before {
+    top: 7px;
+  }
+  .m-price-btn {
+    height: 42px;
+    font-size: 13px;
+  }
   .m-card-bow {
-    width: 62px;
-    height: 62px;
-    top: -22px;
-    right: -10px;
+    width: 58px;
+    height: 58px;
+    top: -20px;
+    right: -8px;
   }
 }
