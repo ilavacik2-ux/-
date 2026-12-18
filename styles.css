@@ -2120,11 +2120,30 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
   height: 19px;
 }
 
-.option-card.is-selected .opt-sticker {
+.option-card.is-selected .opt-sticker,
+.option-btn.is-selected .opt-sticker {
   background: rgba(212, 154, 128, 0.16);
   border-color: rgba(212, 154, 128, 0.55);
   color: #fde6bd;
   transform: scale(1.04);
+}
+
+.opt-inline-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+}
+
+.opt-sticker--sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.opt-sticker--sm svg {
+  width: 16px;
+  height: 16px;
 }
 
 .opt-card-copy {

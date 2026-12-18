@@ -3139,10 +3139,10 @@ body.m-menu-open .m-overlay-menu {
   }
 
   .m-hero-center {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: 28px;
-    padding: calc(92px + env(safe-area-inset-top)) 16px 38px;
+    min-height: 92svh;
+    justify-content: space-between;
+    gap: 20px;
+    padding: calc(82px + env(safe-area-inset-top)) 16px 28px;
   }
   .m-hero-kicker {
     font-size: 10px;
