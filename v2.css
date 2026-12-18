@@ -3305,3 +3305,123 @@ body.m-menu-open .m-overlay-menu {
     padding: 22px 16px calc(24px + env(safe-area-inset-bottom));
   }
 }
+
+/* Pop-in New Year Discount Toast */
+.ny-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 85;
+  width: min(390px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 36px 14px 16px;
+  border-radius: 16px;
+  background: rgba(15, 16, 20, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 154, 128, 0.45);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.97);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ny-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ny-toast-percent {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.ny-toast-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ny-toast-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ny-toast-sub {
+  font-size: 12px;
+  line-height: 1.38;
+  color: #b8bcc8;
+}
+
+.ny-toast-cta {
+  margin-top: 3px;
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #d49a80;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ny-toast-cta:hover {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.ny-toast-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b8bcc8;
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ny-toast-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+@media (max-width: 680px) {
+  .ny-toast {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    padding: 12px 34px 12px 12px;
+    gap: 12px;
+  }
+  .ny-toast-percent {
+    font-size: 26px;
+    padding: 7px 10px;
+  }
+  .ny-toast-title {
+    font-size: 18px;
+  }
+  .ny-toast-sub {
+    font-size: 11.5px;
+  }
+}

@@ -630,4 +630,37 @@
     }
   }
 
+  /* Pop-in New Year Discount Toast */
+  var nyToast = document.getElementById('ny-toast');
+  if (nyToast) {
+    var nyDismissed = false;
+    try {
+      nyDismissed = sessionStorage.getItem('ny_toast_closed') === '1';
+    } catch (e) {}
+
+    var closeNyToast = function () {
+      nyToast.classList.remove('is-visible');
+      try { sessionStorage.setItem('ny_toast_closed', '1'); } catch (e) {}
+      setTimeout(function () {
+        nyToast.setAttribute('hidden', '');
+      }, 460);
+    };
+
+    if (!nyDismissed) {
+      setTimeout(function () {
+        nyToast.removeAttribute('hidden');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            nyToast.classList.add('is-visible');
+          });
+        });
+      }, 950);
+    }
+
+    var nyCloseBtn = document.getElementById('ny-toast-close');
+    var nyCtaBtn = document.getElementById('ny-toast-cta');
+    if (nyCloseBtn) nyCloseBtn.addEventListener('click', closeNyToast);
+    if (nyCtaBtn) nyCtaBtn.addEventListener('click', closeNyToast);
+  }
+
 })();

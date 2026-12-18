@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=65" />
+  <link rel="stylesheet" href="v2.css?v=66" />
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (!window.location.hash) window.scrollTo(0, 0);
@@ -108,11 +108,6 @@
         <p class="m-hero-sub">
           От анализа конкурентов и структуры под телефон до чистого кода, анимаций и защиты под 152-ФЗ. Без конструкторов и шаблонов.
         </p>
-        <a href="#pricing" class="m-hero-promo">
-          <span class="m-hero-promo-badge">−15%</span>
-          <span class="m-hero-promo-text">Новогодняя скидка при бронировании до 31 декабря</span>
-          <span class="m-hero-promo-arrow" aria-hidden="true">↘</span>
-        </a>
       </div>
 
       <div class="m-hero-scroll-hint">
@@ -862,6 +857,16 @@
     </div>
   </footer>
 
-  <script src="v2.js?v=52" defer></script>
+  <aside class="ny-toast" id="ny-toast" role="dialog" aria-label="Новогодняя скидка −15%" hidden>
+    <div class="ny-toast-percent" aria-hidden="true">−15%</div>
+    <div class="ny-toast-body">
+      <div class="ny-toast-title">Новогодняя скидка −15%</div>
+      <p class="ny-toast-sub">При бронировании до 31 декабря — на все форматы сайтов</p>
+      <a href="#pricing" class="ny-toast-cta" id="ny-toast-cta">Смотреть тарифы ↘</a>
+    </div>
+    <button type="button" class="ny-toast-close" id="ny-toast-close" aria-label="Закрыть уведомление">×</button>
+  </aside>
+
+  <script src="v2.js?v=53" defer></script>
 </body>
 </html>
