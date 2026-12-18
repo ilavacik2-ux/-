@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=55" />
+  <link rel="stylesheet" href="v2.css?v=62" />
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (!window.location.hash) window.scrollTo(0, 0);
@@ -108,6 +108,11 @@
         <p class="m-hero-sub">
           От анализа конкурентов и структуры под телефон до чистого кода, анимаций и защиты под 152-ФЗ. Без конструкторов и шаблонов.
         </p>
+        <a href="#pricing" class="m-hero-promo">
+          <span class="m-hero-promo-badge">−15%</span>
+          <span class="m-hero-promo-text">Новогодняя скидка при бронировании до 31 декабря</span>
+          <span class="m-hero-promo-arrow" aria-hidden="true">↘</span>
+        </a>
       </div>
 
       <div class="m-hero-scroll-hint">
@@ -531,7 +536,7 @@
                 <p>Бутик нишевой парфюмерии под ключ</p>
                 <div class="m-case-tags">
                   <span>Бутик под ключ</span>
-                  <span>Корзина и админка</span>
+                  <span>Корзина и админ-панель</span>
                   <span>Мобильный каталог</span>
                 </div>
               </div>
@@ -594,12 +599,29 @@
 
     <!-- 4.9. ФОРМАТЫ И ПРИМЕРНАЯ СТОИМОСТЬ -->
     <section class="m-pricing" id="pricing" aria-label="Форматы и стоимость">
+      <div class="m-pricing-bg" aria-hidden="true">
+        <img src="public/images/pine-tl.png" alt="" class="m-pricing-pine m-pricing-pine--tl" />
+        <img src="public/images/pine-br.png" alt="" class="m-pricing-pine m-pricing-pine--br" />
+        <img src="public/images/hero-snowdrifts.png" alt="" class="m-pricing-snowdrift" />
+      </div>
+
       <div class="m-pricing-wrap">
         <div class="m-projects-head" data-reveal>
           <div>
             <h2 class="m-projects-title m-pricing-title">
               <span>ФОРМАТЫ И СТОИМОСТЬ</span>
               <span class="dollar-coin-3d" aria-hidden="true">
+                <svg class="dollar-coin-hat" viewBox="0 0 64 48" fill="none">
+                  <path d="M12 31C14 14 29 5 45 9C52 11 56 17 56 23C50 20 45 22 43 27L12 31Z" fill="url(#santaHatGrad)"/>
+                  <circle cx="55" cy="24" r="6" fill="#f8fafc"/>
+                  <rect x="7" y="27" width="40" height="10" rx="5" transform="rotate(-7 7 27)" fill="#f8fafc"/>
+                  <defs>
+                    <linearGradient id="santaHatGrad" x1="12" y1="8" x2="52" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ef4444"/>
+                      <stop offset="1" stop-color="#991b1b"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
                 <span class="dollar-coin-inner">
                   <span class="dollar-coin-face dollar-coin-face--front">$</span>
                   <span class="dollar-coin-edge dollar-coin-edge--1"></span>
@@ -610,63 +632,193 @@
                 </span>
               </span>
             </h2>
-            <p class="m-projects-sub">
-              Ориентиры по бюджету. Точную сумму фиксирую после короткого брифа — без скрытых доплат в процессе.
-            </p>
+            <div class="m-ny-promo">
+              <svg class="m-ny-promo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Новогодние скидки <strong>−15%</strong> при бронировании до 31 декабря</span>
+            </div>
           </div>
         </div>
 
         <div class="m-pricing-grid" data-reveal>
           <article class="m-price-card">
+            <svg class="m-card-snow" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 18C18 4 54 3 82 11C104 17 122 10 144 10C168 10 182 15 204 15C226 15 242 7 274 8C308 9 338 5 356 18L356 22C344 21 334 29 326 23C316 16 306 25 294 21C276 16 266 28 256 22C242 15 218 19 198 16C174 13 156 19 138 15C116 11 102 25 88 18C74 12 62 28 52 21C40 14 26 26 16 20C10 16 4 22 4 18Z" fill="url(#cardSnowGrad)"/>
+              <defs>
+                <linearGradient id="cardSnowGrad" x1="0" y1="4" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffffff"/>
+                  <stop offset="0.65" stop-color="#dbeafe"/>
+                  <stop offset="1" stop-color="#94a3b8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
             <div class="m-price-top">
-              <span class="m-price-term">7–14 дней</span>
+              <span class="m-price-term">7–10 дней</span>
             </div>
-            <h3>ЛЕНДИНГ <span class="m-price-aka">(одностраничный сайт)</span></h3>
-            <div class="m-price-val">от 30 000 ₽</div>
+
+            <div class="m-price-head-row">
+              <div class="m-price-head-text">
+                <h3>ЛЕНДИНГ <span class="m-price-aka">(одностраничный сайт)</span></h3>
+                <p class="m-price-for">Чтобы красиво рассказать об услуге или товаре и получать заявки.</p>
+                <div class="m-price-val-wrap">
+                  <div class="m-price-old-row">
+                    <span class="m-price-old">от 24 000 ₽</span>
+                    <span class="m-price-sale">−4 000 ₽ · скидка 15%</span>
+                  </div>
+                  <div class="m-price-val">ОТ 20 000 ₽</div>
+                </div>
+              </div>
+              <span class="m-price-icon m-price-icon--snow" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6L10.6 37.4M19 8l5 5 5-5M19 40l5-5 5 5M8 19l5 5-5 5M40 19l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+
             <ul class="m-price-list">
-              <li>Анализ конкурентов и структура под телефон</li>
-              <li>Авторский дизайн без шаблонов и анимации</li>
-              <li>Личная панель для правки текстов и заявок</li>
-              <li>Подключение домена, SSL и защита форм от спама</li>
+              <li class="is-plus">Одна продающая страница (до 6 экранов) под телефон</li>
+              <li class="is-plus">Индивидуальный дизайн с нуля — без шаблонов</li>
+              <li class="is-plus">Заявки от клиентов сразу приходят вам в Telegram</li>
+              <li class="is-plus">Подключение домена и защита форм от спама</li>
+              <li class="is-minus">Без личной админ-панели для самостоятельных правок</li>
+              <li class="is-minus">Без каталога товаров, корзины и оплаты на сайте</li>
             </ul>
             <a href="brief.html?format=landing" class="m-price-btn">Выбрать лендинг →</a>
           </article>
 
           <article class="m-price-card m-price-card--featured">
-            <div class="m-price-top">
-              <span class="m-price-term">14–21 день</span>
+            <svg class="m-card-snow" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 18C20 5 58 4 86 12C112 19 136 9 162 11C186 13 210 16 238 11C264 7 298 6 334 15L334 20C312 18 296 25 280 20C260 15 246 24 228 19C206 14 186 20 166 16C142 12 124 25 108 18C90 11 72 28 58 20C42 13 24 25 14 19C8 15 4 21 4 18Z" fill="url(#cardSnowWarm)"/>
+              <defs>
+                <linearGradient id="cardSnowWarm" x1="0" y1="4" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fffbeb"/>
+                  <stop offset="0.65" stop-color="#fde68a" stop-opacity="0.72"/>
+                  <stop offset="1" stop-color="#cbd5e1" stop-opacity="0.5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <svg class="m-card-bow" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <path d="M46 42C34 24 14 20 10 32C6 44 26 52 44 46Z" fill="url(#bowRedL)"/>
+              <path d="M50 42C62 24 82 20 86 32C90 44 70 52 52 46Z" fill="url(#bowRedR)"/>
+              <path d="M44 48L24 82L37 76L46 88L49 50Z" fill="url(#bowTailL)"/>
+              <path d="M52 48L72 82L59 76L50 88L47 50Z" fill="url(#bowTailR)"/>
+              <rect x="41" y="38" width="14" height="14" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+              <path d="M18 33C26 30 35 35 42 42" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M78 33C70 30 61 35 54 42" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="bowRedL" x1="10" y1="22" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f87171"/>
+                  <stop offset="0.45" stop-color="#dc2626"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="bowRedR" x1="86" y1="22" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f87171"/>
+                  <stop offset="0.45" stop-color="#dc2626"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="bowTailL" x1="46" y1="48" x2="28" y2="84" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#b91c1c"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="bowTailR" x1="50" y1="48" x2="68" y2="84" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#dc2626"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="m-price-top m-price-top--featured">
+              <span class="m-price-term">12–18 дней</span>
             </div>
-            <h3>ИНТЕРНЕТ-МАГАЗИН / БУТИК</h3>
-            <div class="m-price-val">от 65 000 ₽</div>
+
+            <div class="m-price-head-row">
+              <div class="m-price-head-text">
+                <h3>ИНТЕРНЕТ-МАГАЗИН / БУТИК</h3>
+                <p class="m-price-for">Чтобы клиент сам выбирал товары, оплачивал картой и оформлял доставку без лишних переписок.</p>
+                <div class="m-price-val-wrap">
+                  <div class="m-price-old-row">
+                    <span class="m-price-old">от 53 000 ₽</span>
+                    <span class="m-price-sale m-price-sale--gold">−8 000 ₽ · скидка 15%</span>
+                  </div>
+                  <div class="m-price-val">ОТ 45 000 ₽</div>
+                </div>
+              </div>
+              <span class="m-price-icon m-price-icon--bag" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M11 16h26l2.5 23a3 3 0 0 1-3 3.3H11.5a3 3 0 0 1-3-3.3L11 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M17 16v-3a7 7 0 0 1 14 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M24 23v12M18 29h12M19.8 24.8l8.4 8.4M28.2 24.8l-8.4 8.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+
             <ul class="m-price-list">
-              <li>Каталог, карточки товаров и корзина</li>
-              <li>Личная админ-панель управления товарами и заказами</li>
-              <li>Мобильный сценарий под трафик из соцсетей</li>
-              <li>Интеграция онлайн-оплаты, доставки и заявок в ТГ</li>
+              <li class="is-plus">Полноценный каталог товаров с фильтрами, поиском и корзиной</li>
+              <li class="is-plus">Приём оплаты картой или по СБП + выбор доставки (СДЭК, Почта)</li>
+              <li class="is-plus">Личная админ-панель: сами добавляете товары, меняете цены и остатки</li>
+              <li class="is-plus">Удобный сценарий покупки прямо из Reels и Stories</li>
+              <li class="is-plus">Все оплаченные заказы мгновенно приходят в Telegram</li>
+              <li class="is-minus">Загрузка более 30 товаров на старте — обсуждается отдельно</li>
             </ul>
             <a href="brief.html?format=shop" class="m-price-btn m-price-btn--white">Выбрать магазин →</a>
           </article>
 
           <article class="m-price-card">
+            <svg class="m-card-snow" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 18C22 5 54 4 86 11C110 17 134 10 160 11C184 12 204 16 230 13C258 9 294 5 332 10C344 12 352 14 356 18L356 22C344 20 334 28 324 22C312 15 300 24 286 20C266 15 248 25 232 19C212 14 192 20 172 16C148 12 128 24 110 18C92 12 76 27 60 20C44 14 26 26 14 20C8 17 4 21 4 18Z" fill="url(#cardSnowGrad)"/>
+            </svg>
+
             <div class="m-price-top">
               <span class="m-price-term">от 10 дней</span>
             </div>
-            <h3>РЕДИЗАЙН / КАСТОМ</h3>
-            <div class="m-price-val">от 45 000 ₽</div>
+
+            <div class="m-price-head-row">
+              <div class="m-price-head-text">
+                <h3>РЕДИЗАЙН / КАСТОМ</h3>
+                <p class="m-price-for">Чтобы обновить старый сайт, выделиться среди конкурентов и перестать терять клиентов.</p>
+                <div class="m-price-val-wrap">
+                  <div class="m-price-old-row">
+                    <span class="m-price-old">от 38 000 ₽</span>
+                    <span class="m-price-sale">−6 000 ₽ · скидка 15%</span>
+                  </div>
+                  <div class="m-price-val">ОТ 32 000 ₽</div>
+                </div>
+              </div>
+              <span class="m-price-icon m-price-icon--screen" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="10" width="32" height="22" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M16 38h12M22 32v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M38 6l1.4 3.6L43 11l-3.6 1.4L38 16l-1.4-3.6L33 11l3.6-1.4L38 6Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </div>
+
             <ul class="m-price-list">
-              <li>Аудит текущего сайта и пересборка с нуля</li>
-              <li>Личная админ-панель под ваши задачи</li>
-              <li>Интерактивные блоки, квизы, калькуляторы</li>
-              <li>Перенос без потери заявок и домена</li>
+              <li class="is-plus">Разбор старого сайта: убираем всё, что мешает клиентам оставлять заявки</li>
+              <li class="is-plus">До 5 страниц + нестандартные блоки (квизы, калькуляторы цены)</li>
+              <li class="is-plus">Личная админ-панель — сами меняете тексты, фото и кейсы за минуту</li>
+              <li class="is-plus">Плавные авторские анимации, как на сайтах крупных брендов</li>
+              <li class="is-plus">Перенос без потери текущих заявок и позиций в поиске</li>
+              <li class="is-minus">Без каталога товаров, корзины и приёма оплаты картой</li>
             </ul>
             <a href="brief.html?format=redesign" class="m-price-btn">Выбрать редизайн →</a>
           </article>
         </div>
 
         <div class="m-studio-bar" data-reveal>
-          <p>
-            Также беру проекты на <strong>поддержку, экспресс-аудит и доработку</strong> — интеграции с CRM, Telegram и аналитикой обсуждаем под вашу задачу.
-          </p>
+          <div class="m-studio-bar-copy">
+            <span class="m-studio-bar-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path d="M14 3v22M3 14h22M6.2 6.2l15.6 15.6M21.8 6.2L6.2 21.8M11 5l3 3 3-3M11 23l3-3 3 3M5 11l3 3-3 3M23 11l-3 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <p>
+              Также беру проекты на <strong>поддержку, экспресс-аудит и доработку</strong> — интеграции с CRM, Telegram и аналитикой обсуждаем под вашу задачу.
+            </p>
+          </div>
           <a href="brief.html?format=support" class="m-studio-bar-btn">Обсудить задачу →</a>
         </div>
 
