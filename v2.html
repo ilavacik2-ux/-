@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=69" />
+  <link rel="stylesheet" href="v2.css?v=70" />
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -61,33 +61,16 @@
       <span>VATCIK</span>
     </a>
 
-    <button type="button" class="m-menu-btn" id="m-menu-toggle" aria-expanded="false" aria-controls="m-overlay-menu">
-      <span class="m-menu-label">Menu</span>
-      <span class="m-menu-circle" aria-hidden="true">
-        <span></span>
-        <span></span>
-      </span>
-    </button>
-  </header>
-
-  <!-- Полноэкранное центрированное меню -->
-  <div class="m-overlay-menu" id="m-overlay-menu" aria-hidden="true">
-    <nav class="m-overlay-nav">
-      <a href="#top" data-close-menu>ГЛАВНАЯ</a>
-      <a href="#skills" data-close-menu>НАВЫКИ</a>
-      <a href="#cards-stage" data-close-menu>СТАНДАРТЫ</a>
-      <a href="#process-v2" data-close-menu>ПРОЦЕСС</a>
-      <a href="#projects-v2" data-close-menu>ПРОЕКТЫ</a>
-      <a href="#pricing" data-close-menu>СТОИМОСТЬ</a>
-      <a href="brief.html">АНКЕТА</a>
+    <nav class="m-top-tabs" id="m-top-tabs" aria-label="Разделы сайта">
+      <a href="#top" class="m-top-tab is-active">Главная</a>
+      <a href="#skills" class="m-top-tab">Навыки</a>
+      <a href="#cards-stage" class="m-top-tab">Стандарты</a>
+      <a href="#process-v2" class="m-top-tab">Процесс</a>
+      <a href="#projects-v2" class="m-top-tab">Проекты</a>
+      <a href="#pricing" class="m-top-tab">Стоимость</a>
+      <a href="brief.html" class="m-top-tab m-top-tab--cta">Анкета</a>
     </nav>
-    <div class="m-overlay-foot">
-      <span>Вацик Илья · Веб-разработка</span>
-      <div class="m-overlay-links">
-        <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
-      </div>
-    </div>
-  </div>
+  </header>
 
   <main id="top">
     <!-- 1. MONTOYA HERO + НОВОГОДНЯЯ 3D-СЦЕНА -->
@@ -144,7 +127,8 @@
           <h2 class="m-process-title">КАК СТРОИТСЯ РАБОТА</h2>
           <p class="m-process-sub">Четыре понятных шага от первого созвона до запуска сайта.</p>
 
-          <div class="m-process-cards">
+          <div class="m-process-cards" id="m-process-cards">
+            <span class="m-process-line" aria-hidden="true"><span class="m-process-line-fill" id="m-process-line-fill"></span></span>
             <article class="m-process-card">
               <span class="m-process-num">01</span>
               <h3>Разбор конкурентов</h3>
@@ -877,6 +861,6 @@
     <button type="button" class="ny-toast-close" id="ny-toast-close" aria-label="Закрыть уведомление">×</button>
   </aside>
 
-  <script src="v2.js?v=55" defer></script>
+  <script src="v2.js?v=56" defer></script>
 </body>
 </html>

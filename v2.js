@@ -686,22 +686,56 @@
     if (nyCtaBtn) nyCtaBtn.addEventListener('click', closeNyToast);
   }
 
-  /* Liquid Water-Fill on Process Steps (01-04) */
+  /* Scroll-Driven Timeline Line & Water-Fill on Process Steps (01-04) */
+  var processWrap = document.getElementById('m-process-cards');
+  var processLineFill = document.getElementById('m-process-line-fill');
   var processCards = document.querySelectorAll('.m-process-card');
-  if (processCards.length) {
-    if ('IntersectionObserver' in window) {
-      var waterObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-water-filled');
-            waterObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      processCards.forEach(function (card) { waterObs.observe(card); });
-    } else {
-      processCards.forEach(function (card) { card.classList.add('is-water-filled'); });
-    }
+  if (processWrap && processCards.length) {
+    var updateProcessLine = function () {
+      var rect = processWrap.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var triggerY = vh * 0.65;
+      var progress = (triggerY - rect.top) / Math.max(1, rect.height);
+      progress = Math.max(0, Math.min(1, progress));
+      if (processLineFill) {
+        processLineFill.style.height = (progress * 100).toFixed(1) + '%';
+      }
+      processCards.forEach(function (card) {
+        var cRect = card.getBoundingClientRect();
+        if (cRect.top <= triggerY) {
+          card.classList.add('is-water-filled');
+        } else {
+          card.classList.remove('is-water-filled');
+        }
+      });
+    };
+    window.addEventListener('scroll', updateProcessLine, { passive: true });
+    updateProcessLine();
+  }
+
+  /* Active Section Highlight in Top Scrollable Tabs */
+  var topTabsNav = document.getElementById('m-top-tabs');
+  if (topTabsNav) {
+    var tabLinks = Array.prototype.slice.call(topTabsNav.querySelectorAll('a[href^="#"]'));
+    var tabTargets = tabLinks.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return { link: a, el: document.getElementById(id) };
+    }).filter(function (item) { return !!item.el; });
+
+    var updateActiveTab = function () {
+      var scrollMid = (window.innerHeight || 800) * 0.35;
+      var current = tabTargets[0];
+      for (var i = 0; i < tabTargets.length; i++) {
+        var r = tabTargets[i].el.getBoundingClientRect();
+        if (r.top <= scrollMid) current = tabTargets[i];
+      }
+      if (current) {
+        tabLinks.forEach(function (l) { l.classList.remove('is-active'); });
+        current.link.classList.add('is-active');
+      }
+    };
+    window.addEventListener('scroll', updateActiveTab, { passive: true });
+    updateActiveTab();
   }
 
 })();
