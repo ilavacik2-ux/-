@@ -686,4 +686,22 @@
     if (nyCtaBtn) nyCtaBtn.addEventListener('click', closeNyToast);
   }
 
+  /* Liquid Water-Fill on Process Steps (01-04) */
+  var processCards = document.querySelectorAll('.m-process-card');
+  if (processCards.length) {
+    if ('IntersectionObserver' in window) {
+      var waterObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-water-filled');
+            waterObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      processCards.forEach(function (card) { waterObs.observe(card); });
+    } else {
+      processCards.forEach(function (card) { card.classList.add('is-water-filled'); });
+    }
+  }
+
 })();

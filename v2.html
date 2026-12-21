@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
-  <link rel="stylesheet" href="v2.css?v=68" />
+  <link rel="stylesheet" href="v2.css?v=69" />
 </head>
 <body style="background:#0a0a0a;color:#ffffff">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -866,17 +866,17 @@
   </footer>
 
   <aside class="ny-toast" id="ny-toast" role="dialog" aria-label="Новогодняя скидка −15%" hidden>
-    <div class="ny-toast-percent" aria-hidden="true">−15%</div>
+    <span class="ny-toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </span>
     <div class="ny-toast-body">
-      <div class="ny-toast-title">Новогодняя скидка −15% до 1 января</div>
-      <div class="ny-toast-meta">
-        <span class="ny-toast-timer" id="ny-toast-timer">До НГ: --д --:--:--</span>
-        <a href="#pricing" class="ny-toast-cta" id="ny-toast-cta">Тарифы ↘</a>
-      </div>
+      <div class="ny-toast-title"><strong>−15%</strong> к Новому году</div>
+      <div class="ny-toast-timer" id="ny-toast-timer">--д --ч --м --с</div>
     </div>
+    <a href="#pricing" class="ny-toast-cta" id="ny-toast-cta">Тарифы ↘</a>
     <button type="button" class="ny-toast-close" id="ny-toast-close" aria-label="Закрыть уведомление">×</button>
   </aside>
 
-  <script src="v2.js?v=54" defer></script>
+  <script src="v2.js?v=55" defer></script>
 </body>
 </html>
