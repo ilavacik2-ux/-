@@ -630,63 +630,7 @@
     }
   }
 
-  /* Pop-in New Year Discount Toast + Live Countdown to Jan 1 */
-  var nyToast = document.getElementById('ny-toast');
-  if (nyToast) {
-    var nyDismissed = false;
-    try {
-      nyDismissed = sessionStorage.getItem('ny_toast_closed') === '1';
-    } catch (e) {}
-
-    var nyTimerEl = document.getElementById('ny-toast-timer');
-    var nyInterval = null;
-    var pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
-
-    var updateNyTimer = function () {
-      if (!nyTimerEl) return;
-      var now = new Date();
-      var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-      var diff = Math.max(0, target.getTime() - now.getTime());
-      var totalSec = Math.floor(diff / 1000);
-      var days = Math.floor(totalSec / 86400);
-      var hours = Math.floor((totalSec % 86400) / 3600);
-      var mins = Math.floor((totalSec % 3600) / 60);
-      var secs = totalSec % 60;
-      nyTimerEl.textContent = 'До НГ: ' + days + 'д ' + pad2(hours) + 'ч ' + pad2(mins) + 'м ' + pad2(secs) + 'с';
-    };
-
-    var closeNyToast = function () {
-      nyToast.classList.remove('is-visible');
-      if (nyInterval) {
-        clearInterval(nyInterval);
-        nyInterval = null;
-      }
-      try { sessionStorage.setItem('ny_toast_closed', '1'); } catch (e) {}
-      setTimeout(function () {
-        nyToast.setAttribute('hidden', '');
-      }, 460);
-    };
-
-    if (!nyDismissed) {
-      updateNyTimer();
-      nyInterval = setInterval(updateNyTimer, 1000);
-      setTimeout(function () {
-        nyToast.removeAttribute('hidden');
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            nyToast.classList.add('is-visible');
-          });
-        });
-      }, 950);
-    }
-
-    var nyCloseBtn = document.getElementById('ny-toast-close');
-    var nyCtaBtn = document.getElementById('ny-toast-cta');
-    if (nyCloseBtn) nyCloseBtn.addEventListener('click', closeNyToast);
-    if (nyCtaBtn) nyCtaBtn.addEventListener('click', closeNyToast);
-  }
-
-  /* Scroll-Driven Timeline Line & Water-Fill on Process Steps (01-04) */
+  /* Scroll-Driven Timeline Line & Monochrome Liquid Fill on Process Steps (01-04) */
   var processWrap = document.getElementById('m-process-cards');
   var processLineFill = document.getElementById('m-process-line-fill');
   var processCards = document.querySelectorAll('.m-process-card');
@@ -694,7 +638,7 @@
     var updateProcessLine = function () {
       var rect = processWrap.getBoundingClientRect();
       var vh = window.innerHeight || 800;
-      var triggerY = vh * 0.65;
+      var triggerY = vh * 0.72;
       var progress = (triggerY - rect.top) / Math.max(1, rect.height);
       progress = Math.max(0, Math.min(1, progress));
       if (processLineFill) {
@@ -711,31 +655,6 @@
     };
     window.addEventListener('scroll', updateProcessLine, { passive: true });
     updateProcessLine();
-  }
-
-  /* Active Section Highlight in Top Scrollable Tabs */
-  var topTabsNav = document.getElementById('m-top-tabs');
-  if (topTabsNav) {
-    var tabLinks = Array.prototype.slice.call(topTabsNav.querySelectorAll('a[href^="#"]'));
-    var tabTargets = tabLinks.map(function (a) {
-      var id = a.getAttribute('href').slice(1);
-      return { link: a, el: document.getElementById(id) };
-    }).filter(function (item) { return !!item.el; });
-
-    var updateActiveTab = function () {
-      var scrollMid = (window.innerHeight || 800) * 0.35;
-      var current = tabTargets[0];
-      for (var i = 0; i < tabTargets.length; i++) {
-        var r = tabTargets[i].el.getBoundingClientRect();
-        if (r.top <= scrollMid) current = tabTargets[i];
-      }
-      if (current) {
-        tabLinks.forEach(function (l) { l.classList.remove('is-active'); });
-        current.link.classList.add('is-active');
-      }
-    };
-    window.addEventListener('scroll', updateActiveTab, { passive: true });
-    updateActiveTab();
   }
 
 })();
