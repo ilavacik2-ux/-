@@ -2400,6 +2400,36 @@ body.m-menu-open .m-overlay-menu {
   transform: scale(1.04);
 }
 
+.m-case-status-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 107, 53, 0.38);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.m-case-status-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff6b35;
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.9);
+  animation: caseLivePulse 1.8s ease-in-out infinite;
+}
+
 .m-case-pill {
   position: absolute;
   top: 10px;
