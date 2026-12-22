@@ -114,7 +114,7 @@
   var currentStep = 1;
   var state = {
     format: 'Интернет-магазин / бутик',
-    traffic: 'Instagram / реклама у блогеров',
+    traffic: 'Соцсети / реклама у блогеров',
     goal: 'Заявка в Telegram / мессенджер',
     style: 'Total Black минимализм',
     timeline: 'Стандарт (2–3 недели)',
