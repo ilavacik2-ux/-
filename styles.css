@@ -1577,19 +1577,19 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
 }
 
 .logo-mark {
-  width: 52px;
-  height: 52px;
+  width: clamp(46px, 4.4vw, 60px);
+  height: clamp(46px, 4.4vw, 60px);
   flex-shrink: 0;
   object-fit: contain;
   filter: drop-shadow(0 6px 18px rgba(0, 130, 255, 0.22));
 }
 
 .logo-brand {
-  font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--ink-light);
+  font-family: "Sofia Sans Extra Condensed", "Golos Text", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ffffff;
 }
 
 /* Hero scale & volume */
@@ -1757,11 +1757,20 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
 }
 
 .brief-topbar-inner {
-  height: 76px;
+  max-width: none;
+  width: 100%;
+  height: auto;
+  padding: 22px clamp(20px, 4vw, 44px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+@media (max-width: 680px) {
+  .brief-topbar-inner {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
 }
 
 .brief-topbar-right {

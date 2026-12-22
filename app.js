@@ -156,15 +156,34 @@
     feedbackEl.textContent = text || '';
   }
 
+  function getGroupValues(group) {
+    var vals = [];
+    document
+      .querySelectorAll('.option-btn[data-group="' + group + '"].is-selected')
+      .forEach(function (btn) {
+        var v = btn.getAttribute('data-value');
+        if (v) vals.push(sanitizePlainText(v, 80));
+      });
+    return vals;
+  }
+
   function getDisplayFormat() {
-    var formatText = sanitizePlainText(state.format, 80);
-    if (formatText.indexOf('Другое') === 0 && customFormatInput) {
-      var customVal = sanitizePlainText(customFormatInput.value, 120);
-      if (customVal) {
-        return 'Другое: ' + customVal;
-      }
-    }
-    return formatText;
+    var vals = getGroupValues('format');
+    if (!vals.length) vals = [sanitizePlainText(state.format, 80)];
+    return vals
+      .map(function (v) {
+        if (v.indexOf('Другое') === 0 && customFormatInput) {
+          var customVal = sanitizePlainText(customFormatInput.value, 120);
+          if (customVal) return 'Другое: ' + customVal;
+        }
+        return v;
+      })
+      .join(', ');
+  }
+
+  function getDisplayGroup(group) {
+    var vals = getGroupValues(group);
+    return vals.length ? vals.join(', ') : sanitizePlainText(state[group] || '', 80);
   }
 
   function getDisplayStyle() {
@@ -205,12 +224,12 @@
       '🚀 Привет, Илья! Новая заявка с сайта:',
       '',
       '📦 Формат: ' + getDisplayFormat(),
-      '📣 Трафик: ' + sanitizePlainText(state.traffic, 80),
-      '🎯 Цель: ' + sanitizePlainText(state.goal, 80),
+      '📣 Трафик: ' + getDisplayGroup('traffic'),
+      '🎯 Цель: ' + getDisplayGroup('goal'),
       '🎨 Стиль: ' + getDisplayStyle(),
       '⏱ Сроки: ' + sanitizePlainText(state.timeline, 60),
       '📁 Материалы: ' + sanitizePlainText(state.assets, 80),
-      '⚙️ Модули: ' + (selectedFeatures.length ? selectedFeatures.join(', ') : 'Базовая сборка'),
+      '⚙️ Функции: ' + (selectedFeatures.length ? selectedFeatures.join(', ') : 'Базовая сборка'),
       '',
       '👤 Имя: ' + name,
       '📱 Контакт: ' + contact,
@@ -222,8 +241,8 @@
   function refreshSummary() {
     var features = getSelectedFeatures();
     if (sumFormatEl) sumFormatEl.textContent = getDisplayFormat();
-    if (sumTrafficEl) sumTrafficEl.textContent = state.traffic;
-    if (sumGoalEl) sumGoalEl.textContent = state.goal;
+    if (sumTrafficEl) sumTrafficEl.textContent = getDisplayGroup('traffic');
+    if (sumGoalEl) sumGoalEl.textContent = getDisplayGroup('goal');
     if (sumStyleEl) sumStyleEl.textContent = getDisplayStyle();
     if (sumTimelineEl) sumTimelineEl.textContent = state.timeline;
     if (sumFeaturesEl) {
@@ -252,20 +271,35 @@
       var value = btn.getAttribute('data-value');
       if (!group || !value) return;
 
-      state[group] = value;
-      document
-        .querySelectorAll('.option-btn[data-group="' + group + '"]')
-        .forEach(function (sibling) {
-          sibling.classList.remove('is-selected');
-          sibling.setAttribute('aria-pressed', 'false');
-        });
-      btn.classList.add('is-selected');
-      btn.setAttribute('aria-pressed', 'true');
+      var grid = btn.closest('.option-grid');
+      var isMulti = grid && grid.getAttribute('data-multi') === 'true';
+
+      if (isMulti) {
+        var selectedCount = grid.querySelectorAll('.option-btn.is-selected').length;
+        var wasSelected = btn.classList.contains('is-selected');
+        if (wasSelected && selectedCount <= 1) {
+          return;
+        }
+        btn.classList.toggle('is-selected', !wasSelected);
+        btn.setAttribute('aria-pressed', !wasSelected ? 'true' : 'false');
+        state[group] = getGroupValues(group).join(', ') || value;
+      } else {
+        state[group] = value;
+        document
+          .querySelectorAll('.option-btn[data-group="' + group + '"]')
+          .forEach(function (sibling) {
+            sibling.classList.remove('is-selected');
+            sibling.setAttribute('aria-pressed', 'false');
+          });
+        btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
 
       if (group === 'format' && customFormatWrap) {
-        var isCustom = value.indexOf('Другое') === 0;
+        var activeFormats = getGroupValues('format');
+        var isCustom = activeFormats.some(function (v) { return v.indexOf('Другое') === 0; });
         customFormatWrap.hidden = !isCustom;
-        if (isCustom && customFormatInput) {
+        if (isCustom && customFormatInput && btn.classList.contains('is-selected') && value.indexOf('Другое') === 0) {
           customFormatInput.focus();
         }
       }
