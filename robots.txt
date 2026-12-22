@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Disallow: /public/images/
+Host: https://vacik.ru
+Sitemap: https://vacik.ru/sitemap.xml
