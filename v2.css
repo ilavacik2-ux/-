@@ -3491,3 +3491,10 @@ body.m-menu-open .m-overlay-menu {
     padding: 22px 16px calc(24px + env(safe-area-inset-bottom));
   }
 }
+
+.m-projects,
+.m-pricing,
+.m-manifest {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
