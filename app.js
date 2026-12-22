@@ -181,18 +181,20 @@
     var selectedFeatures = getSelectedFeatures();
 
     return [
-      'Привет, Илья! Заявка с сайта:',
-      'Формат: ' + getDisplayFormat(),
-      'Трафик: ' + sanitizePlainText(state.traffic, 80),
-      'Цель: ' + sanitizePlainText(state.goal, 80),
-      'Стиль: ' + sanitizePlainText(state.style, 80),
-      'Сроки: ' + sanitizePlainText(state.timeline, 60),
-      'Материалы: ' + sanitizePlainText(state.assets, 80),
-      'Модули: ' + (selectedFeatures.length ? selectedFeatures.join(', ') : 'Базовая сборка'),
-      'Имя: ' + name,
-      'Контакт: ' + contact,
-      'Референс: ' + ref,
-      'Задача: ' + notes,
+      '🚀 Привет, Илья! Новая заявка с сайта:',
+      '',
+      '📦 Формат: ' + getDisplayFormat(),
+      '📣 Трафик: ' + sanitizePlainText(state.traffic, 80),
+      '🎯 Цель: ' + sanitizePlainText(state.goal, 80),
+      '🎨 Стиль: ' + sanitizePlainText(state.style, 80),
+      '⏱ Сроки: ' + sanitizePlainText(state.timeline, 60),
+      '📁 Материалы: ' + sanitizePlainText(state.assets, 80),
+      '⚙️ Модули: ' + (selectedFeatures.length ? selectedFeatures.join(', ') : 'Базовая сборка'),
+      '',
+      '👤 Имя: ' + name,
+      '📱 Контакт: ' + contact,
+      '🔗 Референс: ' + ref,
+      '📝 Задача: ' + notes,
     ].join('\n');
   }
 
