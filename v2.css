@@ -3448,6 +3448,7 @@ body.m-menu-open .m-overlay-menu {
 
   .m-cards-sticky {
     padding: 56px 16px;
+    overflow-x: clip;
   }
 
   .m-cases-grid,
@@ -3456,6 +3457,14 @@ body.m-menu-open .m-overlay-menu {
     padding-inline: 16px;
     scroll-padding-inline: 16px;
     grid-auto-columns: 85%;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .m-price-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(180deg, #161a24 0%, #0c0e13 100%);
   }
 
   .m-ny-promo {
@@ -3503,11 +3512,4 @@ body.m-menu-open .m-overlay-menu {
     gap: 12px;
     padding: 22px 16px calc(24px + env(safe-area-inset-bottom));
   }
-}
-
-.m-projects,
-.m-pricing,
-.m-manifest {
-  content-visibility: auto;
-  contain-intrinsic-size: 900px;
 }
