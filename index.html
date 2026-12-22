@@ -4,317 +4,874 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Vatcik_Ilyu — Создание сайтов под ключ</title>
-  <link rel="icon" type="image/svg+xml" href="public/images/vatcik-logo.svg" />
+  <title>VATCIK — Разработка сайтов под ключ</title>
+  <meta name="description" content="Разработка сайтов под ключ без конструкторов и шаблонов: анализ конкурентов, структура под телефон, чистый код и авторские анимации." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VATCIK — Разработка сайтов под ключ" />
+  <meta property="og:description" content="Сайты, куда не стыдно вести аудиторию. От анализа конкурентов и структуры под телефон до чистого кода и запуска." />
+  <meta property="og:image" content="public/images/hero-vatcik-festive.png" />
+  <link rel="icon" type="image/png" href="public/images/vatcik-holiday-logo.png?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
-  <style>html, body { background: #0d0a0b !important; color: #faf6f0; }</style>
-  <link rel="stylesheet" href="styles.css" />
+  <style>html, body { background: #0a0a0a !important; color: #ffffff; }</style>
+  <link rel="stylesheet" href="v2.css?v=72" />
 </head>
-<body style="background:#0d0a0b;color:#faf6f0">
+<body style="background:#0a0a0a;color:#ffffff">
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
-
-  <!-- =======================================================================
-       1. ПЕРВЫЙ ЭКРАН
-       ======================================================================= -->
-  <div class="hero-stage">
-    <div class="hero-bg-photo" aria-hidden="true">
-      <img src="public/images/ilya-singer.jpg" alt="" fetchpriority="high" decoding="async" />
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1440 44" preserveAspectRatio="none">
+      <path d="M0,4 Q120,34 240,6 T480,6 T720,6 T960,6 T1200,6 T1440,4" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.25"/>
+    </svg>
+    <div class="garland-bulbs">
+      <span class="g-bulb g-bulb--a" style="--y:15px"></span>
+      <span class="g-icicle" style="--y:18px; --h:28px"></span>
+      <span class="g-bulb g-bulb--b" style="--y:23px"></span>
+      <span class="g-bulb g-bulb--c" style="--y:13px"></span>
+      <span class="g-bulb g-bulb--a" style="--y:21px"></span>
+      <span class="g-icicle" style="--y:24px; --h:34px"></span>
+      <span class="g-bulb g-bulb--b" style="--y:24px"></span>
+      <span class="g-bulb g-bulb--c" style="--y:12px"></span>
+      <span class="g-bulb g-bulb--a" style="--y:22px"></span>
+      <span class="g-bulb g-bulb--b" style="--y:24px"></span>
+      <span class="g-icicle" style="--y:22px; --h:26px"></span>
+      <span class="g-bulb g-bulb--c" style="--y:13px"></span>
+      <span class="g-bulb g-bulb--a" style="--y:23px"></span>
+      <span class="g-bulb g-bulb--b" style="--y:21px"></span>
+      <span class="g-bulb g-bulb--c" style="--y:14px"></span>
+      <span class="g-icicle" style="--y:20px; --h:32px"></span>
+      <span class="g-bulb g-bulb--a" style="--y:24px"></span>
+      <span class="g-bulb g-bulb--b" style="--y:15px"></span>
     </div>
-    <div class="menu-backdrop" aria-hidden="true"></div>
-
-    <header class="header">
-      <a href="#top" class="logo appear appear--soft" style="--d:0.06s" aria-label="Vatcik">
-        <img src="public/images/vatcik-logo.svg" alt="" class="logo-mark" width="28" height="28" />
-        <span class="logo-brand">VATCIK</span>
-      </a>
-
-      <nav class="nav" id="site-nav" aria-label="Основная навигация">
-        <a href="#process">Процесс</a>
-        <a href="#advantages">Преимущества</a>
-        <a href="brief.html">Анкета</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="header-socials" aria-label="Соцсети">
-          <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Telegram" title="Telegram">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.4L2.6 10c-1.1.4-1.1 1.3-.2 1.6l4.5 1.4 10.5-6.6c.5-.3 1-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.3z"/>
-            </svg>
-          </a>
-          <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="ВКонтакте" title="ВКонтакте">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.78 17.5c-5.47 0-8.59-3.75-8.72-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.24 4.24-3.53 4.98 1.29.6 3.34 2.18 4.13 5.02h-2.84c-.61-1.9-2.13-3.36-4.14-3.56v3.56h-.31z"/>
-            </svg>
-          </a>
-        </div>
-        <a href="brief.html" class="btn btn-crimson header-cta">Начать проект</a>
-      </div>
-
-      <button type="button" class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
-        <span class="burger-lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
-    </header>
-
-    <main class="hero" id="top">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1>
-            <span class="headline-line appear appear--mask" style="--d:0.14s">Сайты, куда</span>
-            <span class="headline-line appear appear--mask" style="--d:0.24s"><em>не стыдно</em> вести</span>
-            <span class="headline-line appear appear--mask" style="--d:0.34s">аудиторию.</span>
-          </h1>
-
-          <div class="lede-box appear appear--soft" style="--d:0.44s">
-            <p class="lede">
-              От <strong>анализа конкурентов</strong> и <strong>структуры под телефон</strong> до <strong>чистого кода</strong>, анимаций и <strong>защиты под 152-ФЗ</strong>.
-            </p>
-            <p class="lede-punch">Без конструкторов и шаблонов.</p>
-          </div>
-
-          <div class="hero-actions appear appear--soft" style="--d:0.54s">
-            <a href="brief.html" class="btn btn-crimson">Заполнить анкету</a>
-            <a href="#process" class="btn btn-ghost">Как я работаю</a>
-          </div>
-        </div>
-
-        <div class="hero-visual appear appear--soft" style="--d:0.24s">
-          <figure class="hero-portrait">
-            <img src="public/images/ilya-singer.jpg" alt="Илья Вацик" fetchpriority="high" decoding="async" />
-          </figure>
-        </div>
-      </div>
-    </main>
+  </div>
+  <!-- Боковая плашка справа со ссылкой на ТГ -->
+  <div class="social-edge-dock" aria-label="Быстрая связь">
+    <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="edge-tab edge-tab--tg" aria-label="Telegram">
+      <span class="edge-mark">TG</span>
+      <span class="edge-text">Написать в ТГ</span>
+    </a>
   </div>
 
-  <!-- =======================================================================
-       1.5. СКРОЛЛ-СЮЖЕТ (3 фазы при прокрутке сразу после первого экрана)
-       ======================================================================= -->
-  <section class="story-scroll" id="story" aria-label="Для кого мы делаем сайты">
-    <div class="story-sticky">
-      <!-- Фаза 1 -->
-      <div class="story-phase is-active" data-phase="0">
-        <div class="story-question">
-          <span class="story-white">ВЫ СТАРТУЕТЕ С НУЛЯ</span>
-          <span class="story-mid">ИЛИ</span>
-          <span class="story-dark">УЖЕ ЕСТЬ БРЕНД?</span>
-        </div>
-      </div>
+  <header class="m-header">
+    <a href="#top" class="m-logo" aria-label="VATCIK">
+      <img src="public/images/vatcik-holiday-logo.png?v=2" alt="" width="64" height="64" />
+      <span>VATCIK</span>
+    </a>
 
-      <!-- Фаза 2 -->
-      <div class="story-phase" data-phase="1">
-        <div class="story-huge">НЕВАЖНО</div>
-      </div>
+    <button type="button" class="m-menu-btn" id="m-menu-toggle" aria-expanded="false" aria-controls="m-overlay-menu">
+      <span class="m-menu-label">Menu</span>
+      <span class="m-menu-circle" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </header>
 
-      <!-- Фаза 3 -->
-      <div class="story-phase" data-phase="2">
-        <div class="story-editorial">
-          <div class="story-editorial-copy">
-            <h2 class="story-editorial-title">
-              Если вы хотите расти —<br />
-              пора запускать <em>свой сайт</em>.
-            </h2>
-            <p class="story-editorial-sub">
-              Разбираю нишу и конкурентов, проектирую структуру с телефона и собираю проект вручную с защитой под 152-ФЗ.
-            </p>
-            <div class="story-editorial-actions">
-              <a href="brief.html" class="btn btn-crimson">Заполнить анкету</a>
-              <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="btn btn-bronze">Telegram</a>
-              <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">ВКонтакте</a>
-            </div>
-          </div>
-
-          <figure class="story-editorial-frame">
-            <img src="public/images/ilya-isaac.jpg" alt="Вацик Илья Владимирович" loading="lazy" decoding="async" />
-            <figcaption class="story-editorial-badge">Личная разработка · Работа 1-на-1</figcaption>
-          </figure>
-        </div>
+  <!-- Полноэкранное центрированное меню -->
+  <div class="m-overlay-menu" id="m-overlay-menu" aria-hidden="true">
+    <nav class="m-overlay-nav">
+      <a href="#top" data-close-menu>ГЛАВНАЯ</a>
+      <a href="#skills" data-close-menu>НАВЫКИ</a>
+      <a href="#cards-stage" data-close-menu>СТАНДАРТЫ</a>
+      <a href="#process-v2" data-close-menu>ПРОЦЕСС</a>
+      <a href="#projects-v2" data-close-menu>ПРОЕКТЫ</a>
+      <a href="#pricing" data-close-menu>СТОИМОСТЬ</a>
+      <a href="brief.html">АНКЕТА</a>
+    </nav>
+    <div class="m-overlay-foot">
+      <span>Вацик Илья · Веб-разработка</span>
+      <div class="m-overlay-links">
+        <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- =======================================================================
-       2. ПРОЦЕСС РАБОТЫ (Карточки 2×2 + портрет)
-       ======================================================================= -->
-  <section class="section section--obsidian" id="about">
-    <div class="container">
-      <div class="about-spread about-spread--dark" id="process">
-        <div class="about-dark-side">
-          <figure class="about-photo-editorial about-photo-editorial--dark">
-            <img src="public/images/ilya-night.jpg" alt="Вацик Илья Владимирович" loading="lazy" decoding="async" />
+  <main id="top">
+    <!-- 1. MONTOYA HERO + НОВОГОДНЯЯ 3D-СЦЕНА -->
+    <section class="m-hero-center">
+      <img src="public/images/hero-snowdrifts.png" alt="" class="hero-snowdrifts" aria-hidden="true" />
+      <img src="public/images/pine-tl.png" alt="" class="hero-pine hero-pine--tl" aria-hidden="true" />
+      <img src="public/images/pine-br.png" alt="" class="hero-pine hero-pine--br" aria-hidden="true" />
+
+      <div class="m-hero-center-inner">
+        <p class="m-hero-kicker">ВАЦИК ИЛЬЯ · САЙТЫ, КУДА НЕ СТЫДНО ВЕСТИ АУДИТОРИЮ</p>
+        <a href="#cards-stage" class="m-giant-name" data-cursor-text="[ СТАРТ ]" aria-label="VATCIK — Вацик Илья">
+          <img src="public/images/hero-vatcik-festive.png" alt="VATCIK" class="m-giant-festive-img" width="1261" height="375" />
+        </a>
+        <p class="m-hero-sub">
+          От анализа сайтов конкурентов и структуры под телефон до чистого кода и анимаций. Без конструкторов и шаблонов.
+        </p>
+      </div>
+
+      <div class="m-hero-scroll-hint">
+        <span>Листайте вниз</span>
+        <span class="m-scroll-line" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 2. MONTOYA SCROLL-ILLUMINATED SKILLS LIST -->
+    <section class="m-skills" id="skills" aria-label="Что входит в разработку">
+      <div class="m-skills-caption">ЧТО ВХОДИТ В РАБОТУ</div>
+      <ul class="m-skills-list" id="m-skills-list">
+        <li class="m-skill-item is-lit">АНАЛИЗ САЙТОВ КОНКУРЕНТОВ</li>
+        <li class="m-skill-item">СТРУКТУРА ПОД ТЕЛЕФОН</li>
+        <li class="m-skill-item">АВТОРСКИЙ ДИЗАЙН</li>
+        <li class="m-skill-item">ЧИСТЫЙ КОД С НУЛЯ</li>
+        <li class="m-skill-item">ЛИЧНАЯ АДМИН-ПАНЕЛЬ</li>
+        <li class="m-skill-item">ЖИВЫЕ АНИМАЦИИ</li>
+        <li class="m-skill-item">БЕЗОПАСНОСТЬ И СКОРОСТЬ</li>
+        <li class="m-skill-item">ЗАПУСК ПОД КЛЮЧ</li>
+      </ul>
+    </section>
+
+    <!-- 2.5. КАК СТРОИТСЯ РАБОТА (сразу после 2 экрана) -->
+    <section class="m-process" id="process-v2">
+      <div class="m-process-grid">
+        <div class="m-process-photo-col" data-reveal>
+          <figure class="m-process-photo">
+            <img src="public/images/ilya-isaac.jpg" alt="Вацик Илья" loading="lazy" decoding="async" />
           </figure>
-          <div class="about-dark-caption">
-            <strong>Вацик Илья Владимирович</strong>
+          <div class="m-process-photo-cap">
+            <strong>Вацик Илья</strong>
             <span>Веб-разработка под ключ</span>
           </div>
         </div>
 
-        <div>
-          <h2 class="section-heading">Как строится <em>работа</em></h2>
-          <p class="about-lead about-lead--dark">
-            Четыре понятных шага от первого созвона до запуска сайта.
-          </p>
+        <div class="m-process-content" data-reveal>
+          <h2 class="m-process-title">КАК СТРОИТСЯ РАБОТА</h2>
+          <p class="m-process-sub">Четыре понятных шага от первого созвона до запуска сайта.</p>
 
-          <div class="process-grid">
-            <article class="process-card">
-              <span class="process-num">01</span>
-              <h3>Разбор конкурентов</h3>
-              <p>Смотрю, что делают лидеры ниши, и нахожу, за счёт чего ваш сайт будет сильнее.</p>
+          <div class="m-process-cards" id="m-process-cards">
+            <span class="m-process-line" aria-hidden="true"><span class="m-process-line-fill" id="m-process-line-fill"></span></span>
+            <article class="m-process-card">
+              <span class="m-process-num">01</span>
+              <h3>Анализ сайтов конкурентов</h3>
+              <p>Смотрю, как сделаны сайты у лидеров ниши, и нахожу, за счёт чего ваш проект будет сильнее.</p>
             </article>
 
-            <article class="process-card">
-              <span class="process-num">02</span>
+            <article class="m-process-card">
+              <span class="m-process-num">02</span>
               <h3>Логика и структура</h3>
               <p>Продумываю экраны под телефон так, чтобы посетитель сразу понял ценность и оставил заявку.</p>
             </article>
 
-            <article class="process-card">
-              <span class="process-num">03</span>
+            <article class="m-process-card">
+              <span class="m-process-num">03</span>
               <h3>Дизайн и код вручную</h3>
               <p>Согласуем макет и собираю всё с нуля — с плавными анимациями и быстрой загрузкой.</p>
             </article>
 
-            <article class="process-card">
-              <span class="process-num">04</span>
-              <h3>Запуск и 152-ФЗ</h3>
-              <p>Подключаю домен, SSL, защиту от ботов, заголовки безопасности и документы.</p>
+            <article class="m-process-card">
+              <span class="m-process-num">04</span>
+              <h3>Запуск и аналитика</h3>
+              <p>Подключаю домен, SSL, Метрику с целями, защиту от спама и передаю готовую систему.</p>
             </article>
           </div>
 
-          <div class="process-cta-bar">
+          <div class="m-process-bar">
             <div>
-              <strong>Работаете напрямую со мной</strong>
-              <span>Без посредников, менеджеров и лишних наценок</span>
+              <strong>Работаю без менеджеров первичной обработки</strong>
+              <span>Дорожу каждым клиентом — всё обсуждаем напрямую <span class="nowrap">1-на-1</span></span>
             </div>
-            <a href="brief.html" class="btn btn-crimson">Обсудить проект →</a>
+            <a href="brief.html" class="m-btn-white">Обсудить проект →</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- =======================================================================
-       2.5. ПРЕИМУЩЕСТВА (Монументальная чёрная сетка с плюсиками +)
-       ======================================================================= -->
-  <section class="noname-stage" id="advantages">
-    <div class="noname-frame" aria-hidden="true">
-      <span class="corner corner--tl"></span>
-      <span class="corner corner--tr"></span>
-      <span class="corner corner--bl"></span>
-      <span class="corner corner--br"></span>
-    </div>
+    <!-- 3. РАЗБРОСАННЫЕ -> СКЛАДЫВАЮЩИЕСЯ БЕЛЫЕ КАРТОЧКИ -->
+    <section class="m-cards-scroll" id="cards-stage" aria-label="Стандарты работы">
+      <div class="m-cards-sticky">
+        <div class="m-cards-bg-word" id="m-cards-bg-word" aria-hidden="true">
+          <div class="m-sweep-text" data-sweep="cards">СТАНДАРТЫ</div>
+          <small>ПОДХОД К КАЖДОМУ ПРОЕКТУ</small>
+        </div>
 
-    <div class="container noname-inner">
-      <div class="noname-head">
-        <div class="noname-tag">[ ПРЕИМУЩЕСТВА ]</div>
-        <h2 class="noname-title">ЗДЕСЬ ВСЁ СОЗДАНО<br />ДЛЯ ВАШЕГО ЗАПУСКА</h2>
+        <div class="m-cards-grid" id="m-cards-grid">
+          <article class="m-white-card" data-sx="-420" data-sy="-180" data-ss="0.82" data-sr="-4">
+            <div class="m-card-head">
+              <span class="m-card-num">АНАЛИТИКА</span>
+              <span class="m-card-sticker m-card-sticker--radar" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="18" stroke="rgba(56,189,248,0.28)" stroke-width="1.5"/>
+                  <circle cx="24" cy="24" r="11" stroke="rgba(56,189,248,0.45)" stroke-width="1.2"/>
+                  <g class="st-radar-sweep">
+                    <path d="M24 24 L24 6 A18 18 0 0 1 40 16 Z" fill="rgba(56,189,248,0.32)"/>
+                    <line x1="24" y1="24" x2="24" y2="6" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                  <circle class="st-radar-blip" cx="31" cy="17" r="2.6" fill="#7dd3fc"/>
+                  <circle cx="24" cy="24" r="2.5" fill="#ffffff"/>
+                </svg>
+              </span>
+            </div>
+            <div class="m-card-body">
+              <h3>Разбор конкурентов</h3>
+              <p>Изучаю лидеров ниши, их офферы и слабые места до первой строчки кода.</p>
+            </div>
+            <div class="m-card-foot">
+              <span>Аудит ниши и оффера</span>
+              <strong>1–2 дня</strong>
+            </div>
+          </article>
+
+          <article class="m-white-card" data-sx="-140" data-sy="-290" data-ss="0.56" data-sr="2">
+            <div class="m-card-head">
+              <span class="m-card-num">МОБИЛЬНЫЙ ОПЫТ</span>
+              <span class="m-card-sticker m-card-sticker--phone" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="13" y="4" width="22" height="40" rx="5.5" fill="#1e293b" stroke="#64748b" stroke-width="1.6"/>
+                  <rect x="16" y="10" width="16" height="28" rx="2.5" fill="#090d16"/>
+                  <rect x="20.5" y="6.5" width="7" height="1.8" rx="0.9" fill="#475569"/>
+                  <rect class="st-bar st-bar--1" x="18.5" y="15" width="11" height="4" rx="1.5" fill="#fb923c"/>
+                  <rect class="st-bar st-bar--2" x="18.5" y="21.5" width="8" height="3.5" rx="1.5" fill="#fdba74" opacity="0.7"/>
+                  <rect class="st-bar st-bar--3" x="18.5" y="27.5" width="11" height="5" rx="1.5" fill="#f97316" opacity="0.85"/>
+                </svg>
+              </span>
+            </div>
+            <div class="m-card-body">
+              <h3>Структура под телефон</h3>
+              <p>90% трафика из соцсетей заходит со смартфона — каждый экран заточен под это.</p>
+            </div>
+            <div class="m-card-foot">
+              <span>Mobile-first сценарий</span>
+              <strong>90% трафика</strong>
+            </div>
+          </article>
+
+          <article class="m-white-card" data-sx="320" data-sy="-210" data-ss="1.16" data-sr="3">
+            <div class="m-card-head">
+              <span class="m-card-num">СБОРКА</span>
+              <span class="m-card-sticker m-card-sticker--code" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="9" width="36" height="30" rx="7" fill="#0b1410" stroke="rgba(74,222,128,0.45)" stroke-width="1.6"/>
+                  <circle cx="12" cy="14" r="1.6" fill="#ef4444"/>
+                  <circle cx="17" cy="14" r="1.6" fill="#fbbf24"/>
+                  <circle cx="22" cy="14" r="1.6" fill="#22c55e"/>
+                  <path d="M16 22 L11.5 26.5 L16 31" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26 22 L30.5 26.5 L26 31" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect class="st-cursor" x="33" y="21.5" width="3" height="10" rx="1" fill="#86efac"/>
+                </svg>
+              </span>
+            </div>
+            <div class="m-card-body">
+              <h3>Чистый код без шаблонов</h3>
+              <p>Никаких конструкторов — мгновенная загрузка и личная админ-панель для управления сайтом.</p>
+            </div>
+            <div class="m-card-foot">
+              <span>Индивидуальная архитектура</span>
+              <strong>0 шаблонов</strong>
+            </div>
+          </article>
+
+          <article class="m-white-card" data-sx="-360" data-sy="240" data-ss="1.05" data-sr="-3">
+            <div class="m-card-head">
+              <span class="m-card-num">ВИЗУАЛ</span>
+              <span class="m-card-sticker m-card-sticker--spark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="17" stroke="rgba(192,132,252,0.22)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <g class="st-star-spin">
+                    <path d="M24 6 L28.2 19.8 L42 24 L28.2 28.2 L24 42 L19.8 28.2 L6 24 L19.8 19.8 Z" fill="#c084fc"/>
+                    <path d="M24 13 L26.2 21.8 L35 24 L26.2 26.2 L24 35 L21.8 26.2 L13 24 L21.8 21.8 Z" fill="#ffffff" opacity="0.75"/>
+                  </g>
+                </svg>
+              </span>
+            </div>
+            <div class="m-card-body">
+              <h3>Типографика и динамика</h3>
+              <p>Плавные скролл-сценарии и живой характер, который запоминается с первого экрана.</p>
+            </div>
+            <div class="m-card-foot">
+              <span>Авторский motion-дизайн</span>
+              <strong>60 FPS</strong>
+            </div>
+          </article>
+
+          <article class="m-white-card" data-sx="60" data-sy="280" data-ss="0.72" data-sr="-2">
+            <div class="m-card-head">
+              <span class="m-card-num">БЕЗОПАСНОСТЬ</span>
+              <span class="m-card-sticker m-card-sticker--shield" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 5 L38 11 V23 C38 32.5 32 39 24 43 C16 39 10 32.5 10 23 V11 Z" fill="#0a1f14" stroke="#22c55e" stroke-width="1.8"/>
+                  <path class="st-shield-check" d="M17.5 24 L22 28.5 L31 19" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line class="st-shield-scan" x1="12" y1="22" x2="36" y2="22" stroke="#86efac" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="m-card-body">
+              <h3>Надёжная защита сайта</h3>
+              <p>Настройка SSL-сертификата, защита форм от спама и ботов, строгие заголовки безопасности.</p>
+            </div>
+            <div class="m-card-foot">
+              <span>SSL · Антиспам · Безопасность</span>
+              <strong>SSL</strong>
+            </div>
+          </article>
+
+          <article class="m-white-card" data-sx="410" data-sy="190" data-ss="0.90" data-sr="4">
+            <div class="m-card-head">
+              <span class="m-card-num">РЕЗУЛЬТАТ</span>
+              <span class="m-card-sticker m-card-sticker--launch" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <g class="st-mini-rocket">
+                    <path class="st-mini-flame" d="M16 32 C12 34 10 38 9 41 C12 40 16 37 18 33 Z" fill="#fb923c"/>
+                    <path d="M35 12 C30 12 24 15 19 20 L15 28 L20 33 L28 29 C33 24 35 18 35 12 Z" fill="#f8fafc"/>
+                    <path d="M35 12 C32.5 12 30 13 28 14.5 L33.5 20 C34.5 18 35 15 35 12 Z" fill="#ef4444"/>
+                    <circle cx="26" cy="21" r="2.6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+                  </g>
+                </svg>
+              </span>
+            </div>
+            <div class="m-card-body">
+              <h3>Запуск за 7–14 дней</h3>
+              <p>Личная работа 1-на-1 без менеджеров — от брифа до публикации на вашем домене.</p>
+            </div>
+            <div class="m-card-foot">
+              <span>Прямая работа 1-на-1</span>
+              <strong>Под ключ</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.75. ПЕРЕХОД РАКЕТОЙ: ПУСТОТА -> ПОЛЁТ -> ВЗРЫВ НА ВЕСЬ ЭКРАН -> ЗДЕСЬ ВСЁ СОЗДАНО -->
+    <section class="rocket-transition-stage" id="rocket-transition" aria-hidden="true">
+      <div class="rocket-transition-sticky">
+        <div class="rt-void-glow" id="rt-void-glow"></div>
+
+        <div class="rt-rocket" id="rt-rocket">
+          <svg class="rt-rocket-svg" viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Cylindrical metallic body -->
+              <linearGradient id="shipBody" x1="40" y1="0" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="28%" stop-color="#e2e8f0" />
+                <stop offset="48%" stop-color="#ffffff" />
+                <stop offset="76%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <!-- Titanium nose cone -->
+              <linearGradient id="shipNose" x1="44" y1="10" x2="76" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff8a65" />
+                <stop offset="45%" stop-color="#e53e22" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+              <!-- Aerodynamic delta fins -->
+              <linearGradient id="shipFinL" x1="16" y1="120" x2="46" y2="152" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ef4444" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </linearGradient>
+              <linearGradient id="shipFinR" x1="74" y1="120" x2="104" y2="152" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#dc2626" />
+                <stop offset="100%" stop-color="#450a0a" />
+              </linearGradient>
+              <!-- Engine bell -->
+              <linearGradient id="shipNozzle" x1="46" y1="145" x2="74" y2="162" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="45%" stop-color="#334155" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <!-- Glass cockpit -->
+              <radialGradient id="shipCockpit" cx="60" cy="76" r="11" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#93c5fd" />
+                <stop offset="50%" stop-color="#1d4ed8" />
+                <stop offset="100%" stop-color="#090d16" />
+              </radialGradient>
+              <!-- Plasma & fiery exhaust -->
+              <linearGradient id="shipFlameOuter" x1="60" y1="158" x2="60" y2="218" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fb923c" />
+                <stop offset="45%" stop-color="#f97316" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="shipFlameCore" x1="60" y1="158" x2="60" y2="202" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="35%" stop-color="#bae6fd" />
+                <stop offset="75%" stop-color="#fde047" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Exhaust plume with Mach shock diamonds -->
+            <g class="rt-flame-group">
+              <path class="rt-flame" d="M47 158 C44 182 51 204 60 218 C69 204 76 182 73 158 Z" fill="url(#shipFlameOuter)" />
+              <path class="rt-flame rt-flame--inner" d="M53 158 C51 176 55 194 60 204 C65 194 69 176 67 158 Z" fill="url(#shipFlameCore)" />
+              <ellipse cx="60" cy="171" rx="3.2" ry="5" fill="#ffffff" opacity="0.85" />
+              <ellipse cx="60" cy="184" rx="2" ry="3.5" fill="#fef08a" opacity="0.65" />
+            </g>
+
+            <!-- Side swept delta wings -->
+            <path d="M44 108 L18 144 L22 152 L45 140 Z" fill="url(#shipFinL)" />
+            <path d="M76 108 L102 144 L98 152 L75 140 Z" fill="url(#shipFinR)" />
+
+            <!-- Twin booster side pods -->
+            <path d="M39 102 C39 95 44 92 44 92 L44 146 L38 146 Z" fill="#cbd5e1" />
+            <path d="M81 102 C81 95 76 92 76 92 L76 146 L82 146 Z" fill="#64748b" />
+
+            <!-- Main engine nozzle bell -->
+            <path d="M49 145 L44 159 L76 159 L71 145 Z" fill="url(#shipNozzle)" />
+
+            <!-- Main fuselage -->
+            <path d="M60 12 C46 32 42 62 42 104 L45 146 L75 146 L78 104 C78 62 74 32 60 12 Z" fill="url(#shipBody)" />
+
+            <!-- Red-orange aerodynamic nose cone -->
+            <path d="M60 12 C52 24 47 38 45 50 L75 50 C73 38 68 24 60 12 Z" fill="url(#shipNose)" />
+
+            <!-- Structural panel seams & thermal band -->
+            <rect x="44.2" y="50" width="31.6" height="3.5" fill="#1e293b" />
+            <path d="M44 102 L76 102" stroke="rgba(15,23,42,0.3)" stroke-width="1.4" />
+            <path d="M54 55 L54 144" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" />
+
+            <!-- Center dorsal fin -->
+            <path d="M60 112 L58 148 L62 148 Z" fill="#991b1b" />
+
+            <!-- Cockpit porthole -->
+            <circle cx="60" cy="76" r="10.5" fill="#1e293b" />
+            <circle cx="60" cy="76" r="8" fill="url(#shipCockpit)" />
+            <path d="M55 72 A6 6 0 0 1 63.5 70.5" stroke="rgba(255,255,255,0.8)" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <canvas class="rt-canvas" id="rt-canvas"></canvas>
+        <div class="rt-flash" id="rt-flash"></div>
+      </div>
+    </section>
+
+    <!-- 4.8. ПРЕИМУЩЕСТВА 1-в-1 (Монументальная чёрная сетка с плюсиками +) -->
+    <section class="noname-stage" id="advantages-v2">
+      <div class="noname-frame" aria-hidden="true">
+        <span class="corner corner--tl"></span>
+        <span class="corner corner--tr"></span>
+        <span class="corner corner--bl"></span>
+        <span class="corner corner--br"></span>
       </div>
 
-      <div class="noname-grid">
-        <div class="noname-cell">
-          <span class="plus plus--tl" aria-hidden="true">+</span>
-          <span class="plus plus--tr" aria-hidden="true">+</span>
-          <span class="plus plus--bl" aria-hidden="true">+</span>
-          <span class="plus plus--br" aria-hidden="true">+</span>
-          <div class="noname-num">7–14 ДНЕЙ</div>
-          <p class="noname-cap">ОТ ПЕРВОГО ПЛАНА РАБОТ<br />ДО ГОТОВОГО САЙТА ПОД КЛЮЧ</p>
+      <div class="noname-container noname-inner">
+        <div class="noname-head">
+          <h2 class="noname-title">
+            <span class="noname-sweep-line" id="noname-sweep-1">ЗДЕСЬ ВСЁ СОЗДАНО</span><br />
+            <span class="noname-sweep-line" id="noname-sweep-2">ДЛЯ ВАШЕГО ЗАПУСКА</span>
+          </h2>
         </div>
 
-        <div class="noname-cell">
-          <span class="plus plus--tr" aria-hidden="true">+</span>
-          <span class="plus plus--br" aria-hidden="true">+</span>
-          <div class="noname-num">100%</div>
-          <p class="noname-cap">АНАЛИТИКА КОНКУРЕНТОВ<br />И РУЧНАЯ СБОРКА БЕЗ ШАБЛОНОВ</p>
+        <div class="noname-grid">
+          <div class="noname-cell">
+            <span class="plus plus--tl" aria-hidden="true">+</span>
+            <span class="plus plus--tr" aria-hidden="true">+</span>
+            <span class="plus plus--bl" aria-hidden="true">+</span>
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">7–14 ДНЕЙ</div>
+            <p class="noname-cap">ОТ ПЕРВОГО ПЛАНА РАБОТ<br />ДО ГОТОВОГО САЙТА ПОД КЛЮЧ</p>
+          </div>
+
+          <div class="noname-cell">
+            <span class="plus plus--tr" aria-hidden="true">+</span>
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">100%</div>
+            <p class="noname-cap">АНАЛИТИКА КОНКУРЕНТОВ<br />И РУЧНАЯ СБОРКА БЕЗ ШАБЛОНОВ</p>
+          </div>
+
+          <div class="noname-cell">
+            <span class="plus plus--bl" aria-hidden="true">+</span>
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">200 000+</div>
+            <p class="noname-cap">АУДИТОРИЯ, НА КОТОРУЮ<br />УЖЕ РАБОТАЮТ МОИ ПРОЕКТЫ</p>
+          </div>
+
+          <div class="noname-cell">
+            <span class="plus plus--br" aria-hidden="true">+</span>
+            <div class="noname-num">SSL + ЗАЩИТА</div>
+            <p class="noname-cap">БРОНЯ БЕЗОПАСНОСТИ КОДА<br />И СТАБИЛЬНАЯ РАБОТА</p>
+          </div>
         </div>
 
-        <div class="noname-cell">
-          <span class="plus plus--bl" aria-hidden="true">+</span>
-          <span class="plus plus--br" aria-hidden="true">+</span>
-          <div class="noname-num">200 000+</div>
-          <p class="noname-cap">АУДИТОРИЯ, НА КОТОРУЮ<br />УЖЕ РАБОТАЮТ МОИ ПРОЕКТЫ</p>
-        </div>
-
-        <div class="noname-cell">
-          <span class="plus plus--br" aria-hidden="true">+</span>
-          <div class="noname-num">152-ФЗ</div>
-          <p class="noname-cap">БРОНЯ БЕЗОПАСНОСТИ КОДА<br />И ЮРИДИЧЕСКАЯ ЧИСТОТА</p>
+        <div class="noname-footer">
+          <span class="noname-act">ПОД КЛЮЧ · 1-НА-1</span>
+          <a href="brief.html" class="noname-season-btn">
+            <i aria-hidden="true"></i>
+            <span>НОВОГОДНИЙ СЕЗОН</span>
+          </a>
+          <span class="noname-act noname-act--right">VATCIK_ILYU</span>
         </div>
       </div>
+    </section>
 
-      <div class="noname-footer">
-        <span class="noname-act">ПОД КЛЮЧ · 1-НА-1</span>
-        <a href="brief.html" class="noname-season-btn">
-          <i aria-hidden="true"></i>
-          <span>НОВОГОДНИЙ СЕЗОН</span>
-        </a>
-        <span class="noname-act noname-act--right">VATCIK_ILYU</span>
+    <!-- 4.9. ЖИВОЙ ПРОСМОТР ПРОЕКТОВ В ОКНЕ БРАУЗЕРА (iPhone симулятор + Увеличить) -->
+    <section class="m-projects" id="projects-v2" aria-label="Живые проекты">
+      <div class="m-projects-wrap">
+        <div class="m-projects-head" data-reveal>
+          <div>
+            <h2 class="m-projects-title">ЖИВЫЕ ПРОЕКТЫ</h2>
+            <p class="m-projects-sub">
+              Реальные запуски для брендов с большой аудиторией. Часть коммерческих проектов не публикуется по договорённости с заказчиком.
+            </p>
+          </div>
+        </div>
+
+        <div class="m-cases-grid" data-reveal>
+          <a href="https://volodiumparfum.ru" target="_blank" rel="noopener noreferrer" class="m-case-card" data-cursor-text="[ ОТКРЫТЬ ]">
+            <div class="m-case-top">
+              <div class="m-case-author">
+                <span class="m-case-avatar-wrap">
+                  <img src="public/images/vova-ig-avatar.png" alt="Volodium Parfum" class="m-case-logo m-case-logo--round m-case-logo--ring" />
+                  <svg class="m-case-verified" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="#38bdf8" stroke="#0b0c10" stroke-width="1"/><path d="M5 8.2l2 2 4-4.2" stroke="#0b0c10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="m-case-handle">@vatsiik</span>
+              </div>
+              <span class="m-case-subs-pill">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8" cy="7" r="3" fill="#64748b"/><path d="M2.5 16c0-2.5 2.4-4 5.5-4s5.5 1.5 5.5 4" fill="#64748b"/><circle cx="13.5" cy="7.5" r="2.2" fill="#475569"/><path d="M14 12.2c2.2.3 3.8 1.5 3.8 3.8" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <strong>50K+</strong><span>подписчиков</span>
+              </span>
+            </div>
+            <div class="m-case-media">
+              <img src="public/images/volodium-slide-1.jpg" alt="Volodium Parfum" loading="lazy" />
+            </div>
+            <div class="m-case-foot">
+              <div>
+                <h3>VOLODIUM PARFUM</h3>
+                <p>Многостраничный бутик нишевой парфюмерии под ключ</p>
+                <div class="m-case-tags">
+                  <span>Кастомный сайт</span>
+                  <span>Многостраничный сайт</span>
+                  <span>Карточки и фото</span>
+                  <span>Личная админ-панель</span>
+                  <span>Полная безопасность</span>
+                </div>
+              </div>
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.damngoodbrands.com" target="_blank" rel="noopener noreferrer" class="m-case-card" data-cursor-text="[ ОТКРЫТЬ ]">
+            <div class="m-case-top">
+              <div class="m-case-author">
+                <img src="public/images/dgb-icon.svg" alt="Damn Good Brands" class="m-case-logo m-case-logo--contain" />
+                <span class="m-case-handle">damngoodbrands.com</span>
+              </div>
+              <span class="m-case-pill-tag">BRAND STUDIO</span>
+            </div>
+            <div class="m-case-media">
+              <img src="public/images/dgb-thumb.jpg" alt="Damn Good Brands" loading="lazy" />
+            </div>
+            <div class="m-case-foot">
+              <div>
+                <h3>DAMN GOOD BRANDS</h3>
+                <p>Одностраничный сайт бренд-студии и венчурного фонда</p>
+                <div class="m-case-tags">
+                  <span>Одностраничный сайт</span>
+                  <span>Motion &amp; Web</span>
+                  <span>60 FPS</span>
+                </div>
+              </div>
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
+
+          <a href="brief.html" class="m-case-card" data-cursor-text="[ БРИФ ]">
+            <div class="m-case-top">
+              <div class="m-case-author">
+                <span class="m-case-avatar-wrap">
+                  <img src="public/images/gosha-avatar.jpg" alt="GoshaTurboTech" class="m-case-logo m-case-logo--round m-case-logo--ring" />
+                  <svg class="m-case-verified" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="#38bdf8" stroke="#0b0c10" stroke-width="1"/><path d="M5 8.2l2 2 4-4.2" stroke="#0b0c10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="m-case-handle">@goshaturbotech</span>
+              </div>
+              <span class="m-case-subs-pill">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8" cy="7" r="3" fill="#64748b"/><path d="M2.5 16c0-2.5 2.4-4 5.5-4s5.5 1.5 5.5 4" fill="#64748b"/><circle cx="13.5" cy="7.5" r="2.2" fill="#475569"/><path d="M14 12.2c2.2.3 3.8 1.5 3.8 3.8" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <strong>170K+</strong><span>подписчиков</span>
+              </span>
+            </div>
+            <div class="m-case-media m-case-media--gosha">
+              <span class="m-case-status-badge"><i aria-hidden="true"></i>Скоро запуск</span>
+              <img src="public/images/gosha-preview.png" alt="GoshaTurboTech" class="m-case-img--contain" loading="lazy" />
+            </div>
+            <div class="m-case-foot">
+              <div>
+                <h3>GOSHATURBOTECH</h3>
+                <p>Многостраничный кастомный сайт, каталог и админ-панель — в разработке</p>
+                <div class="m-case-tags">
+                  <span>В разработке</span>
+                  <span>Кастомный сайт</span>
+                  <span>Многостраничный сайт</span>
+                  <span>Карточки и фото</span>
+                  <span>Личная админ-панель</span>
+                  <span>Полная безопасность</span>
+                </div>
+              </div>
+              <span class="b-expand-circle">↗</span>
+            </div>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- =======================================================================
-       3. ФИНАЛЬНЫЙ ЭКРАН — СТАРТ ПРОЕКТА (Анкета вынесена на brief.html)
-       ======================================================================= -->
-  <section class="section section--wine contact-finale" id="contact">
-    <div class="container">
-      <div class="contact-finale-card">
-        <span class="hero-eyebrow">Готовы к запуску</span>
-        <h2 class="contact-finale-title">
-          Обсудим ваш проект<br />
-          и соберём <em>план работ</em>
-        </h2>
-        <p class="contact-finale-sub">
-          Заполните короткую анкету из 4 шагов на отдельной странице или напишите напрямую в мессенджер — отвечу в течение дня.
+    <!-- 4.9. ФОРМАТЫ И ПРИМЕРНАЯ СТОИМОСТЬ -->
+    <section class="m-pricing" id="pricing" aria-label="Форматы и стоимость">
+      <div class="m-pricing-bg" aria-hidden="true">
+        <img src="public/images/pine-tl.png" alt="" class="m-pricing-pine m-pricing-pine--tl" />
+        <img src="public/images/pine-br.png" alt="" class="m-pricing-pine m-pricing-pine--br" />
+        <img src="public/images/hero-snowdrifts.png" alt="" class="m-pricing-snowdrift" />
+      </div>
+
+      <div class="m-pricing-wrap">
+        <div class="m-projects-head" data-reveal>
+          <div>
+            <h2 class="m-projects-title m-pricing-title">
+              <span>ФОРМАТЫ И СТОИМОСТЬ</span>
+              <span class="dollar-coin-3d" aria-hidden="true">
+                <svg class="dollar-coin-hat" viewBox="0 0 64 48" fill="none">
+                  <path d="M12 31C14 14 29 5 45 9C52 11 56 17 56 23C50 20 45 22 43 27L12 31Z" fill="url(#santaHatGrad)"/>
+                  <circle cx="55" cy="24" r="6" fill="#f8fafc"/>
+                  <rect x="7" y="27" width="40" height="10" rx="5" transform="rotate(-7 7 27)" fill="#f8fafc"/>
+                  <defs>
+                    <linearGradient id="santaHatGrad" x1="12" y1="8" x2="52" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ef4444"/>
+                      <stop offset="1" stop-color="#991b1b"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="dollar-coin-inner">
+                  <span class="dollar-coin-face dollar-coin-face--front">$</span>
+                  <span class="dollar-coin-edge dollar-coin-edge--1"></span>
+                  <span class="dollar-coin-edge dollar-coin-edge--2"></span>
+                  <span class="dollar-coin-edge dollar-coin-edge--3"></span>
+                  <span class="dollar-coin-edge dollar-coin-edge--4"></span>
+                  <span class="dollar-coin-face dollar-coin-face--back">$</span>
+                </span>
+              </span>
+            </h2>
+            <div class="m-ny-promo">
+              <svg class="m-ny-promo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Новогодние скидки <strong>−15%</strong> при бронировании до 31 декабря</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="m-pricing-grid" data-reveal>
+          <article class="m-price-card">
+            <svg class="m-card-snow" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 18C18 4 54 3 82 11C104 17 122 10 144 10C168 10 182 15 204 15C226 15 242 7 274 8C308 9 338 5 356 18L356 22C344 21 334 29 326 23C316 16 306 25 294 21C276 16 266 28 256 22C242 15 218 19 198 16C174 13 156 19 138 15C116 11 102 25 88 18C74 12 62 28 52 21C40 14 26 26 16 20C10 16 4 22 4 18Z" fill="url(#cardSnowGrad)"/>
+              <defs>
+                <linearGradient id="cardSnowGrad" x1="0" y1="4" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffffff"/>
+                  <stop offset="0.65" stop-color="#dbeafe"/>
+                  <stop offset="1" stop-color="#94a3b8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="m-price-top">
+              <span class="m-price-term">7–10 дней</span>
+            </div>
+
+            <div class="m-price-head-row">
+              <div class="m-price-head-text">
+                <h3>ЛЕНДИНГ <span class="m-price-aka">(одностраничный сайт)</span></h3>
+                <p class="m-price-for">Чтобы презентовать услугу и получать заявки.</p>
+                <div class="m-price-val-wrap">
+                  <div class="m-price-old-row">
+                    <span class="m-price-old">от 24 000 ₽</span>
+                    <span class="m-price-sale">−4 000 ₽ (−15%)</span>
+                  </div>
+                  <div class="m-price-val">ОТ 20 000 ₽</div>
+                </div>
+              </div>
+              <span class="m-price-icon m-price-icon--snow" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6L10.6 37.4M19 8l5 5 5-5M19 40l5-5 5 5M8 19l5 5-5 5M40 19l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <ul class="m-price-list">
+              <li class="is-plus">1 продающая страница (до 6 экранов)</li>
+              <li class="is-plus">Индивидуальный дизайн без шаблонов</li>
+              <li class="is-plus">Заявки сразу приходят в Telegram</li>
+              <li class="is-plus">Домен и защита форм от спама</li>
+              <li class="is-minus">Без личной админ-панели для правок</li>
+              <li class="is-minus">Без каталога товаров и оплаты картой</li>
+            </ul>
+            <a href="brief.html?format=landing" class="m-price-btn">Выбрать лендинг →</a>
+          </article>
+
+          <article class="m-price-card m-price-card--featured">
+            <svg class="m-card-snow" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 18C20 5 58 4 86 12C112 19 136 9 162 11C186 13 210 16 238 11C264 7 298 6 334 15L334 20C312 18 296 25 280 20C260 15 246 24 228 19C206 14 186 20 166 16C142 12 124 25 108 18C90 11 72 28 58 20C42 13 24 25 14 19C8 15 4 21 4 18Z" fill="url(#cardSnowWarm)"/>
+              <defs>
+                <linearGradient id="cardSnowWarm" x1="0" y1="4" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fffbeb"/>
+                  <stop offset="0.65" stop-color="#fde68a" stop-opacity="0.72"/>
+                  <stop offset="1" stop-color="#cbd5e1" stop-opacity="0.5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <svg class="m-card-bow" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <path d="M46 42C34 24 14 20 10 32C6 44 26 52 44 46Z" fill="url(#bowRedL)"/>
+              <path d="M50 42C62 24 82 20 86 32C90 44 70 52 52 46Z" fill="url(#bowRedR)"/>
+              <path d="M44 48L24 82L37 76L46 88L49 50Z" fill="url(#bowTailL)"/>
+              <path d="M52 48L72 82L59 76L50 88L47 50Z" fill="url(#bowTailR)"/>
+              <rect x="41" y="38" width="14" height="14" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+              <path d="M18 33C26 30 35 35 42 42" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M78 33C70 30 61 35 54 42" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="bowRedL" x1="10" y1="22" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f87171"/>
+                  <stop offset="0.45" stop-color="#dc2626"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="bowRedR" x1="86" y1="22" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f87171"/>
+                  <stop offset="0.45" stop-color="#dc2626"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="bowTailL" x1="46" y1="48" x2="28" y2="84" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#b91c1c"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="bowTailR" x1="50" y1="48" x2="68" y2="84" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#dc2626"/>
+                  <stop offset="1" stop-color="#7f1d1d"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="m-price-top m-price-top--featured">
+              <span class="m-price-term">12–18 дней</span>
+            </div>
+
+            <div class="m-price-head-row">
+              <div class="m-price-head-text">
+                <h3>ИНТЕРНЕТ-МАГАЗИН / БУТИК</h3>
+                <p class="m-price-for">Чтобы продавать товары с оплатой и доставкой.</p>
+                <div class="m-price-val-wrap">
+                  <div class="m-price-old-row">
+                    <span class="m-price-old">от 53 000 ₽</span>
+                    <span class="m-price-sale m-price-sale--gold">−8 000 ₽ (−15%)</span>
+                  </div>
+                  <div class="m-price-val">ОТ 45 000 ₽</div>
+                </div>
+              </div>
+              <span class="m-price-icon m-price-icon--bag" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M11 16h26l2.5 23a3 3 0 0 1-3 3.3H11.5a3 3 0 0 1-3-3.3L11 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M17 16v-3a7 7 0 0 1 14 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M24 23v12M18 29h12M19.8 24.8l8.4 8.4M28.2 24.8l-8.4 8.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <ul class="m-price-list">
+              <li class="is-plus">Каталог товаров, фильтры и корзина</li>
+              <li class="is-plus">Оплата картой / СБП и доставка (СДЭК)</li>
+              <li class="is-plus">Личная админ-панель для товаров и заказов</li>
+              <li class="is-plus">Сценарий покупки из Reels и Stories</li>
+              <li class="is-plus">Заказы мгновенно приходят в Telegram</li>
+              <li class="is-minus">Свыше 30 товаров — обсуждается отдельно</li>
+            </ul>
+            <a href="brief.html?format=shop" class="m-price-btn m-price-btn--white">Выбрать магазин →</a>
+          </article>
+
+          <article class="m-price-card">
+            <svg class="m-card-snow" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 18C22 5 54 4 86 11C110 17 134 10 160 11C184 12 204 16 230 13C258 9 294 5 332 10C344 12 352 14 356 18L356 22C344 20 334 28 324 22C312 15 300 24 286 20C266 15 248 25 232 19C212 14 192 20 172 16C148 12 128 24 110 18C92 12 76 27 60 20C44 14 26 26 14 20C8 17 4 21 4 18Z" fill="url(#cardSnowGrad)"/>
+            </svg>
+
+            <div class="m-price-top">
+              <span class="m-price-term">от 10 дней</span>
+            </div>
+
+            <div class="m-price-head-row">
+              <div class="m-price-head-text">
+                <h3>РЕДИЗАЙН / КАСТОМ</h3>
+                <p class="m-price-for">Чтобы обновить сайт и обойти конкурентов.</p>
+                <div class="m-price-val-wrap">
+                  <div class="m-price-old-row">
+                    <span class="m-price-old">от 38 000 ₽</span>
+                    <span class="m-price-sale">−6 000 ₽ (−15%)</span>
+                  </div>
+                  <div class="m-price-val">ОТ 32 000 ₽</div>
+                </div>
+              </div>
+              <span class="m-price-icon m-price-icon--screen" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="10" width="32" height="22" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M16 38h12M22 32v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M38 6l1.4 3.6L43 11l-3.6 1.4L38 16l-1.4-3.6L33 11l3.6-1.4L38 6Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </div>
+
+            <ul class="m-price-list">
+              <li class="is-plus">Разбор старого сайта и рост заявок</li>
+              <li class="is-plus">До 5 страниц + квизы и калькуляторы</li>
+              <li class="is-plus">Личная админ-панель для текстов и фото</li>
+              <li class="is-plus">Анимации уровня крупных брендов</li>
+              <li class="is-plus">Перенос без потери позиций в поиске</li>
+              <li class="is-minus">Без каталога товаров и оплаты картой</li>
+            </ul>
+            <a href="brief.html?format=redesign" class="m-price-btn">Выбрать редизайн →</a>
+          </article>
+        </div>
+
+        <div class="m-studio-bar" data-reveal>
+          <div class="m-studio-bar-copy">
+            <span class="m-studio-bar-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path d="M14 3v22M3 14h22M6.2 6.2l15.6 15.6M21.8 6.2L6.2 21.8M11 5l3 3 3-3M11 23l3-3 3 3M5 11l3 3-3 3M23 11l-3 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <p>
+              Также беру проекты на <strong>поддержку, экспресс-аудит и доработку</strong> — интеграции с CRM, Telegram и аналитикой обсуждаем под вашу задачу.
+            </p>
+          </div>
+          <a href="brief.html?format=support" class="m-studio-bar-btn">Обсудить задачу →</a>
+        </div>
+
+        <p class="m-pricing-note">
+          Указаны ориентировочные цены. Информация носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).
         </p>
+      </div>
+    </section>
 
-        <div class="contact-finale-actions">
-          <a href="brief.html" class="btn btn-crimson btn-lg">Открыть анкету (4 шага) →</a>
-          <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="btn btn-bronze btn-lg">Написать в Telegram</a>
-          <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Написать в ВК</a>
+    <!-- 5. МАНИФЕСТ + ГИГАНТСКИЙ ПЕРЕЛИВ «СВОЙ САЙТ» -->
+    <section class="m-manifest" id="manifest">
+      <div class="m-manifest-grid">
+        <div class="m-manifest-copy" data-reveal>
+          <h2 class="m-manifest-title">
+            ЕСЛИ ВЫ ХОТИТЕ РАСТИ — ПОРА ЗАПУСКАТЬ СВОЙ САЙТ
+          </h2>
+          <p class="m-manifest-text">
+            Работаем 1-на-1 без менеджеров и шаблонных заготовок. Сделаю витрину, куда не стыдно вести аудиторию из Instagram, Telegram и рекламы.
+          </p>
+          <div class="m-manifest-links">
+            <a href="brief.html" class="m-btn-white">Обсудить проект ↗</a>
+            <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer" class="m-btn-line">Telegram @Vatcik_Ilyu</a>
+          </div>
         </div>
 
-        <div class="contact-finale-meta">
-          <span>Личная работа 1-на-1</span>
-          <span>·</span>
-          <span>Срок 7–14 дней</span>
-          <span>·</span>
-          <span>Защита под 152-ФЗ</span>
+        <div class="m-manifest-cta-col" data-reveal>
+          <a href="brief.html" class="m-manifest-giant-cta" data-cursor-text="[ БРИФ ]" aria-label="Перейти к анкете проекта">
+            <span class="noname-sweep-line" id="manifest-sweep">СВОЙ<br />САЙТ</span>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Вацик Илья Владимирович · @Vatcik_Ilyu</span>
-      <div class="footer-links">
-        <button type="button" data-legal="privacy">Политика ПДн (152-ФЗ)</button>
-        <button type="button" data-legal="terms">Соглашение</button>
-        <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a href="https://vk.ru/ilya_vatcik" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-        <a href="#top">Наверх</a>
-      </div>
+  <footer class="m-footer">
+    <a href="#top" class="m-footer-top">↑ Наверх</a>
+    <span class="m-footer-copy">2026 © Вацик Илья · @Vatcik_Ilyu</span>
+    <div class="m-footer-right">
+      <a href="brief.html">Анкета</a>
+      <a href="https://t.me/Vatcik_Ilyu" target="_blank" rel="noopener noreferrer">Telegram</a>
     </div>
   </footer>
 
-  <!-- Модальное окно 152-ФЗ / Соглашения -->
-  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
-    <div class="modal-dialog">
-      <div class="modal-head">
-        <h2 id="legal-modal-title">Документ</h2>
-        <button type="button" class="modal-close" id="legal-modal-close" aria-label="Закрыть окно">✕</button>
-      </div>
-      <div class="modal-body" id="legal-modal-body"></div>
-    </div>
-  </div>
-
-  <script src="app.js" defer></script>
+  <script src="v2.js?v=57" defer></script>
 </body>
 </html>
