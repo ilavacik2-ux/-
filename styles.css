@@ -1978,6 +1978,33 @@ body.menu-open .burger-lines span:nth-child(3) { transform: translateY(-6.5px) r
 .style-swatch--bronze { background: linear-gradient(90deg, #160c0e 50%, #d49a80 50%); }
 .style-swatch--paper { background: linear-gradient(90deg, #f3eee6 50%, #9b2226 50%); }
 .style-swatch--mix { background: linear-gradient(90deg, #141414 33%, #d49a80 66%, #ffffff 100%); }
+.style-swatch--custom { background: conic-gradient(from 180deg, #ff5f6d, #ffc371, #22c55e, #38bdf8, #a855f7, #ff5f6d); }
+
+.custom-color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-color-picker {
+  width: 46px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.custom-color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.custom-color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 7px;
+}
 
 /* Live Project Passport */
 .brief-passport {

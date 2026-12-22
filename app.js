@@ -137,6 +137,9 @@
   var notesInput = document.getElementById('brief-notes');
   var customFormatWrap = document.getElementById('brief-format-custom-wrap');
   var customFormatInput = document.getElementById('brief-format-custom');
+  var customStyleWrap = document.getElementById('brief-style-custom-wrap');
+  var customStyleInput = document.getElementById('brief-style-custom');
+  var customStylePicker = document.getElementById('brief-style-picker');
   var consentCheckbox = document.getElementById('brief-consent');
   var hpInput = document.getElementById('brief-company');
 
@@ -164,6 +167,24 @@
     return formatText;
   }
 
+  function getDisplayStyle() {
+    var styleText = sanitizePlainText(state.style, 80);
+    if (styleText === 'Свой цвет') {
+      var customVal = customStyleInput ? sanitizePlainText(customStyleInput.value, 100) : '';
+      var pickedHex = customStylePicker ? sanitizePlainText(customStylePicker.value, 16) : '';
+      if (customVal && pickedHex && customVal.toLowerCase().indexOf(pickedHex.toLowerCase()) === -1) {
+        return 'Свой цвет: ' + customVal + ' (' + pickedHex + ')';
+      }
+      if (customVal) {
+        return 'Свой цвет: ' + customVal;
+      }
+      if (pickedHex) {
+        return 'Свой цвет: ' + pickedHex;
+      }
+    }
+    return styleText;
+  }
+
   function getSelectedFeatures() {
     var selectedFeatures = [];
     document.querySelectorAll('.feature-chip.is-selected').forEach(function (chip) {
@@ -186,7 +207,7 @@
       '📦 Формат: ' + getDisplayFormat(),
       '📣 Трафик: ' + sanitizePlainText(state.traffic, 80),
       '🎯 Цель: ' + sanitizePlainText(state.goal, 80),
-      '🎨 Стиль: ' + sanitizePlainText(state.style, 80),
+      '🎨 Стиль: ' + getDisplayStyle(),
       '⏱ Сроки: ' + sanitizePlainText(state.timeline, 60),
       '📁 Материалы: ' + sanitizePlainText(state.assets, 80),
       '⚙️ Модули: ' + (selectedFeatures.length ? selectedFeatures.join(', ') : 'Базовая сборка'),
@@ -203,7 +224,7 @@
     if (sumFormatEl) sumFormatEl.textContent = getDisplayFormat();
     if (sumTrafficEl) sumTrafficEl.textContent = state.traffic;
     if (sumGoalEl) sumGoalEl.textContent = state.goal;
-    if (sumStyleEl) sumStyleEl.textContent = state.style;
+    if (sumStyleEl) sumStyleEl.textContent = getDisplayStyle();
     if (sumTimelineEl) sumTimelineEl.textContent = state.timeline;
     if (sumFeaturesEl) {
       sumFeaturesEl.textContent = features.length ? features.join(', ') : 'Базовая сборка';
@@ -249,6 +270,14 @@
         }
       }
 
+      if (group === 'style' && customStyleWrap) {
+        var isCustomStyle = value === 'Свой цвет';
+        customStyleWrap.hidden = !isCustomStyle;
+        if (isCustomStyle && customStyleInput) {
+          customStyleInput.focus();
+        }
+      }
+
       setFeedback('', '');
       refreshSummary();
     });
@@ -266,7 +295,7 @@
 
   refreshSummary();
 
-  [nameInput, contactInput, refInput, notesInput, customFormatInput].forEach(function (el) {
+  [nameInput, contactInput, refInput, notesInput, customFormatInput, customStyleInput].forEach(function (el) {
     if (el) {
       el.addEventListener('input', function () {
         setFeedback('', '');
@@ -275,6 +304,14 @@
       });
     }
   });
+
+  if (customStylePicker) {
+    customStylePicker.addEventListener('input', function () {
+      setFeedback('', '');
+      if (completionBanner) completionBanner.classList.remove('is-shown');
+      refreshSummary();
+    });
+  }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', function () {

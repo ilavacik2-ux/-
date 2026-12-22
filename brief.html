@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>html, body { background: #0a0a0b !important; color: #faf6f0; }</style>
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body class="brief-page-body" style="background:#0a0a0b;color:#faf6f0">
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -257,6 +257,19 @@
                 <strong>Подберём после разбора</strong>
                 <span>Предложу концепцию под вашу нишу</span>
               </button>
+              <button type="button" class="option-btn option-card" data-group="style" data-value="Свой цвет" aria-pressed="false">
+                <span class="style-swatch style-swatch--custom" aria-hidden="true"></span>
+                <strong>Свой цвет / палитра</strong>
+                <span>Выберите оттенок или напишите словами</span>
+              </button>
+            </div>
+
+            <div class="field" id="brief-style-custom-wrap" style="margin-bottom:18px;" hidden>
+              <label for="brief-style-custom">Выберите цвет на палитре или опишите словами</label>
+              <div class="custom-color-row">
+                <input id="brief-style-picker" type="color" value="#d49a80" aria-label="Выбрать цвет" class="custom-color-picker" />
+                <input id="brief-style-custom" type="text" maxlength="100" placeholder="Например: изумрудный и белый, или #1a2e22" />
+              </div>
             </div>
 
             <div class="field">
@@ -376,6 +389,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=18" defer></script>
+  <script src="app.js?v=19" defer></script>
 </body>
 </html>
